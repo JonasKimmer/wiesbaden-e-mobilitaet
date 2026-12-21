@@ -1,0 +1,1422 @@
+datum,ortsbezirk_id,antriebsart,fahrzeuge,ortsbezirk_name,ortsbezirk,ist_e_fahrzeug,jahr
+2021-12-31,01,BEV,200,Mitte,01 Mitte,True,2021
+2021-12-31,01,Gas,90,Mitte,01 Mitte,False,2021
+2021-12-31,01,HEV,249,Mitte,01 Mitte,False,2021
+2021-12-31,01,PHEV,201,Mitte,01 Mitte,True,2021
+2021-12-31,01,Sonstige,1,Mitte,01 Mitte,False,2021
+2021-12-31,01,Verbrenner,7335,Mitte,01 Mitte,False,2021
+2021-12-31,02,BEV,193,Nordost,02 Nordost,True,2021
+2021-12-31,02,Gas,68,Nordost,02 Nordost,False,2021
+2021-12-31,02,HEV,388,Nordost,02 Nordost,False,2021
+2021-12-31,02,PHEV,241,Nordost,02 Nordost,True,2021
+2021-12-31,02,Sonstige,5,Nordost,02 Nordost,False,2021
+2021-12-31,02,Verbrenner,11076,Nordost,02 Nordost,False,2021
+2021-12-31,03,BEV,504,Südost,03 Südost,True,2021
+2021-12-31,03,Gas,127,Südost,03 Südost,False,2021
+2021-12-31,03,HEV,689,Südost,03 Südost,False,2021
+2021-12-31,03,PHEV,534,Südost,03 Südost,True,2021
+2021-12-31,03,Sonstige,5,Südost,03 Südost,False,2021
+2021-12-31,03,Verbrenner,12844,Südost,03 Südost,False,2021
+2021-12-31,06,BEV,70,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2021
+2021-12-31,06,Gas,72,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2021
+2021-12-31,06,HEV,135,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2021
+2021-12-31,06,PHEV,73,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2021
+2021-12-31,06,Sonstige,2,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2021
+2021-12-31,06,Verbrenner,7801,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2021
+2021-12-31,07,BEV,13,Klarenthal,07 Klarenthal,True,2021
+2021-12-31,07,Gas,26,Klarenthal,07 Klarenthal,False,2021
+2021-12-31,07,HEV,87,Klarenthal,07 Klarenthal,False,2021
+2021-12-31,07,PHEV,20,Klarenthal,07 Klarenthal,True,2021
+2021-12-31,07,Sonstige,3,Klarenthal,07 Klarenthal,False,2021
+2021-12-31,07,Verbrenner,3674,Klarenthal,07 Klarenthal,False,2021
+2021-12-31,08,BEV,28,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2021
+2021-12-31,08,Gas,64,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2021
+2021-12-31,08,HEV,86,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2021
+2021-12-31,08,PHEV,32,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2021
+2021-12-31,08,Sonstige,2,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2021
+2021-12-31,08,Verbrenner,4579,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2021
+2021-12-31,11,BEV,93,Sonnenberg,11 Sonnenberg,True,2021
+2021-12-31,11,Gas,22,Sonnenberg,11 Sonnenberg,False,2021
+2021-12-31,11,HEV,144,Sonnenberg,11 Sonnenberg,False,2021
+2021-12-31,11,PHEV,91,Sonnenberg,11 Sonnenberg,True,2021
+2021-12-31,11,Sonstige,4,Sonnenberg,11 Sonnenberg,False,2021
+2021-12-31,11,Verbrenner,4411,Sonnenberg,11 Sonnenberg,False,2021
+2021-12-31,12,BEV,77,Bierstadt,12 Bierstadt,True,2021
+2021-12-31,12,Gas,54,Bierstadt,12 Bierstadt,False,2021
+2021-12-31,12,HEV,126,Bierstadt,12 Bierstadt,False,2021
+2021-12-31,12,PHEV,68,Bierstadt,12 Bierstadt,True,2021
+2021-12-31,12,Sonstige,5,Bierstadt,12 Bierstadt,False,2021
+2021-12-31,12,Verbrenner,5870,Bierstadt,12 Bierstadt,False,2021
+2021-12-31,13,BEV,63,Erbenheim,13 Erbenheim,True,2021
+2021-12-31,13,Gas,39,Erbenheim,13 Erbenheim,False,2021
+2021-12-31,13,HEV,160,Erbenheim,13 Erbenheim,False,2021
+2021-12-31,13,PHEV,72,Erbenheim,13 Erbenheim,True,2021
+2021-12-31,13,Verbrenner,5078,Erbenheim,13 Erbenheim,False,2021
+2021-12-31,14,BEV,205,Biebrich,14 Biebrich,True,2021
+2021-12-31,14,Gas,145,Biebrich,14 Biebrich,False,2021
+2021-12-31,14,HEV,435,Biebrich,14 Biebrich,False,2021
+2021-12-31,14,PHEV,248,Biebrich,14 Biebrich,True,2021
+2021-12-31,14,Sonstige,7,Biebrich,14 Biebrich,False,2021
+2021-12-31,14,Verbrenner,16863,Biebrich,14 Biebrich,False,2021
+2021-12-31,16,BEV,114,Dotzheim,16 Dotzheim,True,2021
+2021-12-31,16,Gas,92,Dotzheim,16 Dotzheim,False,2021
+2021-12-31,16,HEV,260,Dotzheim,16 Dotzheim,False,2021
+2021-12-31,16,PHEV,119,Dotzheim,16 Dotzheim,True,2021
+2021-12-31,16,Sonstige,5,Dotzheim,16 Dotzheim,False,2021
+2021-12-31,16,Verbrenner,11490,Dotzheim,16 Dotzheim,False,2021
+2021-12-31,21,BEV,16,Rambach,21 Rambach,True,2021
+2021-12-31,21,Gas,7,Rambach,21 Rambach,False,2021
+2021-12-31,21,HEV,21,Rambach,21 Rambach,False,2021
+2021-12-31,21,PHEV,20,Rambach,21 Rambach,True,2021
+2021-12-31,21,Sonstige,1,Rambach,21 Rambach,False,2021
+2021-12-31,21,Verbrenner,1189,Rambach,21 Rambach,False,2021
+2021-12-31,22,BEV,4,Heßloch,22 Heßloch,True,2021
+2021-12-31,22,HEV,10,Heßloch,22 Heßloch,False,2021
+2021-12-31,22,PHEV,5,Heßloch,22 Heßloch,True,2021
+2021-12-31,22,Verbrenner,409,Heßloch,22 Heßloch,False,2021
+2021-12-31,23,BEV,26,Kloppenheim,23 Kloppenheim,True,2021
+2021-12-31,23,Gas,11,Kloppenheim,23 Kloppenheim,False,2021
+2021-12-31,23,HEV,16,Kloppenheim,23 Kloppenheim,False,2021
+2021-12-31,23,PHEV,13,Kloppenheim,23 Kloppenheim,True,2021
+2021-12-31,23,Verbrenner,1221,Kloppenheim,23 Kloppenheim,False,2021
+2021-12-31,24,BEV,20,Igstadt,24 Igstadt,True,2021
+2021-12-31,24,Gas,13,Igstadt,24 Igstadt,False,2021
+2021-12-31,24,HEV,33,Igstadt,24 Igstadt,False,2021
+2021-12-31,24,PHEV,11,Igstadt,24 Igstadt,True,2021
+2021-12-31,24,Sonstige,5,Igstadt,24 Igstadt,False,2021
+2021-12-31,24,Verbrenner,1198,Igstadt,24 Igstadt,False,2021
+2021-12-31,25,BEV,66,Nordenstadt,25 Nordenstadt,True,2021
+2021-12-31,25,Gas,29,Nordenstadt,25 Nordenstadt,False,2021
+2021-12-31,25,HEV,284,Nordenstadt,25 Nordenstadt,False,2021
+2021-12-31,25,PHEV,372,Nordenstadt,25 Nordenstadt,True,2021
+2021-12-31,25,Sonstige,4,Nordenstadt,25 Nordenstadt,False,2021
+2021-12-31,25,Verbrenner,5092,Nordenstadt,25 Nordenstadt,False,2021
+2021-12-31,26,BEV,25,Delkenheim,26 Delkenheim,True,2021
+2021-12-31,26,Gas,13,Delkenheim,26 Delkenheim,False,2021
+2021-12-31,26,HEV,169,Delkenheim,26 Delkenheim,False,2021
+2021-12-31,26,PHEV,58,Delkenheim,26 Delkenheim,True,2021
+2021-12-31,26,Sonstige,4,Delkenheim,26 Delkenheim,False,2021
+2021-12-31,26,Verbrenner,3205,Delkenheim,26 Delkenheim,False,2021
+2021-12-31,27,BEV,93,Schierstein,27 Schierstein,True,2021
+2021-12-31,27,Gas,45,Schierstein,27 Schierstein,False,2021
+2021-12-31,27,HEV,188,Schierstein,27 Schierstein,False,2021
+2021-12-31,27,PHEV,124,Schierstein,27 Schierstein,True,2021
+2021-12-31,27,Sonstige,4,Schierstein,27 Schierstein,False,2021
+2021-12-31,27,Verbrenner,5829,Schierstein,27 Schierstein,False,2021
+2021-12-31,28,BEV,19,Frauenstein,28 Frauenstein,True,2021
+2021-12-31,28,Gas,7,Frauenstein,28 Frauenstein,False,2021
+2021-12-31,28,HEV,28,Frauenstein,28 Frauenstein,False,2021
+2021-12-31,28,PHEV,21,Frauenstein,28 Frauenstein,True,2021
+2021-12-31,28,Sonstige,1,Frauenstein,28 Frauenstein,False,2021
+2021-12-31,28,Verbrenner,1353,Frauenstein,28 Frauenstein,False,2021
+2021-12-31,31,BEV,28,Naurod,31 Naurod,True,2021
+2021-12-31,31,Gas,20,Naurod,31 Naurod,False,2021
+2021-12-31,31,HEV,79,Naurod,31 Naurod,False,2021
+2021-12-31,31,PHEV,37,Naurod,31 Naurod,True,2021
+2021-12-31,31,Sonstige,1,Naurod,31 Naurod,False,2021
+2021-12-31,31,Verbrenner,2522,Naurod,31 Naurod,False,2021
+2021-12-31,32,BEV,38,Auringen,32 Auringen,True,2021
+2021-12-31,32,Gas,11,Auringen,32 Auringen,False,2021
+2021-12-31,32,HEV,50,Auringen,32 Auringen,False,2021
+2021-12-31,32,PHEV,25,Auringen,32 Auringen,True,2021
+2021-12-31,32,Sonstige,4,Auringen,32 Auringen,False,2021
+2021-12-31,32,Verbrenner,1899,Auringen,32 Auringen,False,2021
+2021-12-31,33,BEV,15,Medenbach,33 Medenbach,True,2021
+2021-12-31,33,Gas,16,Medenbach,33 Medenbach,False,2021
+2021-12-31,33,HEV,66,Medenbach,33 Medenbach,False,2021
+2021-12-31,33,PHEV,24,Medenbach,33 Medenbach,True,2021
+2021-12-31,33,Sonstige,2,Medenbach,33 Medenbach,False,2021
+2021-12-31,33,Verbrenner,1500,Medenbach,33 Medenbach,False,2021
+2021-12-31,34,BEV,28,Breckenheim,34 Breckenheim,True,2021
+2021-12-31,34,Gas,17,Breckenheim,34 Breckenheim,False,2021
+2021-12-31,34,HEV,44,Breckenheim,34 Breckenheim,False,2021
+2021-12-31,34,PHEV,24,Breckenheim,34 Breckenheim,True,2021
+2021-12-31,34,Verbrenner,1963,Breckenheim,34 Breckenheim,False,2021
+2021-12-31,51,BEV,10,Amöneburg,51 Amöneburg,True,2021
+2021-12-31,51,Gas,19,Amöneburg,51 Amöneburg,False,2021
+2021-12-31,51,HEV,35,Amöneburg,51 Amöneburg,False,2021
+2021-12-31,51,PHEV,12,Amöneburg,51 Amöneburg,True,2021
+2021-12-31,51,Verbrenner,996,Amöneburg,51 Amöneburg,False,2021
+2021-12-31,52,BEV,102,Kastel,52 Kastel,True,2021
+2021-12-31,52,Gas,70,Kastel,52 Kastel,False,2021
+2021-12-31,52,HEV,272,Kastel,52 Kastel,False,2021
+2021-12-31,52,PHEV,125,Kastel,52 Kastel,True,2021
+2021-12-31,52,Sonstige,2,Kastel,52 Kastel,False,2021
+2021-12-31,52,Verbrenner,6249,Kastel,52 Kastel,False,2021
+2021-12-31,53,BEV,45,Kostheim,53 Kostheim,True,2021
+2021-12-31,53,Gas,59,Kostheim,53 Kostheim,False,2021
+2021-12-31,53,HEV,109,Kostheim,53 Kostheim,False,2021
+2021-12-31,53,PHEV,48,Kostheim,53 Kostheim,True,2021
+2021-12-31,53,Sonstige,1,Kostheim,53 Kostheim,False,2021
+2021-12-31,53,Verbrenner,6039,Kostheim,53 Kostheim,False,2021
+2021-12-31,99,BEV,3,Ohne Zuordnung,99 Ohne Zuordnung,True,2021
+2021-12-31,99,HEV,4,Ohne Zuordnung,99 Ohne Zuordnung,False,2021
+2021-12-31,99,PHEV,5,Ohne Zuordnung,99 Ohne Zuordnung,True,2021
+2021-12-31,99,Verbrenner,33,Ohne Zuordnung,99 Ohne Zuordnung,False,2021
+2022-06-30,01,BEV,219,Mitte,01 Mitte,True,2022
+2022-06-30,01,Gas,85,Mitte,01 Mitte,False,2022
+2022-06-30,01,HEV,279,Mitte,01 Mitte,False,2022
+2022-06-30,01,PHEV,252,Mitte,01 Mitte,True,2022
+2022-06-30,01,Sonstige,1,Mitte,01 Mitte,False,2022
+2022-06-30,01,Verbrenner,7143,Mitte,01 Mitte,False,2022
+2022-06-30,02,BEV,236,Nordost,02 Nordost,True,2022
+2022-06-30,02,Gas,71,Nordost,02 Nordost,False,2022
+2022-06-30,02,HEV,445,Nordost,02 Nordost,False,2022
+2022-06-30,02,PHEV,309,Nordost,02 Nordost,True,2022
+2022-06-30,02,Sonstige,4,Nordost,02 Nordost,False,2022
+2022-06-30,02,Verbrenner,11114,Nordost,02 Nordost,False,2022
+2022-06-30,03,BEV,1160,Südost,03 Südost,True,2022
+2022-06-30,03,Gas,128,Südost,03 Südost,False,2022
+2022-06-30,03,HEV,857,Südost,03 Südost,False,2022
+2022-06-30,03,PHEV,717,Südost,03 Südost,True,2022
+2022-06-30,03,Sonstige,6,Südost,03 Südost,False,2022
+2022-06-30,03,Verbrenner,12123,Südost,03 Südost,False,2022
+2022-06-30,06,BEV,75,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2022
+2022-06-30,06,Gas,71,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2022
+2022-06-30,06,HEV,157,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2022
+2022-06-30,06,PHEV,79,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2022
+2022-06-30,06,Sonstige,2,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2022
+2022-06-30,06,Verbrenner,7676,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2022
+2022-06-30,07,BEV,14,Klarenthal,07 Klarenthal,True,2022
+2022-06-30,07,Gas,26,Klarenthal,07 Klarenthal,False,2022
+2022-06-30,07,HEV,98,Klarenthal,07 Klarenthal,False,2022
+2022-06-30,07,PHEV,26,Klarenthal,07 Klarenthal,True,2022
+2022-06-30,07,Sonstige,4,Klarenthal,07 Klarenthal,False,2022
+2022-06-30,07,Verbrenner,3713,Klarenthal,07 Klarenthal,False,2022
+2022-06-30,08,BEV,32,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2022
+2022-06-30,08,Gas,62,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2022
+2022-06-30,08,HEV,105,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2022
+2022-06-30,08,PHEV,40,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2022
+2022-06-30,08,Sonstige,2,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2022
+2022-06-30,08,Verbrenner,4486,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2022
+2022-06-30,11,BEV,107,Sonnenberg,11 Sonnenberg,True,2022
+2022-06-30,11,Gas,20,Sonnenberg,11 Sonnenberg,False,2022
+2022-06-30,11,HEV,162,Sonnenberg,11 Sonnenberg,False,2022
+2022-06-30,11,PHEV,107,Sonnenberg,11 Sonnenberg,True,2022
+2022-06-30,11,Sonstige,4,Sonnenberg,11 Sonnenberg,False,2022
+2022-06-30,11,Verbrenner,4437,Sonnenberg,11 Sonnenberg,False,2022
+2022-06-30,12,BEV,105,Bierstadt,12 Bierstadt,True,2022
+2022-06-30,12,Gas,60,Bierstadt,12 Bierstadt,False,2022
+2022-06-30,12,HEV,141,Bierstadt,12 Bierstadt,False,2022
+2022-06-30,12,PHEV,82,Bierstadt,12 Bierstadt,True,2022
+2022-06-30,12,Sonstige,6,Bierstadt,12 Bierstadt,False,2022
+2022-06-30,12,Verbrenner,5905,Bierstadt,12 Bierstadt,False,2022
+2022-06-30,13,BEV,75,Erbenheim,13 Erbenheim,True,2022
+2022-06-30,13,Gas,34,Erbenheim,13 Erbenheim,False,2022
+2022-06-30,13,HEV,203,Erbenheim,13 Erbenheim,False,2022
+2022-06-30,13,PHEV,89,Erbenheim,13 Erbenheim,True,2022
+2022-06-30,13,Verbrenner,5039,Erbenheim,13 Erbenheim,False,2022
+2022-06-30,14,BEV,229,Biebrich,14 Biebrich,True,2022
+2022-06-30,14,Gas,134,Biebrich,14 Biebrich,False,2022
+2022-06-30,14,HEV,504,Biebrich,14 Biebrich,False,2022
+2022-06-30,14,PHEV,294,Biebrich,14 Biebrich,True,2022
+2022-06-30,14,Sonstige,8,Biebrich,14 Biebrich,False,2022
+2022-06-30,14,Verbrenner,16802,Biebrich,14 Biebrich,False,2022
+2022-06-30,16,BEV,136,Dotzheim,16 Dotzheim,True,2022
+2022-06-30,16,Gas,92,Dotzheim,16 Dotzheim,False,2022
+2022-06-30,16,HEV,305,Dotzheim,16 Dotzheim,False,2022
+2022-06-30,16,PHEV,132,Dotzheim,16 Dotzheim,True,2022
+2022-06-30,16,Sonstige,4,Dotzheim,16 Dotzheim,False,2022
+2022-06-30,16,Verbrenner,11639,Dotzheim,16 Dotzheim,False,2022
+2022-06-30,21,BEV,20,Rambach,21 Rambach,True,2022
+2022-06-30,21,Gas,8,Rambach,21 Rambach,False,2022
+2022-06-30,21,HEV,23,Rambach,21 Rambach,False,2022
+2022-06-30,21,PHEV,23,Rambach,21 Rambach,True,2022
+2022-06-30,21,Sonstige,1,Rambach,21 Rambach,False,2022
+2022-06-30,21,Verbrenner,1196,Rambach,21 Rambach,False,2022
+2022-06-30,22,BEV,7,Heßloch,22 Heßloch,True,2022
+2022-06-30,22,Gas,1,Heßloch,22 Heßloch,False,2022
+2022-06-30,22,HEV,11,Heßloch,22 Heßloch,False,2022
+2022-06-30,22,PHEV,5,Heßloch,22 Heßloch,True,2022
+2022-06-30,22,Verbrenner,410,Heßloch,22 Heßloch,False,2022
+2022-06-30,23,BEV,32,Kloppenheim,23 Kloppenheim,True,2022
+2022-06-30,23,Gas,11,Kloppenheim,23 Kloppenheim,False,2022
+2022-06-30,23,HEV,24,Kloppenheim,23 Kloppenheim,False,2022
+2022-06-30,23,PHEV,15,Kloppenheim,23 Kloppenheim,True,2022
+2022-06-30,23,Verbrenner,1232,Kloppenheim,23 Kloppenheim,False,2022
+2022-06-30,24,BEV,21,Igstadt,24 Igstadt,True,2022
+2022-06-30,24,Gas,14,Igstadt,24 Igstadt,False,2022
+2022-06-30,24,HEV,40,Igstadt,24 Igstadt,False,2022
+2022-06-30,24,PHEV,13,Igstadt,24 Igstadt,True,2022
+2022-06-30,24,Sonstige,5,Igstadt,24 Igstadt,False,2022
+2022-06-30,24,Verbrenner,1221,Igstadt,24 Igstadt,False,2022
+2022-06-30,25,BEV,83,Nordenstadt,25 Nordenstadt,True,2022
+2022-06-30,25,Gas,30,Nordenstadt,25 Nordenstadt,False,2022
+2022-06-30,25,HEV,318,Nordenstadt,25 Nordenstadt,False,2022
+2022-06-30,25,PHEV,424,Nordenstadt,25 Nordenstadt,True,2022
+2022-06-30,25,Sonstige,4,Nordenstadt,25 Nordenstadt,False,2022
+2022-06-30,25,Verbrenner,5151,Nordenstadt,25 Nordenstadt,False,2022
+2022-06-30,26,BEV,36,Delkenheim,26 Delkenheim,True,2022
+2022-06-30,26,Gas,14,Delkenheim,26 Delkenheim,False,2022
+2022-06-30,26,HEV,287,Delkenheim,26 Delkenheim,False,2022
+2022-06-30,26,PHEV,74,Delkenheim,26 Delkenheim,True,2022
+2022-06-30,26,Sonstige,4,Delkenheim,26 Delkenheim,False,2022
+2022-06-30,26,Verbrenner,3214,Delkenheim,26 Delkenheim,False,2022
+2022-06-30,27,BEV,112,Schierstein,27 Schierstein,True,2022
+2022-06-30,27,Gas,43,Schierstein,27 Schierstein,False,2022
+2022-06-30,27,HEV,218,Schierstein,27 Schierstein,False,2022
+2022-06-30,27,PHEV,154,Schierstein,27 Schierstein,True,2022
+2022-06-30,27,Sonstige,4,Schierstein,27 Schierstein,False,2022
+2022-06-30,27,Verbrenner,5773,Schierstein,27 Schierstein,False,2022
+2022-06-30,28,BEV,26,Frauenstein,28 Frauenstein,True,2022
+2022-06-30,28,Gas,8,Frauenstein,28 Frauenstein,False,2022
+2022-06-30,28,HEV,31,Frauenstein,28 Frauenstein,False,2022
+2022-06-30,28,PHEV,24,Frauenstein,28 Frauenstein,True,2022
+2022-06-30,28,Sonstige,1,Frauenstein,28 Frauenstein,False,2022
+2022-06-30,28,Verbrenner,1373,Frauenstein,28 Frauenstein,False,2022
+2022-06-30,31,BEV,33,Naurod,31 Naurod,True,2022
+2022-06-30,31,Gas,24,Naurod,31 Naurod,False,2022
+2022-06-30,31,HEV,90,Naurod,31 Naurod,False,2022
+2022-06-30,31,PHEV,42,Naurod,31 Naurod,True,2022
+2022-06-30,31,Sonstige,1,Naurod,31 Naurod,False,2022
+2022-06-30,31,Verbrenner,2550,Naurod,31 Naurod,False,2022
+2022-06-30,32,BEV,47,Auringen,32 Auringen,True,2022
+2022-06-30,32,Gas,10,Auringen,32 Auringen,False,2022
+2022-06-30,32,HEV,59,Auringen,32 Auringen,False,2022
+2022-06-30,32,PHEV,32,Auringen,32 Auringen,True,2022
+2022-06-30,32,Sonstige,4,Auringen,32 Auringen,False,2022
+2022-06-30,32,Verbrenner,1887,Auringen,32 Auringen,False,2022
+2022-06-30,33,BEV,20,Medenbach,33 Medenbach,True,2022
+2022-06-30,33,Gas,15,Medenbach,33 Medenbach,False,2022
+2022-06-30,33,HEV,79,Medenbach,33 Medenbach,False,2022
+2022-06-30,33,PHEV,24,Medenbach,33 Medenbach,True,2022
+2022-06-30,33,Sonstige,2,Medenbach,33 Medenbach,False,2022
+2022-06-30,33,Verbrenner,1515,Medenbach,33 Medenbach,False,2022
+2022-06-30,34,BEV,36,Breckenheim,34 Breckenheim,True,2022
+2022-06-30,34,Gas,19,Breckenheim,34 Breckenheim,False,2022
+2022-06-30,34,HEV,51,Breckenheim,34 Breckenheim,False,2022
+2022-06-30,34,PHEV,28,Breckenheim,34 Breckenheim,True,2022
+2022-06-30,34,Sonstige,1,Breckenheim,34 Breckenheim,False,2022
+2022-06-30,34,Verbrenner,1968,Breckenheim,34 Breckenheim,False,2022
+2022-06-30,51,BEV,9,Amöneburg,51 Amöneburg,True,2022
+2022-06-30,51,Gas,18,Amöneburg,51 Amöneburg,False,2022
+2022-06-30,51,HEV,48,Amöneburg,51 Amöneburg,False,2022
+2022-06-30,51,PHEV,12,Amöneburg,51 Amöneburg,True,2022
+2022-06-30,51,Verbrenner,980,Amöneburg,51 Amöneburg,False,2022
+2022-06-30,52,BEV,105,Kastel,52 Kastel,True,2022
+2022-06-30,52,Gas,70,Kastel,52 Kastel,False,2022
+2022-06-30,52,HEV,291,Kastel,52 Kastel,False,2022
+2022-06-30,52,PHEV,151,Kastel,52 Kastel,True,2022
+2022-06-30,52,Sonstige,2,Kastel,52 Kastel,False,2022
+2022-06-30,52,Verbrenner,6276,Kastel,52 Kastel,False,2022
+2022-06-30,53,BEV,55,Kostheim,53 Kostheim,True,2022
+2022-06-30,53,Gas,61,Kostheim,53 Kostheim,False,2022
+2022-06-30,53,HEV,121,Kostheim,53 Kostheim,False,2022
+2022-06-30,53,PHEV,52,Kostheim,53 Kostheim,True,2022
+2022-06-30,53,Sonstige,1,Kostheim,53 Kostheim,False,2022
+2022-06-30,53,Verbrenner,6042,Kostheim,53 Kostheim,False,2022
+2022-06-30,99,BEV,3,Ohne Zuordnung,99 Ohne Zuordnung,True,2022
+2022-06-30,99,HEV,8,Ohne Zuordnung,99 Ohne Zuordnung,False,2022
+2022-06-30,99,PHEV,7,Ohne Zuordnung,99 Ohne Zuordnung,True,2022
+2022-06-30,99,Verbrenner,42,Ohne Zuordnung,99 Ohne Zuordnung,False,2022
+2022-12-31,01,BEV,276,Mitte,01 Mitte,True,2022
+2022-12-31,01,Gas,87,Mitte,01 Mitte,False,2022
+2022-12-31,01,HEV,301,Mitte,01 Mitte,False,2022
+2022-12-31,01,PHEV,302,Mitte,01 Mitte,True,2022
+2022-12-31,01,Sonstige,1,Mitte,01 Mitte,False,2022
+2022-12-31,01,Verbrenner,6960,Mitte,01 Mitte,False,2022
+2022-12-31,02,BEV,305,Nordost,02 Nordost,True,2022
+2022-12-31,02,Gas,68,Nordost,02 Nordost,False,2022
+2022-12-31,02,HEV,473,Nordost,02 Nordost,False,2022
+2022-12-31,02,PHEV,358,Nordost,02 Nordost,True,2022
+2022-12-31,02,Sonstige,4,Nordost,02 Nordost,False,2022
+2022-12-31,02,Verbrenner,10685,Nordost,02 Nordost,False,2022
+2022-12-31,03,BEV,462,Südost,03 Südost,True,2022
+2022-12-31,03,Gas,122,Südost,03 Südost,False,2022
+2022-12-31,03,HEV,1000,Südost,03 Südost,False,2022
+2022-12-31,03,PHEV,759,Südost,03 Südost,True,2022
+2022-12-31,03,Sonstige,7,Südost,03 Südost,False,2022
+2022-12-31,03,Verbrenner,11763,Südost,03 Südost,False,2022
+2022-12-31,06,BEV,99,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2022
+2022-12-31,06,Gas,65,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2022
+2022-12-31,06,HEV,188,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2022
+2022-12-31,06,PHEV,92,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2022
+2022-12-31,06,Sonstige,2,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2022
+2022-12-31,06,Verbrenner,7532,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2022
+2022-12-31,07,BEV,21,Klarenthal,07 Klarenthal,True,2022
+2022-12-31,07,Gas,30,Klarenthal,07 Klarenthal,False,2022
+2022-12-31,07,HEV,121,Klarenthal,07 Klarenthal,False,2022
+2022-12-31,07,PHEV,34,Klarenthal,07 Klarenthal,True,2022
+2022-12-31,07,Sonstige,4,Klarenthal,07 Klarenthal,False,2022
+2022-12-31,07,Verbrenner,3640,Klarenthal,07 Klarenthal,False,2022
+2022-12-31,08,BEV,38,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2022
+2022-12-31,08,Gas,67,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2022
+2022-12-31,08,HEV,117,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2022
+2022-12-31,08,PHEV,42,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2022
+2022-12-31,08,Sonstige,2,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2022
+2022-12-31,08,Verbrenner,4302,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2022
+2022-12-31,11,BEV,141,Sonnenberg,11 Sonnenberg,True,2022
+2022-12-31,11,Gas,18,Sonnenberg,11 Sonnenberg,False,2022
+2022-12-31,11,HEV,182,Sonnenberg,11 Sonnenberg,False,2022
+2022-12-31,11,PHEV,127,Sonnenberg,11 Sonnenberg,True,2022
+2022-12-31,11,Sonstige,4,Sonnenberg,11 Sonnenberg,False,2022
+2022-12-31,11,Verbrenner,4240,Sonnenberg,11 Sonnenberg,False,2022
+2022-12-31,12,BEV,124,Bierstadt,12 Bierstadt,True,2022
+2022-12-31,12,Gas,55,Bierstadt,12 Bierstadt,False,2022
+2022-12-31,12,HEV,157,Bierstadt,12 Bierstadt,False,2022
+2022-12-31,12,PHEV,103,Bierstadt,12 Bierstadt,True,2022
+2022-12-31,12,Sonstige,6,Bierstadt,12 Bierstadt,False,2022
+2022-12-31,12,Verbrenner,5760,Bierstadt,12 Bierstadt,False,2022
+2022-12-31,13,BEV,100,Erbenheim,13 Erbenheim,True,2022
+2022-12-31,13,Gas,35,Erbenheim,13 Erbenheim,False,2022
+2022-12-31,13,HEV,214,Erbenheim,13 Erbenheim,False,2022
+2022-12-31,13,PHEV,129,Erbenheim,13 Erbenheim,True,2022
+2022-12-31,13,Verbrenner,4945,Erbenheim,13 Erbenheim,False,2022
+2022-12-31,14,BEV,288,Biebrich,14 Biebrich,True,2022
+2022-12-31,14,Gas,139,Biebrich,14 Biebrich,False,2022
+2022-12-31,14,HEV,568,Biebrich,14 Biebrich,False,2022
+2022-12-31,14,PHEV,360,Biebrich,14 Biebrich,True,2022
+2022-12-31,14,Sonstige,8,Biebrich,14 Biebrich,False,2022
+2022-12-31,14,Verbrenner,16369,Biebrich,14 Biebrich,False,2022
+2022-12-31,16,BEV,174,Dotzheim,16 Dotzheim,True,2022
+2022-12-31,16,Gas,89,Dotzheim,16 Dotzheim,False,2022
+2022-12-31,16,HEV,384,Dotzheim,16 Dotzheim,False,2022
+2022-12-31,16,PHEV,191,Dotzheim,16 Dotzheim,True,2022
+2022-12-31,16,Sonstige,4,Dotzheim,16 Dotzheim,False,2022
+2022-12-31,16,Verbrenner,11357,Dotzheim,16 Dotzheim,False,2022
+2022-12-31,21,BEV,25,Rambach,21 Rambach,True,2022
+2022-12-31,21,Gas,8,Rambach,21 Rambach,False,2022
+2022-12-31,21,HEV,25,Rambach,21 Rambach,False,2022
+2022-12-31,21,PHEV,28,Rambach,21 Rambach,True,2022
+2022-12-31,21,Sonstige,1,Rambach,21 Rambach,False,2022
+2022-12-31,21,Verbrenner,1146,Rambach,21 Rambach,False,2022
+2022-12-31,22,BEV,8,Heßloch,22 Heßloch,True,2022
+2022-12-31,22,Gas,2,Heßloch,22 Heßloch,False,2022
+2022-12-31,22,HEV,12,Heßloch,22 Heßloch,False,2022
+2022-12-31,22,PHEV,5,Heßloch,22 Heßloch,True,2022
+2022-12-31,22,Verbrenner,401,Heßloch,22 Heßloch,False,2022
+2022-12-31,23,BEV,37,Kloppenheim,23 Kloppenheim,True,2022
+2022-12-31,23,Gas,10,Kloppenheim,23 Kloppenheim,False,2022
+2022-12-31,23,HEV,28,Kloppenheim,23 Kloppenheim,False,2022
+2022-12-31,23,PHEV,17,Kloppenheim,23 Kloppenheim,True,2022
+2022-12-31,23,Verbrenner,1179,Kloppenheim,23 Kloppenheim,False,2022
+2022-12-31,24,BEV,23,Igstadt,24 Igstadt,True,2022
+2022-12-31,24,Gas,14,Igstadt,24 Igstadt,False,2022
+2022-12-31,24,HEV,39,Igstadt,24 Igstadt,False,2022
+2022-12-31,24,PHEV,22,Igstadt,24 Igstadt,True,2022
+2022-12-31,24,Sonstige,5,Igstadt,24 Igstadt,False,2022
+2022-12-31,24,Verbrenner,1191,Igstadt,24 Igstadt,False,2022
+2022-12-31,25,BEV,108,Nordenstadt,25 Nordenstadt,True,2022
+2022-12-31,25,Gas,35,Nordenstadt,25 Nordenstadt,False,2022
+2022-12-31,25,HEV,352,Nordenstadt,25 Nordenstadt,False,2022
+2022-12-31,25,PHEV,537,Nordenstadt,25 Nordenstadt,True,2022
+2022-12-31,25,Sonstige,4,Nordenstadt,25 Nordenstadt,False,2022
+2022-12-31,25,Verbrenner,5083,Nordenstadt,25 Nordenstadt,False,2022
+2022-12-31,26,BEV,46,Delkenheim,26 Delkenheim,True,2022
+2022-12-31,26,Gas,14,Delkenheim,26 Delkenheim,False,2022
+2022-12-31,26,HEV,300,Delkenheim,26 Delkenheim,False,2022
+2022-12-31,26,PHEV,104,Delkenheim,26 Delkenheim,True,2022
+2022-12-31,26,Sonstige,4,Delkenheim,26 Delkenheim,False,2022
+2022-12-31,26,Verbrenner,3123,Delkenheim,26 Delkenheim,False,2022
+2022-12-31,27,BEV,143,Schierstein,27 Schierstein,True,2022
+2022-12-31,27,Gas,39,Schierstein,27 Schierstein,False,2022
+2022-12-31,27,HEV,241,Schierstein,27 Schierstein,False,2022
+2022-12-31,27,PHEV,193,Schierstein,27 Schierstein,True,2022
+2022-12-31,27,Sonstige,4,Schierstein,27 Schierstein,False,2022
+2022-12-31,27,Verbrenner,5672,Schierstein,27 Schierstein,False,2022
+2022-12-31,28,BEV,41,Frauenstein,28 Frauenstein,True,2022
+2022-12-31,28,Gas,8,Frauenstein,28 Frauenstein,False,2022
+2022-12-31,28,HEV,38,Frauenstein,28 Frauenstein,False,2022
+2022-12-31,28,PHEV,29,Frauenstein,28 Frauenstein,True,2022
+2022-12-31,28,Sonstige,1,Frauenstein,28 Frauenstein,False,2022
+2022-12-31,28,Verbrenner,1317,Frauenstein,28 Frauenstein,False,2022
+2022-12-31,31,BEV,50,Naurod,31 Naurod,True,2022
+2022-12-31,31,Gas,21,Naurod,31 Naurod,False,2022
+2022-12-31,31,HEV,99,Naurod,31 Naurod,False,2022
+2022-12-31,31,PHEV,50,Naurod,31 Naurod,True,2022
+2022-12-31,31,Sonstige,1,Naurod,31 Naurod,False,2022
+2022-12-31,31,Verbrenner,2448,Naurod,31 Naurod,False,2022
+2022-12-31,32,BEV,62,Auringen,32 Auringen,True,2022
+2022-12-31,32,Gas,8,Auringen,32 Auringen,False,2022
+2022-12-31,32,HEV,63,Auringen,32 Auringen,False,2022
+2022-12-31,32,PHEV,38,Auringen,32 Auringen,True,2022
+2022-12-31,32,Sonstige,4,Auringen,32 Auringen,False,2022
+2022-12-31,32,Verbrenner,1835,Auringen,32 Auringen,False,2022
+2022-12-31,33,BEV,25,Medenbach,33 Medenbach,True,2022
+2022-12-31,33,Gas,16,Medenbach,33 Medenbach,False,2022
+2022-12-31,33,HEV,88,Medenbach,33 Medenbach,False,2022
+2022-12-31,33,PHEV,31,Medenbach,33 Medenbach,True,2022
+2022-12-31,33,Sonstige,2,Medenbach,33 Medenbach,False,2022
+2022-12-31,33,Verbrenner,1472,Medenbach,33 Medenbach,False,2022
+2022-12-31,34,BEV,47,Breckenheim,34 Breckenheim,True,2022
+2022-12-31,34,Gas,19,Breckenheim,34 Breckenheim,False,2022
+2022-12-31,34,HEV,52,Breckenheim,34 Breckenheim,False,2022
+2022-12-31,34,PHEV,35,Breckenheim,34 Breckenheim,True,2022
+2022-12-31,34,Sonstige,2,Breckenheim,34 Breckenheim,False,2022
+2022-12-31,34,Verbrenner,1914,Breckenheim,34 Breckenheim,False,2022
+2022-12-31,51,BEV,10,Amöneburg,51 Amöneburg,True,2022
+2022-12-31,51,Gas,17,Amöneburg,51 Amöneburg,False,2022
+2022-12-31,51,HEV,60,Amöneburg,51 Amöneburg,False,2022
+2022-12-31,51,PHEV,15,Amöneburg,51 Amöneburg,True,2022
+2022-12-31,51,Verbrenner,997,Amöneburg,51 Amöneburg,False,2022
+2022-12-31,52,BEV,156,Kastel,52 Kastel,True,2022
+2022-12-31,52,Gas,68,Kastel,52 Kastel,False,2022
+2022-12-31,52,HEV,328,Kastel,52 Kastel,False,2022
+2022-12-31,52,PHEV,197,Kastel,52 Kastel,True,2022
+2022-12-31,52,Sonstige,2,Kastel,52 Kastel,False,2022
+2022-12-31,52,Verbrenner,6240,Kastel,52 Kastel,False,2022
+2022-12-31,53,BEV,76,Kostheim,53 Kostheim,True,2022
+2022-12-31,53,Gas,60,Kostheim,53 Kostheim,False,2022
+2022-12-31,53,HEV,139,Kostheim,53 Kostheim,False,2022
+2022-12-31,53,PHEV,68,Kostheim,53 Kostheim,True,2022
+2022-12-31,53,Sonstige,1,Kostheim,53 Kostheim,False,2022
+2022-12-31,53,Verbrenner,5945,Kostheim,53 Kostheim,False,2022
+2022-12-31,99,BEV,5,Ohne Zuordnung,99 Ohne Zuordnung,True,2022
+2022-12-31,99,HEV,8,Ohne Zuordnung,99 Ohne Zuordnung,False,2022
+2022-12-31,99,PHEV,5,Ohne Zuordnung,99 Ohne Zuordnung,True,2022
+2022-12-31,99,Verbrenner,43,Ohne Zuordnung,99 Ohne Zuordnung,False,2022
+2023-06-30,01,BEV,297,Mitte,01 Mitte,True,2023
+2023-06-30,01,Gas,82,Mitte,01 Mitte,False,2023
+2023-06-30,01,HEV,354,Mitte,01 Mitte,False,2023
+2023-06-30,01,PHEV,309,Mitte,01 Mitte,True,2023
+2023-06-30,01,Sonstige,1,Mitte,01 Mitte,False,2023
+2023-06-30,01,Verbrenner,6909,Mitte,01 Mitte,False,2023
+2023-06-30,02,BEV,383,Nordost,02 Nordost,True,2023
+2023-06-30,02,Gas,66,Nordost,02 Nordost,False,2023
+2023-06-30,02,HEV,518,Nordost,02 Nordost,False,2023
+2023-06-30,02,PHEV,379,Nordost,02 Nordost,True,2023
+2023-06-30,02,Sonstige,4,Nordost,02 Nordost,False,2023
+2023-06-30,02,Verbrenner,10827,Nordost,02 Nordost,False,2023
+2023-06-30,03,BEV,580,Südost,03 Südost,True,2023
+2023-06-30,03,Gas,122,Südost,03 Südost,False,2023
+2023-06-30,03,HEV,1245,Südost,03 Südost,False,2023
+2023-06-30,03,PHEV,774,Südost,03 Südost,True,2023
+2023-06-30,03,Sonstige,8,Südost,03 Südost,False,2023
+2023-06-30,03,Verbrenner,11635,Südost,03 Südost,False,2023
+2023-06-30,06,BEV,113,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2023
+2023-06-30,06,Gas,66,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2023
+2023-06-30,06,HEV,232,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2023
+2023-06-30,06,PHEV,84,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2023
+2023-06-30,06,Sonstige,2,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2023
+2023-06-30,06,Verbrenner,7554,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2023
+2023-06-30,07,BEV,31,Klarenthal,07 Klarenthal,True,2023
+2023-06-30,07,Gas,29,Klarenthal,07 Klarenthal,False,2023
+2023-06-30,07,HEV,139,Klarenthal,07 Klarenthal,False,2023
+2023-06-30,07,PHEV,31,Klarenthal,07 Klarenthal,True,2023
+2023-06-30,07,Sonstige,4,Klarenthal,07 Klarenthal,False,2023
+2023-06-30,07,Verbrenner,3757,Klarenthal,07 Klarenthal,False,2023
+2023-06-30,08,BEV,49,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2023
+2023-06-30,08,Gas,65,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2023
+2023-06-30,08,HEV,135,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2023
+2023-06-30,08,PHEV,45,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2023
+2023-06-30,08,Sonstige,2,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2023
+2023-06-30,08,Verbrenner,4360,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2023
+2023-06-30,11,BEV,153,Sonnenberg,11 Sonnenberg,True,2023
+2023-06-30,11,Gas,20,Sonnenberg,11 Sonnenberg,False,2023
+2023-06-30,11,HEV,207,Sonnenberg,11 Sonnenberg,False,2023
+2023-06-30,11,PHEV,134,Sonnenberg,11 Sonnenberg,True,2023
+2023-06-30,11,Sonstige,4,Sonnenberg,11 Sonnenberg,False,2023
+2023-06-30,11,Verbrenner,4265,Sonnenberg,11 Sonnenberg,False,2023
+2023-06-30,12,BEV,143,Bierstadt,12 Bierstadt,True,2023
+2023-06-30,12,Gas,58,Bierstadt,12 Bierstadt,False,2023
+2023-06-30,12,HEV,205,Bierstadt,12 Bierstadt,False,2023
+2023-06-30,12,PHEV,106,Bierstadt,12 Bierstadt,True,2023
+2023-06-30,12,Sonstige,6,Bierstadt,12 Bierstadt,False,2023
+2023-06-30,12,Verbrenner,5806,Bierstadt,12 Bierstadt,False,2023
+2023-06-30,13,BEV,139,Erbenheim,13 Erbenheim,True,2023
+2023-06-30,13,Gas,34,Erbenheim,13 Erbenheim,False,2023
+2023-06-30,13,HEV,266,Erbenheim,13 Erbenheim,False,2023
+2023-06-30,13,PHEV,142,Erbenheim,13 Erbenheim,True,2023
+2023-06-30,13,Verbrenner,4953,Erbenheim,13 Erbenheim,False,2023
+2023-06-30,14,BEV,315,Biebrich,14 Biebrich,True,2023
+2023-06-30,14,Gas,142,Biebrich,14 Biebrich,False,2023
+2023-06-30,14,HEV,656,Biebrich,14 Biebrich,False,2023
+2023-06-30,14,PHEV,384,Biebrich,14 Biebrich,True,2023
+2023-06-30,14,Sonstige,8,Biebrich,14 Biebrich,False,2023
+2023-06-30,14,Verbrenner,16340,Biebrich,14 Biebrich,False,2023
+2023-06-30,16,BEV,186,Dotzheim,16 Dotzheim,True,2023
+2023-06-30,16,Gas,82,Dotzheim,16 Dotzheim,False,2023
+2023-06-30,16,HEV,438,Dotzheim,16 Dotzheim,False,2023
+2023-06-30,16,PHEV,196,Dotzheim,16 Dotzheim,True,2023
+2023-06-30,16,Sonstige,3,Dotzheim,16 Dotzheim,False,2023
+2023-06-30,16,Verbrenner,11556,Dotzheim,16 Dotzheim,False,2023
+2023-06-30,21,BEV,27,Rambach,21 Rambach,True,2023
+2023-06-30,21,Gas,7,Rambach,21 Rambach,False,2023
+2023-06-30,21,HEV,31,Rambach,21 Rambach,False,2023
+2023-06-30,21,PHEV,27,Rambach,21 Rambach,True,2023
+2023-06-30,21,Sonstige,1,Rambach,21 Rambach,False,2023
+2023-06-30,21,Verbrenner,1174,Rambach,21 Rambach,False,2023
+2023-06-30,22,BEV,9,Heßloch,22 Heßloch,True,2023
+2023-06-30,22,Gas,2,Heßloch,22 Heßloch,False,2023
+2023-06-30,22,HEV,12,Heßloch,22 Heßloch,False,2023
+2023-06-30,22,PHEV,6,Heßloch,22 Heßloch,True,2023
+2023-06-30,22,Verbrenner,403,Heßloch,22 Heßloch,False,2023
+2023-06-30,23,BEV,42,Kloppenheim,23 Kloppenheim,True,2023
+2023-06-30,23,Gas,8,Kloppenheim,23 Kloppenheim,False,2023
+2023-06-30,23,HEV,34,Kloppenheim,23 Kloppenheim,False,2023
+2023-06-30,23,PHEV,21,Kloppenheim,23 Kloppenheim,True,2023
+2023-06-30,23,Verbrenner,1175,Kloppenheim,23 Kloppenheim,False,2023
+2023-06-30,24,BEV,26,Igstadt,24 Igstadt,True,2023
+2023-06-30,24,Gas,14,Igstadt,24 Igstadt,False,2023
+2023-06-30,24,HEV,50,Igstadt,24 Igstadt,False,2023
+2023-06-30,24,PHEV,22,Igstadt,24 Igstadt,True,2023
+2023-06-30,24,Sonstige,5,Igstadt,24 Igstadt,False,2023
+2023-06-30,24,Verbrenner,1208,Igstadt,24 Igstadt,False,2023
+2023-06-30,25,BEV,137,Nordenstadt,25 Nordenstadt,True,2023
+2023-06-30,25,Gas,33,Nordenstadt,25 Nordenstadt,False,2023
+2023-06-30,25,HEV,429,Nordenstadt,25 Nordenstadt,False,2023
+2023-06-30,25,PHEV,562,Nordenstadt,25 Nordenstadt,True,2023
+2023-06-30,25,Sonstige,5,Nordenstadt,25 Nordenstadt,False,2023
+2023-06-30,25,Verbrenner,5147,Nordenstadt,25 Nordenstadt,False,2023
+2023-06-30,26,BEV,61,Delkenheim,26 Delkenheim,True,2023
+2023-06-30,26,Gas,15,Delkenheim,26 Delkenheim,False,2023
+2023-06-30,26,HEV,391,Delkenheim,26 Delkenheim,False,2023
+2023-06-30,26,PHEV,128,Delkenheim,26 Delkenheim,True,2023
+2023-06-30,26,Sonstige,4,Delkenheim,26 Delkenheim,False,2023
+2023-06-30,26,Verbrenner,3083,Delkenheim,26 Delkenheim,False,2023
+2023-06-30,27,BEV,162,Schierstein,27 Schierstein,True,2023
+2023-06-30,27,Gas,42,Schierstein,27 Schierstein,False,2023
+2023-06-30,27,HEV,270,Schierstein,27 Schierstein,False,2023
+2023-06-30,27,PHEV,215,Schierstein,27 Schierstein,True,2023
+2023-06-30,27,Sonstige,4,Schierstein,27 Schierstein,False,2023
+2023-06-30,27,Verbrenner,5690,Schierstein,27 Schierstein,False,2023
+2023-06-30,28,BEV,50,Frauenstein,28 Frauenstein,True,2023
+2023-06-30,28,Gas,9,Frauenstein,28 Frauenstein,False,2023
+2023-06-30,28,HEV,40,Frauenstein,28 Frauenstein,False,2023
+2023-06-30,28,PHEV,30,Frauenstein,28 Frauenstein,True,2023
+2023-06-30,28,Sonstige,1,Frauenstein,28 Frauenstein,False,2023
+2023-06-30,28,Verbrenner,1334,Frauenstein,28 Frauenstein,False,2023
+2023-06-30,31,BEV,58,Naurod,31 Naurod,True,2023
+2023-06-30,31,Gas,20,Naurod,31 Naurod,False,2023
+2023-06-30,31,HEV,109,Naurod,31 Naurod,False,2023
+2023-06-30,31,PHEV,46,Naurod,31 Naurod,True,2023
+2023-06-30,31,Sonstige,1,Naurod,31 Naurod,False,2023
+2023-06-30,31,Verbrenner,2494,Naurod,31 Naurod,False,2023
+2023-06-30,32,BEV,74,Auringen,32 Auringen,True,2023
+2023-06-30,32,Gas,9,Auringen,32 Auringen,False,2023
+2023-06-30,32,HEV,76,Auringen,32 Auringen,False,2023
+2023-06-30,32,PHEV,38,Auringen,32 Auringen,True,2023
+2023-06-30,32,Sonstige,4,Auringen,32 Auringen,False,2023
+2023-06-30,32,Verbrenner,1852,Auringen,32 Auringen,False,2023
+2023-06-30,33,BEV,32,Medenbach,33 Medenbach,True,2023
+2023-06-30,33,Gas,16,Medenbach,33 Medenbach,False,2023
+2023-06-30,33,HEV,112,Medenbach,33 Medenbach,False,2023
+2023-06-30,33,PHEV,32,Medenbach,33 Medenbach,True,2023
+2023-06-30,33,Sonstige,2,Medenbach,33 Medenbach,False,2023
+2023-06-30,33,Verbrenner,1474,Medenbach,33 Medenbach,False,2023
+2023-06-30,34,BEV,53,Breckenheim,34 Breckenheim,True,2023
+2023-06-30,34,Gas,19,Breckenheim,34 Breckenheim,False,2023
+2023-06-30,34,HEV,59,Breckenheim,34 Breckenheim,False,2023
+2023-06-30,34,PHEV,34,Breckenheim,34 Breckenheim,True,2023
+2023-06-30,34,Sonstige,2,Breckenheim,34 Breckenheim,False,2023
+2023-06-30,34,Verbrenner,1935,Breckenheim,34 Breckenheim,False,2023
+2023-06-30,51,BEV,11,Amöneburg,51 Amöneburg,True,2023
+2023-06-30,51,Gas,17,Amöneburg,51 Amöneburg,False,2023
+2023-06-30,51,HEV,71,Amöneburg,51 Amöneburg,False,2023
+2023-06-30,51,PHEV,17,Amöneburg,51 Amöneburg,True,2023
+2023-06-30,51,Verbrenner,1022,Amöneburg,51 Amöneburg,False,2023
+2023-06-30,52,BEV,194,Kastel,52 Kastel,True,2023
+2023-06-30,52,Gas,65,Kastel,52 Kastel,False,2023
+2023-06-30,52,HEV,404,Kastel,52 Kastel,False,2023
+2023-06-30,52,PHEV,200,Kastel,52 Kastel,True,2023
+2023-06-30,52,Sonstige,1,Kastel,52 Kastel,False,2023
+2023-06-30,52,Verbrenner,6192,Kastel,52 Kastel,False,2023
+2023-06-30,53,BEV,86,Kostheim,53 Kostheim,True,2023
+2023-06-30,53,Gas,54,Kostheim,53 Kostheim,False,2023
+2023-06-30,53,HEV,154,Kostheim,53 Kostheim,False,2023
+2023-06-30,53,PHEV,70,Kostheim,53 Kostheim,True,2023
+2023-06-30,53,Sonstige,1,Kostheim,53 Kostheim,False,2023
+2023-06-30,53,Verbrenner,5994,Kostheim,53 Kostheim,False,2023
+2023-06-30,99,BEV,6,Ohne Zuordnung,99 Ohne Zuordnung,True,2023
+2023-06-30,99,HEV,6,Ohne Zuordnung,99 Ohne Zuordnung,False,2023
+2023-06-30,99,PHEV,3,Ohne Zuordnung,99 Ohne Zuordnung,True,2023
+2023-06-30,99,Verbrenner,43,Ohne Zuordnung,99 Ohne Zuordnung,False,2023
+2023-12-31,01,BEV,370,Mitte,01 Mitte,True,2023
+2023-12-31,01,Gas,74,Mitte,01 Mitte,False,2023
+2023-12-31,01,HEV,418,Mitte,01 Mitte,False,2023
+2023-12-31,01,PHEV,293,Mitte,01 Mitte,True,2023
+2023-12-31,01,Sonstige,8,Mitte,01 Mitte,False,2023
+2023-12-31,01,Verbrenner,6713,Mitte,01 Mitte,False,2023
+2023-12-31,02,BEV,445,Nordost,02 Nordost,True,2023
+2023-12-31,02,Gas,66,Nordost,02 Nordost,False,2023
+2023-12-31,02,HEV,576,Nordost,02 Nordost,False,2023
+2023-12-31,02,PHEV,374,Nordost,02 Nordost,True,2023
+2023-12-31,02,Sonstige,12,Nordost,02 Nordost,False,2023
+2023-12-31,02,Verbrenner,10415,Nordost,02 Nordost,False,2023
+2023-12-31,03,BEV,730,Südost,03 Südost,True,2023
+2023-12-31,03,Gas,126,Südost,03 Südost,False,2023
+2023-12-31,03,HEV,1580,Südost,03 Südost,False,2023
+2023-12-31,03,PHEV,765,Südost,03 Südost,True,2023
+2023-12-31,03,Sonstige,54,Südost,03 Südost,False,2023
+2023-12-31,03,Verbrenner,11215,Südost,03 Südost,False,2023
+2023-12-31,06,BEV,137,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2023
+2023-12-31,06,Gas,64,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2023
+2023-12-31,06,HEV,277,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2023
+2023-12-31,06,PHEV,95,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2023
+2023-12-31,06,Sonstige,16,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2023
+2023-12-31,06,Verbrenner,7358,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2023
+2023-12-31,07,BEV,38,Klarenthal,07 Klarenthal,True,2023
+2023-12-31,07,Gas,31,Klarenthal,07 Klarenthal,False,2023
+2023-12-31,07,HEV,148,Klarenthal,07 Klarenthal,False,2023
+2023-12-31,07,PHEV,31,Klarenthal,07 Klarenthal,True,2023
+2023-12-31,07,Sonstige,2,Klarenthal,07 Klarenthal,False,2023
+2023-12-31,07,Verbrenner,3745,Klarenthal,07 Klarenthal,False,2023
+2023-12-31,08,BEV,48,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2023
+2023-12-31,08,Gas,62,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2023
+2023-12-31,08,HEV,159,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2023
+2023-12-31,08,PHEV,50,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2023
+2023-12-31,08,Sonstige,6,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2023
+2023-12-31,08,Verbrenner,4265,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2023
+2023-12-31,11,BEV,169,Sonnenberg,11 Sonnenberg,True,2023
+2023-12-31,11,Gas,18,Sonnenberg,11 Sonnenberg,False,2023
+2023-12-31,11,HEV,236,Sonnenberg,11 Sonnenberg,False,2023
+2023-12-31,11,PHEV,137,Sonnenberg,11 Sonnenberg,True,2023
+2023-12-31,11,Sonstige,4,Sonnenberg,11 Sonnenberg,False,2023
+2023-12-31,11,Verbrenner,4098,Sonnenberg,11 Sonnenberg,False,2023
+2023-12-31,12,BEV,172,Bierstadt,12 Bierstadt,True,2023
+2023-12-31,12,Gas,55,Bierstadt,12 Bierstadt,False,2023
+2023-12-31,12,HEV,232,Bierstadt,12 Bierstadt,False,2023
+2023-12-31,12,PHEV,112,Bierstadt,12 Bierstadt,True,2023
+2023-12-31,12,Sonstige,6,Bierstadt,12 Bierstadt,False,2023
+2023-12-31,12,Verbrenner,5656,Bierstadt,12 Bierstadt,False,2023
+2023-12-31,13,BEV,161,Erbenheim,13 Erbenheim,True,2023
+2023-12-31,13,Gas,37,Erbenheim,13 Erbenheim,False,2023
+2023-12-31,13,HEV,305,Erbenheim,13 Erbenheim,False,2023
+2023-12-31,13,PHEV,188,Erbenheim,13 Erbenheim,True,2023
+2023-12-31,13,Sonstige,18,Erbenheim,13 Erbenheim,False,2023
+2023-12-31,13,Verbrenner,4889,Erbenheim,13 Erbenheim,False,2023
+2023-12-31,14,BEV,385,Biebrich,14 Biebrich,True,2023
+2023-12-31,14,Gas,139,Biebrich,14 Biebrich,False,2023
+2023-12-31,14,HEV,768,Biebrich,14 Biebrich,False,2023
+2023-12-31,14,PHEV,379,Biebrich,14 Biebrich,True,2023
+2023-12-31,14,Sonstige,52,Biebrich,14 Biebrich,False,2023
+2023-12-31,14,Verbrenner,16002,Biebrich,14 Biebrich,False,2023
+2023-12-31,16,BEV,239,Dotzheim,16 Dotzheim,True,2023
+2023-12-31,16,Gas,85,Dotzheim,16 Dotzheim,False,2023
+2023-12-31,16,HEV,511,Dotzheim,16 Dotzheim,False,2023
+2023-12-31,16,PHEV,202,Dotzheim,16 Dotzheim,True,2023
+2023-12-31,16,Sonstige,29,Dotzheim,16 Dotzheim,False,2023
+2023-12-31,16,Verbrenner,11299,Dotzheim,16 Dotzheim,False,2023
+2023-12-31,21,BEV,31,Rambach,21 Rambach,True,2023
+2023-12-31,21,Gas,8,Rambach,21 Rambach,False,2023
+2023-12-31,21,HEV,41,Rambach,21 Rambach,False,2023
+2023-12-31,21,PHEV,24,Rambach,21 Rambach,True,2023
+2023-12-31,21,Sonstige,3,Rambach,21 Rambach,False,2023
+2023-12-31,21,Verbrenner,1126,Rambach,21 Rambach,False,2023
+2023-12-31,22,BEV,12,Heßloch,22 Heßloch,True,2023
+2023-12-31,22,Gas,2,Heßloch,22 Heßloch,False,2023
+2023-12-31,22,HEV,12,Heßloch,22 Heßloch,False,2023
+2023-12-31,22,PHEV,7,Heßloch,22 Heßloch,True,2023
+2023-12-31,22,Verbrenner,387,Heßloch,22 Heßloch,False,2023
+2023-12-31,23,BEV,46,Kloppenheim,23 Kloppenheim,True,2023
+2023-12-31,23,Gas,8,Kloppenheim,23 Kloppenheim,False,2023
+2023-12-31,23,HEV,39,Kloppenheim,23 Kloppenheim,False,2023
+2023-12-31,23,PHEV,26,Kloppenheim,23 Kloppenheim,True,2023
+2023-12-31,23,Sonstige,1,Kloppenheim,23 Kloppenheim,False,2023
+2023-12-31,23,Verbrenner,1158,Kloppenheim,23 Kloppenheim,False,2023
+2023-12-31,24,BEV,33,Igstadt,24 Igstadt,True,2023
+2023-12-31,24,Gas,12,Igstadt,24 Igstadt,False,2023
+2023-12-31,24,HEV,60,Igstadt,24 Igstadt,False,2023
+2023-12-31,24,PHEV,25,Igstadt,24 Igstadt,True,2023
+2023-12-31,24,Sonstige,2,Igstadt,24 Igstadt,False,2023
+2023-12-31,24,Verbrenner,1164,Igstadt,24 Igstadt,False,2023
+2023-12-31,25,BEV,180,Nordenstadt,25 Nordenstadt,True,2023
+2023-12-31,25,Gas,34,Nordenstadt,25 Nordenstadt,False,2023
+2023-12-31,25,HEV,503,Nordenstadt,25 Nordenstadt,False,2023
+2023-12-31,25,PHEV,609,Nordenstadt,25 Nordenstadt,True,2023
+2023-12-31,25,Sonstige,15,Nordenstadt,25 Nordenstadt,False,2023
+2023-12-31,25,Verbrenner,5049,Nordenstadt,25 Nordenstadt,False,2023
+2023-12-31,26,BEV,68,Delkenheim,26 Delkenheim,True,2023
+2023-12-31,26,Gas,13,Delkenheim,26 Delkenheim,False,2023
+2023-12-31,26,HEV,450,Delkenheim,26 Delkenheim,False,2023
+2023-12-31,26,PHEV,135,Delkenheim,26 Delkenheim,True,2023
+2023-12-31,26,Sonstige,10,Delkenheim,26 Delkenheim,False,2023
+2023-12-31,26,Verbrenner,2955,Delkenheim,26 Delkenheim,False,2023
+2023-12-31,27,BEV,196,Schierstein,27 Schierstein,True,2023
+2023-12-31,27,Gas,43,Schierstein,27 Schierstein,False,2023
+2023-12-31,27,HEV,300,Schierstein,27 Schierstein,False,2023
+2023-12-31,27,PHEV,220,Schierstein,27 Schierstein,True,2023
+2023-12-31,27,Sonstige,20,Schierstein,27 Schierstein,False,2023
+2023-12-31,27,Verbrenner,5610,Schierstein,27 Schierstein,False,2023
+2023-12-31,28,BEV,56,Frauenstein,28 Frauenstein,True,2023
+2023-12-31,28,Gas,9,Frauenstein,28 Frauenstein,False,2023
+2023-12-31,28,HEV,51,Frauenstein,28 Frauenstein,False,2023
+2023-12-31,28,PHEV,30,Frauenstein,28 Frauenstein,True,2023
+2023-12-31,28,Verbrenner,1278,Frauenstein,28 Frauenstein,False,2023
+2023-12-31,31,BEV,70,Naurod,31 Naurod,True,2023
+2023-12-31,31,Gas,16,Naurod,31 Naurod,False,2023
+2023-12-31,31,HEV,123,Naurod,31 Naurod,False,2023
+2023-12-31,31,PHEV,47,Naurod,31 Naurod,True,2023
+2023-12-31,31,Sonstige,1,Naurod,31 Naurod,False,2023
+2023-12-31,31,Verbrenner,2372,Naurod,31 Naurod,False,2023
+2023-12-31,32,BEV,87,Auringen,32 Auringen,True,2023
+2023-12-31,32,Gas,9,Auringen,32 Auringen,False,2023
+2023-12-31,32,HEV,87,Auringen,32 Auringen,False,2023
+2023-12-31,32,PHEV,35,Auringen,32 Auringen,True,2023
+2023-12-31,32,Sonstige,2,Auringen,32 Auringen,False,2023
+2023-12-31,32,Verbrenner,1779,Auringen,32 Auringen,False,2023
+2023-12-31,33,BEV,32,Medenbach,33 Medenbach,True,2023
+2023-12-31,33,Gas,13,Medenbach,33 Medenbach,False,2023
+2023-12-31,33,HEV,165,Medenbach,33 Medenbach,False,2023
+2023-12-31,33,PHEV,35,Medenbach,33 Medenbach,True,2023
+2023-12-31,33,Sonstige,3,Medenbach,33 Medenbach,False,2023
+2023-12-31,33,Verbrenner,1440,Medenbach,33 Medenbach,False,2023
+2023-12-31,34,BEV,62,Breckenheim,34 Breckenheim,True,2023
+2023-12-31,34,Gas,15,Breckenheim,34 Breckenheim,False,2023
+2023-12-31,34,HEV,76,Breckenheim,34 Breckenheim,False,2023
+2023-12-31,34,PHEV,35,Breckenheim,34 Breckenheim,True,2023
+2023-12-31,34,Sonstige,2,Breckenheim,34 Breckenheim,False,2023
+2023-12-31,34,Verbrenner,1862,Breckenheim,34 Breckenheim,False,2023
+2023-12-31,51,BEV,13,Amöneburg,51 Amöneburg,True,2023
+2023-12-31,51,Gas,17,Amöneburg,51 Amöneburg,False,2023
+2023-12-31,51,HEV,85,Amöneburg,51 Amöneburg,False,2023
+2023-12-31,51,PHEV,17,Amöneburg,51 Amöneburg,True,2023
+2023-12-31,51,Sonstige,13,Amöneburg,51 Amöneburg,False,2023
+2023-12-31,51,Verbrenner,999,Amöneburg,51 Amöneburg,False,2023
+2023-12-31,52,BEV,286,Kastel,52 Kastel,True,2023
+2023-12-31,52,Gas,62,Kastel,52 Kastel,False,2023
+2023-12-31,52,HEV,545,Kastel,52 Kastel,False,2023
+2023-12-31,52,PHEV,205,Kastel,52 Kastel,True,2023
+2023-12-31,52,Sonstige,58,Kastel,52 Kastel,False,2023
+2023-12-31,52,Verbrenner,6111,Kastel,52 Kastel,False,2023
+2023-12-31,53,BEV,101,Kostheim,53 Kostheim,True,2023
+2023-12-31,53,Gas,58,Kostheim,53 Kostheim,False,2023
+2023-12-31,53,HEV,183,Kostheim,53 Kostheim,False,2023
+2023-12-31,53,PHEV,72,Kostheim,53 Kostheim,True,2023
+2023-12-31,53,Sonstige,25,Kostheim,53 Kostheim,False,2023
+2023-12-31,53,Verbrenner,5876,Kostheim,53 Kostheim,False,2023
+2023-12-31,99,BEV,8,Ohne Zuordnung,99 Ohne Zuordnung,True,2023
+2023-12-31,99,HEV,6,Ohne Zuordnung,99 Ohne Zuordnung,False,2023
+2023-12-31,99,PHEV,3,Ohne Zuordnung,99 Ohne Zuordnung,True,2023
+2023-12-31,99,Sonstige,1,Ohne Zuordnung,99 Ohne Zuordnung,False,2023
+2023-12-31,99,Verbrenner,43,Ohne Zuordnung,99 Ohne Zuordnung,False,2023
+2024-06-30,01,BEV,399,Mitte,01 Mitte,True,2024
+2024-06-30,01,Gas,72,Mitte,01 Mitte,False,2024
+2024-06-30,01,HEV,492,Mitte,01 Mitte,False,2024
+2024-06-30,01,PHEV,293,Mitte,01 Mitte,True,2024
+2024-06-30,01,Sonstige,8,Mitte,01 Mitte,False,2024
+2024-06-30,01,Verbrenner,6694,Mitte,01 Mitte,False,2024
+2024-06-30,02,BEV,501,Nordost,02 Nordost,True,2024
+2024-06-30,02,Gas,63,Nordost,02 Nordost,False,2024
+2024-06-30,02,HEV,661,Nordost,02 Nordost,False,2024
+2024-06-30,02,PHEV,377,Nordost,02 Nordost,True,2024
+2024-06-30,02,Sonstige,16,Nordost,02 Nordost,False,2024
+2024-06-30,02,Verbrenner,10527,Nordost,02 Nordost,False,2024
+2024-06-30,03,BEV,884,Südost,03 Südost,True,2024
+2024-06-30,03,Gas,128,Südost,03 Südost,False,2024
+2024-06-30,03,HEV,1777,Südost,03 Südost,False,2024
+2024-06-30,03,PHEV,728,Südost,03 Südost,True,2024
+2024-06-30,03,Sonstige,59,Südost,03 Südost,False,2024
+2024-06-30,03,Verbrenner,11167,Südost,03 Südost,False,2024
+2024-06-30,06,BEV,150,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2024
+2024-06-30,06,Gas,68,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2024
+2024-06-30,06,HEV,330,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2024
+2024-06-30,06,PHEV,99,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2024
+2024-06-30,06,Sonstige,16,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2024
+2024-06-30,06,Verbrenner,7377,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2024
+2024-06-30,07,BEV,43,Klarenthal,07 Klarenthal,True,2024
+2024-06-30,07,Gas,28,Klarenthal,07 Klarenthal,False,2024
+2024-06-30,07,HEV,176,Klarenthal,07 Klarenthal,False,2024
+2024-06-30,07,PHEV,36,Klarenthal,07 Klarenthal,True,2024
+2024-06-30,07,Sonstige,3,Klarenthal,07 Klarenthal,False,2024
+2024-06-30,07,Verbrenner,3747,Klarenthal,07 Klarenthal,False,2024
+2024-06-30,08,BEV,63,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2024
+2024-06-30,08,Gas,57,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2024
+2024-06-30,08,HEV,184,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2024
+2024-06-30,08,PHEV,54,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2024
+2024-06-30,08,Sonstige,8,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2024
+2024-06-30,08,Verbrenner,4299,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2024
+2024-06-30,11,BEV,179,Sonnenberg,11 Sonnenberg,True,2024
+2024-06-30,11,Gas,22,Sonnenberg,11 Sonnenberg,False,2024
+2024-06-30,11,HEV,261,Sonnenberg,11 Sonnenberg,False,2024
+2024-06-30,11,PHEV,143,Sonnenberg,11 Sonnenberg,True,2024
+2024-06-30,11,Sonstige,7,Sonnenberg,11 Sonnenberg,False,2024
+2024-06-30,11,Verbrenner,4163,Sonnenberg,11 Sonnenberg,False,2024
+2024-06-30,12,BEV,190,Bierstadt,12 Bierstadt,True,2024
+2024-06-30,12,Gas,54,Bierstadt,12 Bierstadt,False,2024
+2024-06-30,12,HEV,273,Bierstadt,12 Bierstadt,False,2024
+2024-06-30,12,PHEV,122,Bierstadt,12 Bierstadt,True,2024
+2024-06-30,12,Sonstige,12,Bierstadt,12 Bierstadt,False,2024
+2024-06-30,12,Verbrenner,5697,Bierstadt,12 Bierstadt,False,2024
+2024-06-30,13,BEV,186,Erbenheim,13 Erbenheim,True,2024
+2024-06-30,13,Gas,40,Erbenheim,13 Erbenheim,False,2024
+2024-06-30,13,HEV,359,Erbenheim,13 Erbenheim,False,2024
+2024-06-30,13,PHEV,194,Erbenheim,13 Erbenheim,True,2024
+2024-06-30,13,Sonstige,18,Erbenheim,13 Erbenheim,False,2024
+2024-06-30,13,Verbrenner,4943,Erbenheim,13 Erbenheim,False,2024
+2024-06-30,14,BEV,438,Biebrich,14 Biebrich,True,2024
+2024-06-30,14,Gas,138,Biebrich,14 Biebrich,False,2024
+2024-06-30,14,HEV,905,Biebrich,14 Biebrich,False,2024
+2024-06-30,14,PHEV,380,Biebrich,14 Biebrich,True,2024
+2024-06-30,14,Sonstige,52,Biebrich,14 Biebrich,False,2024
+2024-06-30,14,Verbrenner,16146,Biebrich,14 Biebrich,False,2024
+2024-06-30,16,BEV,274,Dotzheim,16 Dotzheim,True,2024
+2024-06-30,16,Gas,85,Dotzheim,16 Dotzheim,False,2024
+2024-06-30,16,HEV,617,Dotzheim,16 Dotzheim,False,2024
+2024-06-30,16,PHEV,206,Dotzheim,16 Dotzheim,True,2024
+2024-06-30,16,Sonstige,32,Dotzheim,16 Dotzheim,False,2024
+2024-06-30,16,Verbrenner,11394,Dotzheim,16 Dotzheim,False,2024
+2024-06-30,21,BEV,37,Rambach,21 Rambach,True,2024
+2024-06-30,21,Gas,9,Rambach,21 Rambach,False,2024
+2024-06-30,21,HEV,52,Rambach,21 Rambach,False,2024
+2024-06-30,21,PHEV,25,Rambach,21 Rambach,True,2024
+2024-06-30,21,Sonstige,4,Rambach,21 Rambach,False,2024
+2024-06-30,21,Verbrenner,1134,Rambach,21 Rambach,False,2024
+2024-06-30,22,BEV,14,Heßloch,22 Heßloch,True,2024
+2024-06-30,22,Gas,4,Heßloch,22 Heßloch,False,2024
+2024-06-30,22,HEV,18,Heßloch,22 Heßloch,False,2024
+2024-06-30,22,PHEV,7,Heßloch,22 Heßloch,True,2024
+2024-06-30,22,Verbrenner,391,Heßloch,22 Heßloch,False,2024
+2024-06-30,23,BEV,45,Kloppenheim,23 Kloppenheim,True,2024
+2024-06-30,23,Gas,6,Kloppenheim,23 Kloppenheim,False,2024
+2024-06-30,23,HEV,49,Kloppenheim,23 Kloppenheim,False,2024
+2024-06-30,23,PHEV,26,Kloppenheim,23 Kloppenheim,True,2024
+2024-06-30,23,Sonstige,1,Kloppenheim,23 Kloppenheim,False,2024
+2024-06-30,23,Verbrenner,1161,Kloppenheim,23 Kloppenheim,False,2024
+2024-06-30,24,BEV,38,Igstadt,24 Igstadt,True,2024
+2024-06-30,24,Gas,14,Igstadt,24 Igstadt,False,2024
+2024-06-30,24,HEV,69,Igstadt,24 Igstadt,False,2024
+2024-06-30,24,PHEV,23,Igstadt,24 Igstadt,True,2024
+2024-06-30,24,Sonstige,7,Igstadt,24 Igstadt,False,2024
+2024-06-30,24,Verbrenner,1136,Igstadt,24 Igstadt,False,2024
+2024-06-30,25,BEV,220,Nordenstadt,25 Nordenstadt,True,2024
+2024-06-30,25,Gas,34,Nordenstadt,25 Nordenstadt,False,2024
+2024-06-30,25,HEV,585,Nordenstadt,25 Nordenstadt,False,2024
+2024-06-30,25,PHEV,595,Nordenstadt,25 Nordenstadt,True,2024
+2024-06-30,25,Sonstige,17,Nordenstadt,25 Nordenstadt,False,2024
+2024-06-30,25,Verbrenner,5064,Nordenstadt,25 Nordenstadt,False,2024
+2024-06-30,26,BEV,78,Delkenheim,26 Delkenheim,True,2024
+2024-06-30,26,Gas,14,Delkenheim,26 Delkenheim,False,2024
+2024-06-30,26,HEV,452,Delkenheim,26 Delkenheim,False,2024
+2024-06-30,26,PHEV,145,Delkenheim,26 Delkenheim,True,2024
+2024-06-30,26,Sonstige,15,Delkenheim,26 Delkenheim,False,2024
+2024-06-30,26,Verbrenner,2952,Delkenheim,26 Delkenheim,False,2024
+2024-06-30,27,BEV,209,Schierstein,27 Schierstein,True,2024
+2024-06-30,27,Gas,43,Schierstein,27 Schierstein,False,2024
+2024-06-30,27,HEV,355,Schierstein,27 Schierstein,False,2024
+2024-06-30,27,PHEV,234,Schierstein,27 Schierstein,True,2024
+2024-06-30,27,Sonstige,22,Schierstein,27 Schierstein,False,2024
+2024-06-30,27,Verbrenner,5565,Schierstein,27 Schierstein,False,2024
+2024-06-30,28,BEV,61,Frauenstein,28 Frauenstein,True,2024
+2024-06-30,28,Gas,9,Frauenstein,28 Frauenstein,False,2024
+2024-06-30,28,HEV,58,Frauenstein,28 Frauenstein,False,2024
+2024-06-30,28,PHEV,32,Frauenstein,28 Frauenstein,True,2024
+2024-06-30,28,Sonstige,1,Frauenstein,28 Frauenstein,False,2024
+2024-06-30,28,Verbrenner,1306,Frauenstein,28 Frauenstein,False,2024
+2024-06-30,31,BEV,82,Naurod,31 Naurod,True,2024
+2024-06-30,31,Gas,19,Naurod,31 Naurod,False,2024
+2024-06-30,31,HEV,144,Naurod,31 Naurod,False,2024
+2024-06-30,31,PHEV,53,Naurod,31 Naurod,True,2024
+2024-06-30,31,Sonstige,3,Naurod,31 Naurod,False,2024
+2024-06-30,31,Verbrenner,2420,Naurod,31 Naurod,False,2024
+2024-06-30,32,BEV,91,Auringen,32 Auringen,True,2024
+2024-06-30,32,Gas,8,Auringen,32 Auringen,False,2024
+2024-06-30,32,HEV,99,Auringen,32 Auringen,False,2024
+2024-06-30,32,PHEV,36,Auringen,32 Auringen,True,2024
+2024-06-30,32,Sonstige,6,Auringen,32 Auringen,False,2024
+2024-06-30,32,Verbrenner,1796,Auringen,32 Auringen,False,2024
+2024-06-30,33,BEV,35,Medenbach,33 Medenbach,True,2024
+2024-06-30,33,Gas,14,Medenbach,33 Medenbach,False,2024
+2024-06-30,33,HEV,147,Medenbach,33 Medenbach,False,2024
+2024-06-30,33,PHEV,40,Medenbach,33 Medenbach,True,2024
+2024-06-30,33,Sonstige,4,Medenbach,33 Medenbach,False,2024
+2024-06-30,33,Verbrenner,1436,Medenbach,33 Medenbach,False,2024
+2024-06-30,34,BEV,67,Breckenheim,34 Breckenheim,True,2024
+2024-06-30,34,Gas,16,Breckenheim,34 Breckenheim,False,2024
+2024-06-30,34,HEV,91,Breckenheim,34 Breckenheim,False,2024
+2024-06-30,34,PHEV,33,Breckenheim,34 Breckenheim,True,2024
+2024-06-30,34,Sonstige,3,Breckenheim,34 Breckenheim,False,2024
+2024-06-30,34,Verbrenner,1869,Breckenheim,34 Breckenheim,False,2024
+2024-06-30,51,BEV,13,Amöneburg,51 Amöneburg,True,2024
+2024-06-30,51,Gas,15,Amöneburg,51 Amöneburg,False,2024
+2024-06-30,51,HEV,96,Amöneburg,51 Amöneburg,False,2024
+2024-06-30,51,PHEV,23,Amöneburg,51 Amöneburg,True,2024
+2024-06-30,51,Sonstige,14,Amöneburg,51 Amöneburg,False,2024
+2024-06-30,51,Verbrenner,984,Amöneburg,51 Amöneburg,False,2024
+2024-06-30,52,BEV,317,Kastel,52 Kastel,True,2024
+2024-06-30,52,Gas,61,Kastel,52 Kastel,False,2024
+2024-06-30,52,HEV,569,Kastel,52 Kastel,False,2024
+2024-06-30,52,PHEV,201,Kastel,52 Kastel,True,2024
+2024-06-30,52,Sonstige,60,Kastel,52 Kastel,False,2024
+2024-06-30,52,Verbrenner,6182,Kastel,52 Kastel,False,2024
+2024-06-30,53,BEV,113,Kostheim,53 Kostheim,True,2024
+2024-06-30,53,Gas,59,Kostheim,53 Kostheim,False,2024
+2024-06-30,53,HEV,235,Kostheim,53 Kostheim,False,2024
+2024-06-30,53,PHEV,78,Kostheim,53 Kostheim,True,2024
+2024-06-30,53,Sonstige,25,Kostheim,53 Kostheim,False,2024
+2024-06-30,53,Verbrenner,5936,Kostheim,53 Kostheim,False,2024
+2024-06-30,99,BEV,7,Ohne Zuordnung,99 Ohne Zuordnung,True,2024
+2024-06-30,99,HEV,6,Ohne Zuordnung,99 Ohne Zuordnung,False,2024
+2024-06-30,99,PHEV,1,Ohne Zuordnung,99 Ohne Zuordnung,True,2024
+2024-06-30,99,Sonstige,1,Ohne Zuordnung,99 Ohne Zuordnung,False,2024
+2024-06-30,99,Verbrenner,51,Ohne Zuordnung,99 Ohne Zuordnung,False,2024
+2024-12-31,01,BEV,413,Mitte,01 Mitte,True,2024
+2024-12-31,01,Gas,73,Mitte,01 Mitte,False,2024
+2024-12-31,01,HEV,549,Mitte,01 Mitte,False,2024
+2024-12-31,01,PHEV,288,Mitte,01 Mitte,True,2024
+2024-12-31,01,Sonstige,8,Mitte,01 Mitte,False,2024
+2024-12-31,01,Verbrenner,6326,Mitte,01 Mitte,False,2024
+2024-12-31,02,BEV,591,Nordost,02 Nordost,True,2024
+2024-12-31,02,Gas,60,Nordost,02 Nordost,False,2024
+2024-12-31,02,HEV,741,Nordost,02 Nordost,False,2024
+2024-12-31,02,PHEV,384,Nordost,02 Nordost,True,2024
+2024-12-31,02,Sonstige,16,Nordost,02 Nordost,False,2024
+2024-12-31,02,Verbrenner,10129,Nordost,02 Nordost,False,2024
+2024-12-31,03,BEV,1170,Südost,03 Südost,True,2024
+2024-12-31,03,Gas,126,Südost,03 Südost,False,2024
+2024-12-31,03,HEV,2066,Südost,03 Südost,False,2024
+2024-12-31,03,PHEV,673,Südost,03 Südost,True,2024
+2024-12-31,03,Sonstige,62,Südost,03 Südost,False,2024
+2024-12-31,03,Verbrenner,11081,Südost,03 Südost,False,2024
+2024-12-31,06,BEV,170,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2024
+2024-12-31,06,Gas,68,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2024
+2024-12-31,06,HEV,375,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2024
+2024-12-31,06,PHEV,100,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2024
+2024-12-31,06,Sonstige,17,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2024
+2024-12-31,06,Verbrenner,7242,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2024
+2024-12-31,07,BEV,47,Klarenthal,07 Klarenthal,True,2024
+2024-12-31,07,Gas,24,Klarenthal,07 Klarenthal,False,2024
+2024-12-31,07,HEV,234,Klarenthal,07 Klarenthal,False,2024
+2024-12-31,07,PHEV,41,Klarenthal,07 Klarenthal,True,2024
+2024-12-31,07,Sonstige,3,Klarenthal,07 Klarenthal,False,2024
+2024-12-31,07,Verbrenner,3671,Klarenthal,07 Klarenthal,False,2024
+2024-12-31,08,BEV,71,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2024
+2024-12-31,08,Gas,61,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2024
+2024-12-31,08,HEV,208,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2024
+2024-12-31,08,PHEV,56,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2024
+2024-12-31,08,Sonstige,8,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2024
+2024-12-31,08,Verbrenner,4196,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2024
+2024-12-31,11,BEV,213,Sonnenberg,11 Sonnenberg,True,2024
+2024-12-31,11,Gas,21,Sonnenberg,11 Sonnenberg,False,2024
+2024-12-31,11,HEV,297,Sonnenberg,11 Sonnenberg,False,2024
+2024-12-31,11,PHEV,140,Sonnenberg,11 Sonnenberg,True,2024
+2024-12-31,11,Sonstige,6,Sonnenberg,11 Sonnenberg,False,2024
+2024-12-31,11,Verbrenner,3989,Sonnenberg,11 Sonnenberg,False,2024
+2024-12-31,12,BEV,205,Bierstadt,12 Bierstadt,True,2024
+2024-12-31,12,Gas,50,Bierstadt,12 Bierstadt,False,2024
+2024-12-31,12,HEV,321,Bierstadt,12 Bierstadt,False,2024
+2024-12-31,12,PHEV,130,Bierstadt,12 Bierstadt,True,2024
+2024-12-31,12,Sonstige,11,Bierstadt,12 Bierstadt,False,2024
+2024-12-31,12,Verbrenner,5559,Bierstadt,12 Bierstadt,False,2024
+2024-12-31,13,BEV,209,Erbenheim,13 Erbenheim,True,2024
+2024-12-31,13,Gas,39,Erbenheim,13 Erbenheim,False,2024
+2024-12-31,13,HEV,393,Erbenheim,13 Erbenheim,False,2024
+2024-12-31,13,PHEV,214,Erbenheim,13 Erbenheim,True,2024
+2024-12-31,13,Sonstige,16,Erbenheim,13 Erbenheim,False,2024
+2024-12-31,13,Verbrenner,4797,Erbenheim,13 Erbenheim,False,2024
+2024-12-31,14,BEV,486,Biebrich,14 Biebrich,True,2024
+2024-12-31,14,Gas,134,Biebrich,14 Biebrich,False,2024
+2024-12-31,14,HEV,1046,Biebrich,14 Biebrich,False,2024
+2024-12-31,14,PHEV,407,Biebrich,14 Biebrich,True,2024
+2024-12-31,14,Sonstige,51,Biebrich,14 Biebrich,False,2024
+2024-12-31,14,Verbrenner,15915,Biebrich,14 Biebrich,False,2024
+2024-12-31,16,BEV,296,Dotzheim,16 Dotzheim,True,2024
+2024-12-31,16,Gas,80,Dotzheim,16 Dotzheim,False,2024
+2024-12-31,16,HEV,706,Dotzheim,16 Dotzheim,False,2024
+2024-12-31,16,PHEV,202,Dotzheim,16 Dotzheim,True,2024
+2024-12-31,16,Sonstige,30,Dotzheim,16 Dotzheim,False,2024
+2024-12-31,16,Verbrenner,11172,Dotzheim,16 Dotzheim,False,2024
+2024-12-31,21,BEV,42,Rambach,21 Rambach,True,2024
+2024-12-31,21,Gas,9,Rambach,21 Rambach,False,2024
+2024-12-31,21,HEV,63,Rambach,21 Rambach,False,2024
+2024-12-31,21,PHEV,23,Rambach,21 Rambach,True,2024
+2024-12-31,21,Sonstige,4,Rambach,21 Rambach,False,2024
+2024-12-31,21,Verbrenner,1082,Rambach,21 Rambach,False,2024
+2024-12-31,22,BEV,17,Heßloch,22 Heßloch,True,2024
+2024-12-31,22,Gas,3,Heßloch,22 Heßloch,False,2024
+2024-12-31,22,HEV,21,Heßloch,22 Heßloch,False,2024
+2024-12-31,22,PHEV,9,Heßloch,22 Heßloch,True,2024
+2024-12-31,22,Verbrenner,386,Heßloch,22 Heßloch,False,2024
+2024-12-31,23,BEV,48,Kloppenheim,23 Kloppenheim,True,2024
+2024-12-31,23,Gas,6,Kloppenheim,23 Kloppenheim,False,2024
+2024-12-31,23,HEV,64,Kloppenheim,23 Kloppenheim,False,2024
+2024-12-31,23,PHEV,24,Kloppenheim,23 Kloppenheim,True,2024
+2024-12-31,23,Sonstige,1,Kloppenheim,23 Kloppenheim,False,2024
+2024-12-31,23,Verbrenner,1134,Kloppenheim,23 Kloppenheim,False,2024
+2024-12-31,24,BEV,46,Igstadt,24 Igstadt,True,2024
+2024-12-31,24,Gas,9,Igstadt,24 Igstadt,False,2024
+2024-12-31,24,HEV,89,Igstadt,24 Igstadt,False,2024
+2024-12-31,24,PHEV,25,Igstadt,24 Igstadt,True,2024
+2024-12-31,24,Sonstige,6,Igstadt,24 Igstadt,False,2024
+2024-12-31,24,Verbrenner,1106,Igstadt,24 Igstadt,False,2024
+2024-12-31,25,BEV,278,Nordenstadt,25 Nordenstadt,True,2024
+2024-12-31,25,Gas,34,Nordenstadt,25 Nordenstadt,False,2024
+2024-12-31,25,HEV,639,Nordenstadt,25 Nordenstadt,False,2024
+2024-12-31,25,PHEV,545,Nordenstadt,25 Nordenstadt,True,2024
+2024-12-31,25,Sonstige,16,Nordenstadt,25 Nordenstadt,False,2024
+2024-12-31,25,Verbrenner,4969,Nordenstadt,25 Nordenstadt,False,2024
+2024-12-31,26,BEV,88,Delkenheim,26 Delkenheim,True,2024
+2024-12-31,26,Gas,13,Delkenheim,26 Delkenheim,False,2024
+2024-12-31,26,HEV,467,Delkenheim,26 Delkenheim,False,2024
+2024-12-31,26,PHEV,151,Delkenheim,26 Delkenheim,True,2024
+2024-12-31,26,Sonstige,13,Delkenheim,26 Delkenheim,False,2024
+2024-12-31,26,Verbrenner,2853,Delkenheim,26 Delkenheim,False,2024
+2024-12-31,27,BEV,248,Schierstein,27 Schierstein,True,2024
+2024-12-31,27,Gas,45,Schierstein,27 Schierstein,False,2024
+2024-12-31,27,HEV,422,Schierstein,27 Schierstein,False,2024
+2024-12-31,27,PHEV,245,Schierstein,27 Schierstein,True,2024
+2024-12-31,27,Sonstige,23,Schierstein,27 Schierstein,False,2024
+2024-12-31,27,Verbrenner,5481,Schierstein,27 Schierstein,False,2024
+2024-12-31,28,BEV,62,Frauenstein,28 Frauenstein,True,2024
+2024-12-31,28,Gas,9,Frauenstein,28 Frauenstein,False,2024
+2024-12-31,28,HEV,82,Frauenstein,28 Frauenstein,False,2024
+2024-12-31,28,PHEV,33,Frauenstein,28 Frauenstein,True,2024
+2024-12-31,28,Sonstige,1,Frauenstein,28 Frauenstein,False,2024
+2024-12-31,28,Verbrenner,1261,Frauenstein,28 Frauenstein,False,2024
+2024-12-31,31,BEV,92,Naurod,31 Naurod,True,2024
+2024-12-31,31,Gas,15,Naurod,31 Naurod,False,2024
+2024-12-31,31,HEV,165,Naurod,31 Naurod,False,2024
+2024-12-31,31,PHEV,50,Naurod,31 Naurod,True,2024
+2024-12-31,31,Sonstige,3,Naurod,31 Naurod,False,2024
+2024-12-31,31,Verbrenner,2330,Naurod,31 Naurod,False,2024
+2024-12-31,32,BEV,94,Auringen,32 Auringen,True,2024
+2024-12-31,32,Gas,6,Auringen,32 Auringen,False,2024
+2024-12-31,32,HEV,113,Auringen,32 Auringen,False,2024
+2024-12-31,32,PHEV,37,Auringen,32 Auringen,True,2024
+2024-12-31,32,Sonstige,6,Auringen,32 Auringen,False,2024
+2024-12-31,32,Verbrenner,1744,Auringen,32 Auringen,False,2024
+2024-12-31,33,BEV,35,Medenbach,33 Medenbach,True,2024
+2024-12-31,33,Gas,13,Medenbach,33 Medenbach,False,2024
+2024-12-31,33,HEV,154,Medenbach,33 Medenbach,False,2024
+2024-12-31,33,PHEV,37,Medenbach,33 Medenbach,True,2024
+2024-12-31,33,Sonstige,4,Medenbach,33 Medenbach,False,2024
+2024-12-31,33,Verbrenner,1380,Medenbach,33 Medenbach,False,2024
+2024-12-31,34,BEV,76,Breckenheim,34 Breckenheim,True,2024
+2024-12-31,34,Gas,15,Breckenheim,34 Breckenheim,False,2024
+2024-12-31,34,HEV,104,Breckenheim,34 Breckenheim,False,2024
+2024-12-31,34,PHEV,36,Breckenheim,34 Breckenheim,True,2024
+2024-12-31,34,Sonstige,3,Breckenheim,34 Breckenheim,False,2024
+2024-12-31,34,Verbrenner,1805,Breckenheim,34 Breckenheim,False,2024
+2024-12-31,51,BEV,14,Amöneburg,51 Amöneburg,True,2024
+2024-12-31,51,Gas,13,Amöneburg,51 Amöneburg,False,2024
+2024-12-31,51,HEV,113,Amöneburg,51 Amöneburg,False,2024
+2024-12-31,51,PHEV,21,Amöneburg,51 Amöneburg,True,2024
+2024-12-31,51,Sonstige,12,Amöneburg,51 Amöneburg,False,2024
+2024-12-31,51,Verbrenner,979,Amöneburg,51 Amöneburg,False,2024
+2024-12-31,52,BEV,242,Kastel,52 Kastel,True,2024
+2024-12-31,52,Gas,60,Kastel,52 Kastel,False,2024
+2024-12-31,52,HEV,649,Kastel,52 Kastel,False,2024
+2024-12-31,52,PHEV,197,Kastel,52 Kastel,True,2024
+2024-12-31,52,Sonstige,59,Kastel,52 Kastel,False,2024
+2024-12-31,52,Verbrenner,6046,Kastel,52 Kastel,False,2024
+2024-12-31,53,BEV,126,Kostheim,53 Kostheim,True,2024
+2024-12-31,53,Gas,55,Kostheim,53 Kostheim,False,2024
+2024-12-31,53,HEV,291,Kostheim,53 Kostheim,False,2024
+2024-12-31,53,PHEV,82,Kostheim,53 Kostheim,True,2024
+2024-12-31,53,Sonstige,25,Kostheim,53 Kostheim,False,2024
+2024-12-31,53,Verbrenner,5844,Kostheim,53 Kostheim,False,2024
+2024-12-31,99,BEV,8,Ohne Zuordnung,99 Ohne Zuordnung,True,2024
+2024-12-31,99,HEV,4,Ohne Zuordnung,99 Ohne Zuordnung,False,2024
+2024-12-31,99,PHEV,3,Ohne Zuordnung,99 Ohne Zuordnung,True,2024
+2024-12-31,99,Sonstige,1,Ohne Zuordnung,99 Ohne Zuordnung,False,2024
+2024-12-31,99,Verbrenner,42,Ohne Zuordnung,99 Ohne Zuordnung,False,2024
+2025-06-30,01,BEV,448,Mitte,01 Mitte,True,2025
+2025-06-30,01,Gas,77,Mitte,01 Mitte,False,2025
+2025-06-30,01,HEV,636,Mitte,01 Mitte,False,2025
+2025-06-30,01,PHEV,313,Mitte,01 Mitte,True,2025
+2025-06-30,01,Sonstige,9,Mitte,01 Mitte,False,2025
+2025-06-30,01,Verbrenner,6195,Mitte,01 Mitte,False,2025
+2025-06-30,02,BEV,678,Nordost,02 Nordost,True,2025
+2025-06-30,02,Gas,63,Nordost,02 Nordost,False,2025
+2025-06-30,02,HEV,826,Nordost,02 Nordost,False,2025
+2025-06-30,02,PHEV,400,Nordost,02 Nordost,True,2025
+2025-06-30,02,Sonstige,15,Nordost,02 Nordost,False,2025
+2025-06-30,02,Verbrenner,10220,Nordost,02 Nordost,False,2025
+2025-06-30,03,BEV,1456,Südost,03 Südost,True,2025
+2025-06-30,03,Gas,114,Südost,03 Südost,False,2025
+2025-06-30,03,HEV,1950,Südost,03 Südost,False,2025
+2025-06-30,03,PHEV,687,Südost,03 Südost,True,2025
+2025-06-30,03,Sonstige,62,Südost,03 Südost,False,2025
+2025-06-30,03,Verbrenner,10964,Südost,03 Südost,False,2025
+2025-06-30,06,BEV,193,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2025
+2025-06-30,06,Gas,64,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2025
+2025-06-30,06,HEV,423,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2025
+2025-06-30,06,PHEV,123,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2025
+2025-06-30,06,Sonstige,19,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2025
+2025-06-30,06,Verbrenner,7203,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2025
+2025-06-30,07,BEV,56,Klarenthal,07 Klarenthal,True,2025
+2025-06-30,07,Gas,22,Klarenthal,07 Klarenthal,False,2025
+2025-06-30,07,HEV,263,Klarenthal,07 Klarenthal,False,2025
+2025-06-30,07,PHEV,50,Klarenthal,07 Klarenthal,True,2025
+2025-06-30,07,Sonstige,3,Klarenthal,07 Klarenthal,False,2025
+2025-06-30,07,Verbrenner,3693,Klarenthal,07 Klarenthal,False,2025
+2025-06-30,08,BEV,76,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2025
+2025-06-30,08,Gas,61,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2025
+2025-06-30,08,HEV,237,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2025
+2025-06-30,08,PHEV,70,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2025
+2025-06-30,08,Sonstige,8,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2025
+2025-06-30,08,Verbrenner,4207,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2025
+2025-06-30,11,BEV,222,Sonnenberg,11 Sonnenberg,True,2025
+2025-06-30,11,Gas,21,Sonnenberg,11 Sonnenberg,False,2025
+2025-06-30,11,HEV,331,Sonnenberg,11 Sonnenberg,False,2025
+2025-06-30,11,PHEV,152,Sonnenberg,11 Sonnenberg,True,2025
+2025-06-30,11,Sonstige,8,Sonnenberg,11 Sonnenberg,False,2025
+2025-06-30,11,Verbrenner,4084,Sonnenberg,11 Sonnenberg,False,2025
+2025-06-30,12,BEV,227,Bierstadt,12 Bierstadt,True,2025
+2025-06-30,12,Gas,41,Bierstadt,12 Bierstadt,False,2025
+2025-06-30,12,HEV,374,Bierstadt,12 Bierstadt,False,2025
+2025-06-30,12,PHEV,142,Bierstadt,12 Bierstadt,True,2025
+2025-06-30,12,Sonstige,11,Bierstadt,12 Bierstadt,False,2025
+2025-06-30,12,Verbrenner,5597,Bierstadt,12 Bierstadt,False,2025
+2025-06-30,13,BEV,226,Erbenheim,13 Erbenheim,True,2025
+2025-06-30,13,Gas,33,Erbenheim,13 Erbenheim,False,2025
+2025-06-30,13,HEV,438,Erbenheim,13 Erbenheim,False,2025
+2025-06-30,13,PHEV,245,Erbenheim,13 Erbenheim,True,2025
+2025-06-30,13,Sonstige,16,Erbenheim,13 Erbenheim,False,2025
+2025-06-30,13,Verbrenner,4769,Erbenheim,13 Erbenheim,False,2025
+2025-06-30,14,BEV,556,Biebrich,14 Biebrich,True,2025
+2025-06-30,14,Gas,135,Biebrich,14 Biebrich,False,2025
+2025-06-30,14,HEV,1206,Biebrich,14 Biebrich,False,2025
+2025-06-30,14,PHEV,432,Biebrich,14 Biebrich,True,2025
+2025-06-30,14,Sonstige,52,Biebrich,14 Biebrich,False,2025
+2025-06-30,14,Verbrenner,15928,Biebrich,14 Biebrich,False,2025
+2025-06-30,16,BEV,348,Dotzheim,16 Dotzheim,True,2025
+2025-06-30,16,Gas,78,Dotzheim,16 Dotzheim,False,2025
+2025-06-30,16,HEV,813,Dotzheim,16 Dotzheim,False,2025
+2025-06-30,16,PHEV,241,Dotzheim,16 Dotzheim,True,2025
+2025-06-30,16,Sonstige,32,Dotzheim,16 Dotzheim,False,2025
+2025-06-30,16,Verbrenner,11174,Dotzheim,16 Dotzheim,False,2025
+2025-06-30,21,BEV,45,Rambach,21 Rambach,True,2025
+2025-06-30,21,Gas,8,Rambach,21 Rambach,False,2025
+2025-06-30,21,HEV,76,Rambach,21 Rambach,False,2025
+2025-06-30,21,PHEV,27,Rambach,21 Rambach,True,2025
+2025-06-30,21,Sonstige,4,Rambach,21 Rambach,False,2025
+2025-06-30,21,Verbrenner,1091,Rambach,21 Rambach,False,2025
+2025-06-30,22,BEV,16,Heßloch,22 Heßloch,True,2025
+2025-06-30,22,Gas,4,Heßloch,22 Heßloch,False,2025
+2025-06-30,22,HEV,27,Heßloch,22 Heßloch,False,2025
+2025-06-30,22,PHEV,8,Heßloch,22 Heßloch,True,2025
+2025-06-30,22,Verbrenner,377,Heßloch,22 Heßloch,False,2025
+2025-06-30,23,BEV,56,Kloppenheim,23 Kloppenheim,True,2025
+2025-06-30,23,Gas,7,Kloppenheim,23 Kloppenheim,False,2025
+2025-06-30,23,HEV,69,Kloppenheim,23 Kloppenheim,False,2025
+2025-06-30,23,PHEV,31,Kloppenheim,23 Kloppenheim,True,2025
+2025-06-30,23,Sonstige,1,Kloppenheim,23 Kloppenheim,False,2025
+2025-06-30,23,Verbrenner,1122,Kloppenheim,23 Kloppenheim,False,2025
+2025-06-30,24,BEV,51,Igstadt,24 Igstadt,True,2025
+2025-06-30,24,Gas,11,Igstadt,24 Igstadt,False,2025
+2025-06-30,24,HEV,96,Igstadt,24 Igstadt,False,2025
+2025-06-30,24,PHEV,27,Igstadt,24 Igstadt,True,2025
+2025-06-30,24,Sonstige,5,Igstadt,24 Igstadt,False,2025
+2025-06-30,24,Verbrenner,1097,Igstadt,24 Igstadt,False,2025
+2025-06-30,25,BEV,353,Nordenstadt,25 Nordenstadt,True,2025
+2025-06-30,25,Gas,28,Nordenstadt,25 Nordenstadt,False,2025
+2025-06-30,25,HEV,674,Nordenstadt,25 Nordenstadt,False,2025
+2025-06-30,25,PHEV,548,Nordenstadt,25 Nordenstadt,True,2025
+2025-06-30,25,Sonstige,17,Nordenstadt,25 Nordenstadt,False,2025
+2025-06-30,25,Verbrenner,5005,Nordenstadt,25 Nordenstadt,False,2025
+2025-06-30,26,BEV,124,Delkenheim,26 Delkenheim,True,2025
+2025-06-30,26,Gas,14,Delkenheim,26 Delkenheim,False,2025
+2025-06-30,26,HEV,522,Delkenheim,26 Delkenheim,False,2025
+2025-06-30,26,PHEV,168,Delkenheim,26 Delkenheim,True,2025
+2025-06-30,26,Sonstige,13,Delkenheim,26 Delkenheim,False,2025
+2025-06-30,26,Verbrenner,2857,Delkenheim,26 Delkenheim,False,2025
+2025-06-30,27,BEV,276,Schierstein,27 Schierstein,True,2025
+2025-06-30,27,Gas,43,Schierstein,27 Schierstein,False,2025
+2025-06-30,27,HEV,480,Schierstein,27 Schierstein,False,2025
+2025-06-30,27,PHEV,257,Schierstein,27 Schierstein,True,2025
+2025-06-30,27,Sonstige,24,Schierstein,27 Schierstein,False,2025
+2025-06-30,27,Verbrenner,5465,Schierstein,27 Schierstein,False,2025
+2025-06-30,28,BEV,70,Frauenstein,28 Frauenstein,True,2025
+2025-06-30,28,Gas,10,Frauenstein,28 Frauenstein,False,2025
+2025-06-30,28,HEV,95,Frauenstein,28 Frauenstein,False,2025
+2025-06-30,28,PHEV,34,Frauenstein,28 Frauenstein,True,2025
+2025-06-30,28,Sonstige,1,Frauenstein,28 Frauenstein,False,2025
+2025-06-30,28,Verbrenner,1260,Frauenstein,28 Frauenstein,False,2025
+2025-06-30,31,BEV,106,Naurod,31 Naurod,True,2025
+2025-06-30,31,Gas,17,Naurod,31 Naurod,False,2025
+2025-06-30,31,HEV,188,Naurod,31 Naurod,False,2025
+2025-06-30,31,PHEV,55,Naurod,31 Naurod,True,2025
+2025-06-30,31,Sonstige,3,Naurod,31 Naurod,False,2025
+2025-06-30,31,Verbrenner,2352,Naurod,31 Naurod,False,2025
+2025-06-30,32,BEV,98,Auringen,32 Auringen,True,2025
+2025-06-30,32,Gas,7,Auringen,32 Auringen,False,2025
+2025-06-30,32,HEV,138,Auringen,32 Auringen,False,2025
+2025-06-30,32,PHEV,48,Auringen,32 Auringen,True,2025
+2025-06-30,32,Sonstige,6,Auringen,32 Auringen,False,2025
+2025-06-30,32,Verbrenner,1726,Auringen,32 Auringen,False,2025
+2025-06-30,33,BEV,38,Medenbach,33 Medenbach,True,2025
+2025-06-30,33,Gas,13,Medenbach,33 Medenbach,False,2025
+2025-06-30,33,HEV,188,Medenbach,33 Medenbach,False,2025
+2025-06-30,33,PHEV,35,Medenbach,33 Medenbach,True,2025
+2025-06-30,33,Sonstige,4,Medenbach,33 Medenbach,False,2025
+2025-06-30,33,Verbrenner,1360,Medenbach,33 Medenbach,False,2025
+2025-06-30,34,BEV,81,Breckenheim,34 Breckenheim,True,2025
+2025-06-30,34,Gas,15,Breckenheim,34 Breckenheim,False,2025
+2025-06-30,34,HEV,123,Breckenheim,34 Breckenheim,False,2025
+2025-06-30,34,PHEV,40,Breckenheim,34 Breckenheim,True,2025
+2025-06-30,34,Sonstige,4,Breckenheim,34 Breckenheim,False,2025
+2025-06-30,34,Verbrenner,1791,Breckenheim,34 Breckenheim,False,2025
+2025-06-30,51,BEV,31,Amöneburg,51 Amöneburg,True,2025
+2025-06-30,51,Gas,10,Amöneburg,51 Amöneburg,False,2025
+2025-06-30,51,HEV,124,Amöneburg,51 Amöneburg,False,2025
+2025-06-30,51,PHEV,22,Amöneburg,51 Amöneburg,True,2025
+2025-06-30,51,Sonstige,11,Amöneburg,51 Amöneburg,False,2025
+2025-06-30,51,Verbrenner,951,Amöneburg,51 Amöneburg,False,2025
+2025-06-30,52,BEV,287,Kastel,52 Kastel,True,2025
+2025-06-30,52,Gas,58,Kastel,52 Kastel,False,2025
+2025-06-30,52,HEV,709,Kastel,52 Kastel,False,2025
+2025-06-30,52,PHEV,233,Kastel,52 Kastel,True,2025
+2025-06-30,52,Sonstige,60,Kastel,52 Kastel,False,2025
+2025-06-30,52,Verbrenner,6040,Kastel,52 Kastel,False,2025
+2025-06-30,53,BEV,136,Kostheim,53 Kostheim,True,2025
+2025-06-30,53,Gas,61,Kostheim,53 Kostheim,False,2025
+2025-06-30,53,HEV,345,Kostheim,53 Kostheim,False,2025
+2025-06-30,53,PHEV,85,Kostheim,53 Kostheim,True,2025
+2025-06-30,53,Sonstige,26,Kostheim,53 Kostheim,False,2025
+2025-06-30,53,Verbrenner,5914,Kostheim,53 Kostheim,False,2025
+2025-06-30,99,BEV,5,Ohne Zuordnung,99 Ohne Zuordnung,True,2025
+2025-06-30,99,HEV,2,Ohne Zuordnung,99 Ohne Zuordnung,False,2025
+2025-06-30,99,PHEV,3,Ohne Zuordnung,99 Ohne Zuordnung,True,2025
+2025-06-30,99,Sonstige,2,Ohne Zuordnung,99 Ohne Zuordnung,False,2025
+2025-06-30,99,Verbrenner,37,Ohne Zuordnung,99 Ohne Zuordnung,False,2025
+2025-12-31,01,BEV,486,Mitte,01 Mitte,True,2025
+2025-12-31,01,Gas,76,Mitte,01 Mitte,False,2025
+2025-12-31,01,HEV,670,Mitte,01 Mitte,False,2025
+2025-12-31,01,PHEV,328,Mitte,01 Mitte,True,2025
+2025-12-31,01,Sonstige,9,Mitte,01 Mitte,False,2025
+2025-12-31,01,Verbrenner,5920,Mitte,01 Mitte,False,2025
+2025-12-31,02,BEV,744,Nordost,02 Nordost,True,2025
+2025-12-31,02,Gas,58,Nordost,02 Nordost,False,2025
+2025-12-31,02,HEV,918,Nordost,02 Nordost,False,2025
+2025-12-31,02,PHEV,420,Nordost,02 Nordost,True,2025
+2025-12-31,02,Sonstige,14,Nordost,02 Nordost,False,2025
+2025-12-31,02,Verbrenner,9770,Nordost,02 Nordost,False,2025
+2025-12-31,03,BEV,2000,Südost,03 Südost,True,2025
+2025-12-31,03,Gas,113,Südost,03 Südost,False,2025
+2025-12-31,03,HEV,2383,Südost,03 Südost,False,2025
+2025-12-31,03,PHEV,759,Südost,03 Südost,True,2025
+2025-12-31,03,Sonstige,62,Südost,03 Südost,False,2025
+2025-12-31,03,Verbrenner,10826,Südost,03 Südost,False,2025
+2025-12-31,06,BEV,198,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2025
+2025-12-31,06,Gas,66,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2025
+2025-12-31,06,HEV,486,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2025
+2025-12-31,06,PHEV,120,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",True,2025
+2025-12-31,06,Sonstige,17,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2025
+2025-12-31,06,Verbrenner,7044,"Rheingauviertel, Hollerborn","06 Rheingauviertel, Hollerborn",False,2025
+2025-12-31,07,BEV,65,Klarenthal,07 Klarenthal,True,2025
+2025-12-31,07,Gas,28,Klarenthal,07 Klarenthal,False,2025
+2025-12-31,07,HEV,307,Klarenthal,07 Klarenthal,False,2025
+2025-12-31,07,PHEV,48,Klarenthal,07 Klarenthal,True,2025
+2025-12-31,07,Sonstige,1,Klarenthal,07 Klarenthal,False,2025
+2025-12-31,07,Verbrenner,3657,Klarenthal,07 Klarenthal,False,2025
+2025-12-31,08,BEV,91,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2025
+2025-12-31,08,Gas,59,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2025
+2025-12-31,08,HEV,237,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2025
+2025-12-31,08,PHEV,78,"Westend, Bleichstraße","08 Westend, Bleichstraße",True,2025
+2025-12-31,08,Sonstige,8,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2025
+2025-12-31,08,Verbrenner,4148,"Westend, Bleichstraße","08 Westend, Bleichstraße",False,2025
+2025-12-31,11,BEV,239,Sonnenberg,11 Sonnenberg,True,2025
+2025-12-31,11,Gas,21,Sonnenberg,11 Sonnenberg,False,2025
+2025-12-31,11,HEV,364,Sonnenberg,11 Sonnenberg,False,2025
+2025-12-31,11,PHEV,152,Sonnenberg,11 Sonnenberg,True,2025
+2025-12-31,11,Sonstige,9,Sonnenberg,11 Sonnenberg,False,2025
+2025-12-31,11,Verbrenner,3892,Sonnenberg,11 Sonnenberg,False,2025
+2025-12-31,12,BEV,245,Bierstadt,12 Bierstadt,True,2025
+2025-12-31,12,Gas,37,Bierstadt,12 Bierstadt,False,2025
+2025-12-31,12,HEV,427,Bierstadt,12 Bierstadt,False,2025
+2025-12-31,12,PHEV,154,Bierstadt,12 Bierstadt,True,2025
+2025-12-31,12,Sonstige,12,Bierstadt,12 Bierstadt,False,2025
+2025-12-31,12,Verbrenner,5450,Bierstadt,12 Bierstadt,False,2025
+2025-12-31,13,BEV,258,Erbenheim,13 Erbenheim,True,2025
+2025-12-31,13,Gas,32,Erbenheim,13 Erbenheim,False,2025
+2025-12-31,13,HEV,477,Erbenheim,13 Erbenheim,False,2025
+2025-12-31,13,PHEV,260,Erbenheim,13 Erbenheim,True,2025
+2025-12-31,13,Sonstige,14,Erbenheim,13 Erbenheim,False,2025
+2025-12-31,13,Verbrenner,4668,Erbenheim,13 Erbenheim,False,2025
+2025-12-31,14,BEV,604,Biebrich,14 Biebrich,True,2025
+2025-12-31,14,Gas,124,Biebrich,14 Biebrich,False,2025
+2025-12-31,14,HEV,1349,Biebrich,14 Biebrich,False,2025
+2025-12-31,14,PHEV,440,Biebrich,14 Biebrich,True,2025
+2025-12-31,14,Sonstige,49,Biebrich,14 Biebrich,False,2025
+2025-12-31,14,Verbrenner,15501,Biebrich,14 Biebrich,False,2025
+2025-12-31,16,BEV,398,Dotzheim,16 Dotzheim,True,2025
+2025-12-31,16,Gas,72,Dotzheim,16 Dotzheim,False,2025
+2025-12-31,16,HEV,860,Dotzheim,16 Dotzheim,False,2025
+2025-12-31,16,PHEV,255,Dotzheim,16 Dotzheim,True,2025
+2025-12-31,16,Sonstige,32,Dotzheim,16 Dotzheim,False,2025
+2025-12-31,16,Verbrenner,10880,Dotzheim,16 Dotzheim,False,2025
+2025-12-31,21,BEV,49,Rambach,21 Rambach,True,2025
+2025-12-31,21,Gas,9,Rambach,21 Rambach,False,2025
+2025-12-31,21,HEV,84,Rambach,21 Rambach,False,2025
+2025-12-31,21,PHEV,29,Rambach,21 Rambach,True,2025
+2025-12-31,21,Sonstige,4,Rambach,21 Rambach,False,2025
+2025-12-31,21,Verbrenner,1055,Rambach,21 Rambach,False,2025
+2025-12-31,22,BEV,17,Heßloch,22 Heßloch,True,2025
+2025-12-31,22,Gas,5,Heßloch,22 Heßloch,False,2025
+2025-12-31,22,HEV,27,Heßloch,22 Heßloch,False,2025
+2025-12-31,22,PHEV,9,Heßloch,22 Heßloch,True,2025
+2025-12-31,22,Verbrenner,366,Heßloch,22 Heßloch,False,2025
+2025-12-31,23,BEV,60,Kloppenheim,23 Kloppenheim,True,2025
+2025-12-31,23,Gas,6,Kloppenheim,23 Kloppenheim,False,2025
+2025-12-31,23,HEV,74,Kloppenheim,23 Kloppenheim,False,2025
+2025-12-31,23,PHEV,29,Kloppenheim,23 Kloppenheim,True,2025
+2025-12-31,23,Sonstige,1,Kloppenheim,23 Kloppenheim,False,2025
+2025-12-31,23,Verbrenner,1090,Kloppenheim,23 Kloppenheim,False,2025
+2025-12-31,24,BEV,63,Igstadt,24 Igstadt,True,2025
+2025-12-31,24,Gas,10,Igstadt,24 Igstadt,False,2025
+2025-12-31,24,HEV,107,Igstadt,24 Igstadt,False,2025
+2025-12-31,24,PHEV,29,Igstadt,24 Igstadt,True,2025
+2025-12-31,24,Sonstige,5,Igstadt,24 Igstadt,False,2025
+2025-12-31,24,Verbrenner,1057,Igstadt,24 Igstadt,False,2025
+2025-12-31,25,BEV,420,Nordenstadt,25 Nordenstadt,True,2025
+2025-12-31,25,Gas,24,Nordenstadt,25 Nordenstadt,False,2025
+2025-12-31,25,HEV,734,Nordenstadt,25 Nordenstadt,False,2025
+2025-12-31,25,PHEV,583,Nordenstadt,25 Nordenstadt,True,2025
+2025-12-31,25,Sonstige,14,Nordenstadt,25 Nordenstadt,False,2025
+2025-12-31,25,Verbrenner,4851,Nordenstadt,25 Nordenstadt,False,2025
+2025-12-31,26,BEV,150,Delkenheim,26 Delkenheim,True,2025
+2025-12-31,26,Gas,16,Delkenheim,26 Delkenheim,False,2025
+2025-12-31,26,HEV,559,Delkenheim,26 Delkenheim,False,2025
+2025-12-31,26,PHEV,179,Delkenheim,26 Delkenheim,True,2025
+2025-12-31,26,Sonstige,11,Delkenheim,26 Delkenheim,False,2025
+2025-12-31,26,Verbrenner,2759,Delkenheim,26 Delkenheim,False,2025
+2025-12-31,27,BEV,294,Schierstein,27 Schierstein,True,2025
+2025-12-31,27,Gas,39,Schierstein,27 Schierstein,False,2025
+2025-12-31,27,HEV,536,Schierstein,27 Schierstein,False,2025
+2025-12-31,27,PHEV,265,Schierstein,27 Schierstein,True,2025
+2025-12-31,27,Sonstige,24,Schierstein,27 Schierstein,False,2025
+2025-12-31,27,Verbrenner,5317,Schierstein,27 Schierstein,False,2025
+2025-12-31,28,BEV,81,Frauenstein,28 Frauenstein,True,2025
+2025-12-31,28,Gas,10,Frauenstein,28 Frauenstein,False,2025
+2025-12-31,28,HEV,106,Frauenstein,28 Frauenstein,False,2025
+2025-12-31,28,PHEV,41,Frauenstein,28 Frauenstein,True,2025
+2025-12-31,28,Sonstige,1,Frauenstein,28 Frauenstein,False,2025
+2025-12-31,28,Verbrenner,1212,Frauenstein,28 Frauenstein,False,2025
+2025-12-31,31,BEV,113,Naurod,31 Naurod,True,2025
+2025-12-31,31,Gas,15,Naurod,31 Naurod,False,2025
+2025-12-31,31,HEV,209,Naurod,31 Naurod,False,2025
+2025-12-31,31,PHEV,61,Naurod,31 Naurod,True,2025
+2025-12-31,31,Sonstige,3,Naurod,31 Naurod,False,2025
+2025-12-31,31,Verbrenner,2267,Naurod,31 Naurod,False,2025
+2025-12-31,32,BEV,110,Auringen,32 Auringen,True,2025
+2025-12-31,32,Gas,7,Auringen,32 Auringen,False,2025
+2025-12-31,32,HEV,157,Auringen,32 Auringen,False,2025
+2025-12-31,32,PHEV,49,Auringen,32 Auringen,True,2025
+2025-12-31,32,Sonstige,6,Auringen,32 Auringen,False,2025
+2025-12-31,32,Verbrenner,1641,Auringen,32 Auringen,False,2025
+2025-12-31,33,BEV,43,Medenbach,33 Medenbach,True,2025
+2025-12-31,33,Gas,15,Medenbach,33 Medenbach,False,2025
+2025-12-31,33,HEV,206,Medenbach,33 Medenbach,False,2025
+2025-12-31,33,PHEV,41,Medenbach,33 Medenbach,True,2025
+2025-12-31,33,Sonstige,4,Medenbach,33 Medenbach,False,2025
+2025-12-31,33,Verbrenner,1314,Medenbach,33 Medenbach,False,2025
+2025-12-31,34,BEV,94,Breckenheim,34 Breckenheim,True,2025
+2025-12-31,34,Gas,14,Breckenheim,34 Breckenheim,False,2025
+2025-12-31,34,HEV,142,Breckenheim,34 Breckenheim,False,2025
+2025-12-31,34,PHEV,45,Breckenheim,34 Breckenheim,True,2025
+2025-12-31,34,Sonstige,4,Breckenheim,34 Breckenheim,False,2025
+2025-12-31,34,Verbrenner,1765,Breckenheim,34 Breckenheim,False,2025
+2025-12-31,51,BEV,39,Amöneburg,51 Amöneburg,True,2025
+2025-12-31,51,Gas,9,Amöneburg,51 Amöneburg,False,2025
+2025-12-31,51,HEV,128,Amöneburg,51 Amöneburg,False,2025
+2025-12-31,51,PHEV,23,Amöneburg,51 Amöneburg,True,2025
+2025-12-31,51,Sonstige,11,Amöneburg,51 Amöneburg,False,2025
+2025-12-31,51,Verbrenner,960,Amöneburg,51 Amöneburg,False,2025
+2025-12-31,52,BEV,327,Kastel,52 Kastel,True,2025
+2025-12-31,52,Gas,52,Kastel,52 Kastel,False,2025
+2025-12-31,52,HEV,818,Kastel,52 Kastel,False,2025
+2025-12-31,52,PHEV,245,Kastel,52 Kastel,True,2025
+2025-12-31,52,Sonstige,63,Kastel,52 Kastel,False,2025
+2025-12-31,52,Verbrenner,5826,Kastel,52 Kastel,False,2025
+2025-12-31,53,BEV,150,Kostheim,53 Kostheim,True,2025
+2025-12-31,53,Gas,57,Kostheim,53 Kostheim,False,2025
+2025-12-31,53,HEV,388,Kostheim,53 Kostheim,False,2025
+2025-12-31,53,PHEV,89,Kostheim,53 Kostheim,True,2025
+2025-12-31,53,Sonstige,27,Kostheim,53 Kostheim,False,2025
+2025-12-31,53,Verbrenner,5800,Kostheim,53 Kostheim,False,2025
+2025-12-31,99,BEV,7,Ohne Zuordnung,99 Ohne Zuordnung,True,2025
+2025-12-31,99,HEV,4,Ohne Zuordnung,99 Ohne Zuordnung,False,2025
+2025-12-31,99,PHEV,7,Ohne Zuordnung,99 Ohne Zuordnung,True,2025
+2025-12-31,99,Sonstige,2,Ohne Zuordnung,99 Ohne Zuordnung,False,2025
+2025-12-31,99,Verbrenner,43,Ohne Zuordnung,99 Ohne Zuordnung,False,2025

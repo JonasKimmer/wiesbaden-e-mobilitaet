@@ -1,0 +1,46 @@
+# Lokale Umgebung: Postgres (Daten + Superset-Metadaten) und Apache Superset 6.
+# Start:  docker compose up -d --build      Superset: http://localhost:8088
+#
+# Zugangsdaten sind reine Entwicklungswerte für den lokalen Betrieb und können
+# über eine .env-Datei überschrieben werden (siehe .env.example).
+name: emob-wiesbaden
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${EMOB_DB_USER:-emob}
+      POSTGRES_PASSWORD: ${EMOB_DB_PASSWORD:-emob}
+      POSTGRES_DB: emob
+    ports:
+      - "5433:5432"   # Host-Port 5433 -> die Python-Pipeline schreibt von außen hinein
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./superset/init-db.sql:/docker-entrypoint-initdb.d/10-superset-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${EMOB_DB_USER:-emob} -d emob"]
+      interval: 5s
+      retries: 20
+
+  superset:
+    build: ./superset
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:-lokaler-entwicklungsschluessel-bitte-aendern}
+      SUPERSET_METADATA_URI: postgresql+psycopg2://${EMOB_DB_USER:-emob}:${EMOB_DB_PASSWORD:-emob}@db:5432/superset
+      SUPERSET_ADMIN_USER: ${SUPERSET_ADMIN_USER:-admin}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-admin}
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8088/health || exit 1"]
+      interval: 10s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  db_data:
