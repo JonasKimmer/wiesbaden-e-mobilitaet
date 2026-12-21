@@ -1,12 +1,12 @@
 stichtag,kennzahl,merkmal,pearson_r,spearman_rho,n_ortsbezirke,staerke,richtung
-2025-12-31,E-Fahrzeuge je Ladepunkt (ohne Hubs),Anteil Ein-/Zweifamilienhäuser (%),0.53,0.57,26,stark,positiv
-2025-12-31,E-Fahrzeuge je Ladepunkt (ohne Hubs),Einwohnerdichte (EW/km²),-0.35,-0.66,26,stark,negativ
-2025-12-31,E-Fahrzeuge je Ladepunkt (ohne Hubs),Durchschnittsalter,0.46,0.5,26,stark,positiv
-2025-12-31,E-Fahrzeuge je Ladepunkt (ohne Hubs),Kfz je 1.000 Einwohner,0.51,0.56,26,stark,positiv
-2025-12-31,Ladepunkte je 10.000 Einwohner,Anteil Ein-/Zweifamilienhäuser (%),-0.32,-0.27,26,schwach,negativ
-2025-12-31,Ladepunkte je 10.000 Einwohner,Einwohnerdichte (EW/km²),0.21,0.38,26,mittel,positiv
-2025-12-31,Ladepunkte je 10.000 Einwohner,Durchschnittsalter,-0.25,-0.21,26,schwach,negativ
-2025-12-31,Ladepunkte je 10.000 Einwohner,Kfz je 1.000 Einwohner,-0.22,0.07,26,schwach,positiv
+2025-12-31,E-Fahrzeuge je Ladepunkt (ohne Hubs),Anteil Ein-/Zweifamilienhäuser (%),0.52,0.54,26,stark,positiv
+2025-12-31,E-Fahrzeuge je Ladepunkt (ohne Hubs),Einwohnerdichte (EW/km²),-0.37,-0.66,26,stark,negativ
+2025-12-31,E-Fahrzeuge je Ladepunkt (ohne Hubs),Durchschnittsalter,0.49,0.55,26,stark,positiv
+2025-12-31,E-Fahrzeuge je Ladepunkt (ohne Hubs),Kfz je 1.000 Einwohner,0.51,0.54,26,stark,positiv
+2025-12-31,Ladepunkte je 10.000 Einwohner,Anteil Ein-/Zweifamilienhäuser (%),-0.17,-0.11,26,schwach,negativ
+2025-12-31,Ladepunkte je 10.000 Einwohner,Einwohnerdichte (EW/km²),0.02,0.25,26,schwach,positiv
+2025-12-31,Ladepunkte je 10.000 Einwohner,Durchschnittsalter,-0.14,-0.12,26,schwach,negativ
+2025-12-31,Ladepunkte je 10.000 Einwohner,Kfz je 1.000 Einwohner,0.25,0.23,26,schwach,positiv
 2025-12-31,E-Fahrzeuge je 1.000 Einwohner,Anteil Ein-/Zweifamilienhäuser (%),0.26,0.41,26,mittel,positiv
 2025-12-31,E-Fahrzeuge je 1.000 Einwohner,Einwohnerdichte (EW/km²),-0.29,-0.38,26,mittel,negativ
 2025-12-31,E-Fahrzeuge je 1.000 Einwohner,Durchschnittsalter,0.23,0.48,26,mittel,positiv

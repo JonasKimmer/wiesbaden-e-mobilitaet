@@ -1,5 +1,5 @@
-# Offizielles Superset-6-Image + Postgres-Treiber (im Basis-Image nicht enthalten)
-FROM apache/superset:6.0.0
+# Offizielles Superset-6.1-Image (aktuelle Version, Stand 12/2026) + Postgres-Treiber (im Basis-Image nicht enthalten)
+FROM apache/superset:6.1.0
 
 USER root
 RUN uv pip install --python /app/.venv/bin/python --no-cache psycopg2-binary

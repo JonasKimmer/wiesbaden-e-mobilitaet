@@ -43,21 +43,34 @@ def test_e_fahrzeuge_gesamtstadt_wie_in_rohdaten(roh, stadt):
 
 def test_ladepunkte_und_leistung_wie_in_rohdaten(roh, stadt):
     _, lp = roh
-    aktiv = lp[lp.inbetriebnahmedatum <= "2025-12-31"]
-    assert stadt.loc["2025-12-31", "ladepunkte"] == aktiv.ladepunkte.sum()
-    assert stadt.loc["2025-12-31", "ladeleistung_kw"] == round(aktiv.nennleistung_kw.sum())
+    for st in stadt.index:  # jeder Stichtag, auch künftige Jahrgänge
+        aktiv = lp[lp.inbetriebnahmedatum <= st]
+        assert stadt.loc[st, "ladepunkte"] == aktiv.ladepunkte.sum(), st
+        assert stadt.loc[st, "ladeleistung_kw"] == round(aktiv.nennleistung_kw.sum()), st
 
 
-def test_kernkennzahl_und_afir_gesamtstadt(stadt):
-    s = stadt.loc["2025-12-31"]
-    assert s.e_fz_je_ladepunkt == pytest.approx(s.e_fahrzeuge / s.ladepunkte, abs=0.05)
-    assert s.afir_erfuellung_pct == pytest.approx(100 * s.ladeleistung_kw / (1.3 * s.bev + 0.8 * s.phev), abs=0.5)
+def test_kernkennzahl_und_afir_aus_rohdaten(roh, stadt):
+    """Kennzahl und AFIR-Erfüllung der Gesamtstadt direkt aus den Rohdaten nachrechnen."""
+    kfz, lp = roh
+    st = stadt.index.max()
+    bestand = kfz[kfz.datum == st].groupby("antriebsart").fahrzeuge.sum()
+    aktiv = lp[lp.inbetriebnahmedatum <= st]
+    efz = bestand.get("BEV", 0) + bestand.get("PHEV", 0)
+    s = stadt.loc[st]
+    assert s.e_fz_je_ladepunkt == pytest.approx(efz / aktiv.ladepunkte.sum(), abs=0.05)
+    soll = 1.3 * bestand.get("BEV", 0) + 0.8 * bestand.get("PHEV", 0)
+    assert s.afir_erfuellung_pct == pytest.approx(100 * aktiv.nennleistung_kw.sum() / soll, abs=0.5)
 
 
-def test_summe_der_ortsbezirke_ergibt_gesamtstadt(ob, stadt):
-    for col in ["e_fahrzeuge", "ladepunkte", "ladepunkte_ohne_hub"]:
-        summe = ob.groupby("stichtag")[col].sum()
-        assert (summe == stadt[col]).all(), col
+def test_ladepunkte_ohne_hub_je_ortsbezirk_aus_rohdaten(roh, ob):
+    """Unabhängige Nachrechnung: Orte (Koordinate) mit >= 50 Ladepunkten zum jeweiligen Stichtag herausnehmen."""
+    _, lp = roh
+    for st in sorted(ob.stichtag.unique()):
+        aktiv = lp[lp.inbetriebnahmedatum <= st]
+        ort = aktiv.groupby(["breitengrad", "laengengrad"]).ladepunkte.transform("sum")
+        erwartet = aktiv[ort < 50].groupby(aktiv.ortsbezirk_id.astype(str).str.zfill(2)).ladepunkte.sum()
+        ist = ob[ob.stichtag == st].set_index("ortsbezirk_id").ladepunkte_ohne_hub
+        assert (ist == erwartet.reindex(ist.index).fillna(0)).all(), st
 
 
 def test_26_ortsbezirke_plus_ohne_zuordnung_je_stichtag(ob):
@@ -81,7 +94,24 @@ def test_abschnittstexte_fuer_jeden_stichtag(stadt):
     a = pd.read_csv(OUT / "abschnitte.csv").set_index("stichtag")
     assert set(a.index) == set(stadt.index)
     assert not a[["b_text", "afir_text", "c_text", "d_text"]].isna().any().any()
-    assert a.loc["2025-12-31", "b_zahl"] == f"{stadt.loc['2025-12-31', 'ortsbezirke_nachholbedarf']} von 26"
+    st = stadt.index.max()
+    assert a.loc[st, "b_zahl"] == f"{stadt.loc[st, 'ortsbezirke_nachholbedarf']} von 26"
+
+
+def test_nachholbedarf_zaehlt_nur_die_26_ortsbezirke(ob, stadt):
+    """ID 99 (ohne Zuordnung) ist kein Ortsbezirk und darf nicht als Nachholbedarf zählen."""
+    echt = ob[ob.ortsbezirk_id != "99"]
+    erwartet = echt[echt.status.isin(["nachholbedarf", "keine"])].groupby("stichtag").size()
+    assert (stadt.ortsbezirke_nachholbedarf == erwartet.reindex(stadt.index).fillna(0)).all()
+    assert (stadt.ortsbezirke_nachholbedarf <= 26).all()
+
+
+def test_bevoelkerung_ist_zum_stichtag_aktuell(ob):
+    """31.12. nutzt den Dezember desselben Jahres, 30.06. den Dezember des Vorjahres – kein älterer Stand."""
+    echt = ob[ob.ortsbezirk_id != "99"]
+    jahr = echt.stichtag.str[:4].astype(int)
+    erwartet = jahr.where(echt.stichtag.str[5:7] == "12", jahr - 1)
+    assert (echt.einwohner_stand == erwartet).all()
 
 
 def test_ausblick_trend_liegt_ueber_halbem_tempo():
@@ -89,3 +119,22 @@ def test_ausblick_trend_liegt_ueber_halbem_tempo():
     assert (o.e_fz_trend >= o.e_fz_halb).all()
     assert (o.luecke_kw_trend >= o.luecke_kw_halb).all()
     assert (o.luecke_kw_trend >= 0).all()
+
+
+def test_jeder_ort_mit_mindestens_50_ladepunkten_ist_ladehub(roh):
+    """Unabhängig von der Standortbezeichnung: jeder Ort (Koordinate) mit >= 50 Ladepunkten muss als
+    Ladehub markiert sein. Regressionstest für die Tiefgarage Kurhaus, deren Wallboxen einzeln benannt sind."""
+    _, lp = roh
+    je_ort = lp.groupby(["breitengrad", "laengengrad"])["ladepunkte"].sum()
+    grosse_orte = set(je_ort[je_ort >= 50].index)
+    aus = pd.read_csv(OUT / "ladeeinrichtungen.csv")
+    hub_orte = set(map(tuple, aus[aus.ist_ladehub][["lat", "lon"]].drop_duplicates().values))
+    assert grosse_orte == hub_orte
+
+
+def test_fehlende_ladepunkte_ohne_ladehubs():
+    """Der Bedarf bis zum Richtwert wird wie die Versorgungsklassen ohne Ladehubs gerechnet."""
+    import numpy as np
+    k = pd.read_csv(OUT / "kennzahlen_ortsbezirk.csv")
+    erwartet = np.maximum(0, np.ceil(k.e_fahrzeuge / 10) - k.ladepunkte_ohne_hub).astype(int)
+    assert (k.ladepunkte_bedarf_richtwert == erwartet).all()

@@ -93,6 +93,13 @@ def main() -> None:
             fmt, url = pick_distribution(ds)
             target = OUT_DIR / f"{key}_{year}-12.{fmt}"
             download(url, target)
+            if fmt == "xlsx":
+                # build.py liest die Jahresdateien als CSV: Excel-Lieferungen gleich umwandeln
+                import pandas as pd
+                csv_target = target.with_suffix(".csv")
+                pd.read_excel(target).to_csv(csv_target, sep=";", index=False, encoding="utf-8-sig")
+                target.unlink()
+                target = csv_target
             sources.append({"datei": target.name, "titel": title, "dataset_id": ds["id"], "url": url})
             print(f"  ✓ {target.name}")
 

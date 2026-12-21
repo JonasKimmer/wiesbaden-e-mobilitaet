@@ -1,0 +1,391 @@
+% ---------------------------------------------------------------------------
+% KI-ENTWURF (Claude, Anthropic). Vor der Abgabe von den Autoren zu überarbeiten:
+% in eigene Worte bringen, Zahlen gegen das Dashboard prüfen, mit [TODO]
+% markierte Stellen ergänzen. Bauen:  cd paper && tectonic main.tex
+% Abbildungen neu erzeugen:  .venv/bin/python paper/abbildungen.py
+% Abbildung dashboard_tab01.png: Screenshot von Tab 01 (Stichtag 31.12.2025)
+% ---------------------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+\usepackage[ngerman]{babel}
+\usepackage{fontspec}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,xcolor,caption,subcaption,amsmath}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{0pt}
+\renewcommand{\bibfont}{\footnotesize}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{[TODO: #1]}}
+
+\title{Wie elektrisch ist Wiesbaden unterwegs?\\[0.3em]
+\large Ein jährlich aktualisierbares Monitoring der öffentlichen Ladeinfrastruktur auf Ebene der Ortsbezirke}
+\author{Jonas Kimmer \and Oussama Mabchour\\[0.3em]
+\small Hochschule RheinMain\\
+\small Open Data Hackathon Wiesbaden 2026/27, Challenge 6}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Das Amt für Statistik und Stadtforschung der Landeshauptstadt Wiesbaden berichtet einmal im Jahr über den Ausbau
+der öffentlichen Ladeinfrastruktur und möchte diesen Bericht stärker automatisieren. Für die Challenge~6 des Open
+Data Hackathons haben wir dafür einen Prototyp gebaut. Eine Datenstrecke in Python führt Kfz-Bestand, Ladepunkte
+und Strukturdaten für die 26 Ortsbezirke zusammen, lässt sich mit einem Befehl aktualisieren und testet ihre
+Ergebnisse vor jeder Veröffentlichung gegen die Rohdaten. Ein Dashboard in Apache Superset stellt sie dar.
+Ende 2025 kamen in Wiesbaden 9,5 E-Fahrzeuge auf einen öffentlichen Ladepunkt. Ohne die zwei großen Ladehubs sind
+es 15,4, und 12 der 26 Ortsbezirke liegen über 20. Misst man die Versorgung an der seit 2024 geltenden
+EU-Vorgabe zur Ladeleistung, erreichen nur zwei Ortsbezirke weniger als die Hälfte. Breckenheim und Naurod liegen
+bei beiden Maßen und allen geprüften Definitionen hinten.
+\end{abstract}
+
+% ===========================================================================
+\section{Einleitung}
+% ===========================================================================
+Zwischen Ende 2021 und Ende 2025 hat sich die Zahl der Elektrofahrzeuge in Wiesbaden mehr als verdoppelt. Das Amt
+für Statistik und Stadtforschung dokumentiert den Ausbau der öffentlichen Ladeinfrastruktur bisher in einem
+jährlichen Bericht, dessen Aufbereitung künftig stärker automatisiert werden soll~\cite{challenge6}. Gemeinsam mit
+dem Referat Smart City hat das Amt dazu im Open Data Hackathon 2026/27 die Challenge \glqq{}Wie elektrisch ist
+Wiesbaden unterwegs?\grqq{} gestellt.
+
+Verlangt waren ein Dashboard mit Kennzahlen, Zeitreihen und Karten, als Kernkennzahl die Zahl der E-Fahrzeuge je
+öffentlichem Ladepunkt für jeden Ortsbezirk, eine mindestens jährlich aktualisierbare Datenstrecke und die
+Einbindung kleinräumiger Strukturdaten zu Bevölkerung, Alter und Wohnbebauung. Als Kür nennt die Aufgabe räumliche
+Zusammenhänge zwischen Siedlungsstruktur und Ladeinfrastruktur sowie zusätzliche Kennzahlen, mit denen sich die
+Versorgung differenzierter bewerten lässt. Als Werkzeuge waren Python und Apache Superset vorgegeben.
+
+Daraus ergeben sich zwei Forschungsfragen:
+\begin{description}
+  \item[FF1] Wie lässt sich aus den Daten der Stadt ein Monitoring auf Ebene der Ortsbezirke aufbauen, das jährlich
+  ohne Programmieraufwand aktualisiert werden kann und nachvollziehbare Ergebnisse liefert?
+  \item[FF2] Wie ist Wiesbaden auf Ebene der Ortsbezirke mit öffentlicher Ladeinfrastruktur versorgt, und wie stark
+  hängt das Ergebnis von der gewählten Kennzahl und den eigenen Definitionen ab?
+\end{description}
+
+Wir gehen nach der Design-Science-Forschung vor~\cite{hevner2004,peffers2007}. Aus der Aufgabenstellung leiten wir
+Anforderungen ab, entwerfen und implementieren das Monitoring als Artefakt (Abschnitt~\ref{sec:entwurf}) und
+bewerten es gegen diese Anforderungen (Abschnitt~\ref{sec:ergebnisse}).
+
+% ===========================================================================
+\section{Grundlagen und verwandte Arbeiten}\label{sec:grundlagen}
+% ===========================================================================
+\paragraph{Maßstäbe für die Versorgung.}
+Die EU empfahl 2014, dass auf einen öffentlichen Ladepunkt höchstens zehn Elektrofahrzeuge kommen
+sollen~\cite{rl2014}. Wir nennen diesen Wert im Folgenden \emph{Richtwert}. Mit der Verordnung (EU) 2023/1804
+gilt seit April 2024 stattdessen eine Vorgabe zur Ladeleistung, nämlich 1,3\,kW öffentlich zugängliche Leistung je
+batterieelektrischem Fahrzeug (BEV) und 0,8\,kW je Plug-in-Hybrid (PHEV)~\cite{afir2023}. Wir sprechen hier von der
+\emph{Leistungsvorgabe}. Sie berücksichtigt, dass ein Schnelllader mit 150\,kW weit mehr Fahrzeuge versorgen kann
+als ein Normalladepunkt mit 11\,kW. Beide Werte gelten für ganze Mitgliedstaaten.
+
+Funke et al.\ vergleichen Studien und Länder und finden Verhältnisse von Fahrzeugen zu Ladepunkten, die je nach
+Anteil privater Lademöglichkeiten, Fahrzeugmix und Ladeleistung weit auseinanderliegen~\cite{funke2019}. Ein fester
+Zielwert lässt sich daraus nicht ableiten. Nach der Übersicht von Hardman et al.\ laden Nutzende mit eigenem
+Stellplatz überwiegend zu Hause~\cite{hardman2018}. Öffentliche Ladepunkte sind deshalb vor allem für Menschen ohne
+eigenen Stellplatz wichtig, und wie viele davon ein Stadtteil braucht, hängt auch von seiner Bebauung ab.
+
+\paragraph{Monitorings und städtische Dashboards.}
+Das AusbauMONITORING der Nationalen Leitstelle Ladeinfrastruktur weist Ladepunkte, installierte Leistung und
+Bedarfsszenarien für Landkreise und kreisfreie Städte aus~\cite{now_monitoring}. Die Ladesäulenkarte der
+Bundesnetzagentur zeigt einzelne Ladepunkte ohne Verhältniszahlen~\cite{bnetza}, und Städte wie Dresden
+veröffentlichen vor allem Echtzeitdaten zur Belegung~\cite{dresden}. Eine Auswertung unterhalb der Stadtebene, über
+mehrere Jahre und in Verbindung mit Strukturdaten haben wir nicht gefunden. Kitchin et al.\ weisen darauf hin, dass
+städtische Indikatoren und Dashboards nicht neutral sind. Welche Kennzahl man wählt und wie man sie abgrenzt, prägt
+das Bild, das Verwaltung und Politik von der Stadt bekommen~\cite{kitchin2015}.
+
+% ===========================================================================
+\section{Entwurf und Implementierung}\label{sec:entwurf}
+% ===========================================================================
+\subsection{Anforderungen}
+Aus Pflicht und Kür der Aufgabe~\cite{challenge6} leiten wir fünf Anforderungen ab.
+\textbf{A1 kleinräumig}: Kennzahlen, Zeitreihen und Karten für die Gesamtstadt und alle 26 Ortsbezirke.
+\textbf{A2 aktualisierbar}: Neue Jahrgänge lassen sich ohne Änderung am Code einspielen.
+\textbf{A3 Strukturdaten}: Bevölkerung, Alter und Wohnbebauung sind eingebunden und mit der Versorgung verknüpft.
+\textbf{A4 nachvollziehbar}: Definitionen, Quellen und Datenprobleme sind offengelegt, die Zahlen überprüfbar.
+\textbf{A5 verständlich}: Die Kernaussagen sind auch ohne Einarbeitung erkennbar, weil das Amt das Dashboard als
+Grundlage für Berichte nutzen soll.
+
+\subsection{Daten und Datenqualität}\label{sec:daten}
+Das Amt stellte im Challenge-Repository den Kfz-Bestand nach Antriebsart und Ortsbezirk halbjährlich von 12/2021 bis
+12/2025 bereit, also neun Stichtage. Dazu kamen die Neuzulassungen 2022 bis 2025, ein Verzeichnis von 740
+Ladeeinrichtungen mit 1.366 Ladepunkten, die Wohngebäude nach Größe von 2011 bis 2024 und die Grenzen der
+Ortsbezirke~\cite{challenge6}. Einwohnerzahlen und Durchschnittsalter laden wir von der Open-Data-Plattform der
+Stadt~\cite{wiesbaden_opendata}. \todo{Nutzungsbedingungen des Datenpakets mit dem Amt klären und hier nennen, da
+das Repository die Rohdaten öffentlich enthält.}
+
+Nicht alle Strukturdaten passen zu den Stichtagen. Das Durchschnittsalter je Ortsbezirk gibt es auf der Plattform nur
+für Ende 2025, die Wohngebäude enden 2024 und werden für 2025 fortgeschrieben. Die Bevölkerung nach Altersklassen
+liegt nur für die Gesamtstadt vor. Wir haben sie geladen, im Dashboard aber nicht verwendet, weil sie keinen
+Bezug zu den Ortsbezirken herstellt.
+
+Bei der Durchsicht fielen fünf Probleme auf, die die Ergebnisse direkt beeinflussen.
+(1)~Das Ladepunktverzeichnis enthält nur Ladepunkte, die heute in Betrieb sind. Frühere Stände rechnen wir über das
+Inbetriebnahmedatum zurück, sie sind deshalb eine Untergrenze.
+(2)~Auch die Leistung kennen wir nur im heutigen Stand. Ob eine Säule später aufgerüstet wurde, geht aus den Daten
+nicht hervor, die Leistung früherer Jahre ist deshalb eine Näherung.
+(3)~Wenige Standorte bündeln sehr viele Ladepunkte. Das Parkhaus Elsässer Platz hat seit Juli 2024 allein 422 und
+damit ein Drittel aller Ladepunkte der Stadt, 216 seiner Einrichtungen teilen sich eine Sammelkoordinate. Im Februar
+2025 kam die Tiefgarage Kurhaus mit 60 Ladepunkten hinzu.
+(4)~Fahrzeuge werden am Sitz des Halters gezählt. Das Amt weist selbst darauf hin, dass Leasing- und Mietflotten den
+Bestand in Wiesbaden verzerren~\cite{challenge6}. Im Ortsbezirk Südost fiel die Zahl der BEV im zweiten Halbjahr 2022
+um 698, was sich kaum anders als durch eine umgemeldete Flotte erklären lässt.
+(5)~Ein Teil der Daten trägt die Kennung 99 \glqq{}ohne Zuordnung\grqq{}. Er steckt in den Summen der Stadt, erscheint
+aber auf keiner Karte.
+
+\subsection{Kennzahlen und Definitionen}\label{sec:kennzahlen}
+Als \emph{E-Fahrzeuge} zählen wir BEV und PHEV, weil beide an einer Ladesäule laden. Vollhybride ohne Stecker zählen
+nicht. Ladepunkte zählen ab ihrem Inbetriebnahmedatum. Die Kernkennzahl ist das Verhältnis von E-Fahrzeugen zu
+öffentlichen Ladepunkten je Ortsbezirk und Stichtag.
+
+Ein Standort mit sehr vielen Ladepunkten wird von der ganzen Stadt genutzt, zählt aber nur für seinen
+Ortsbezirk. Das Rheingauviertel käme so auf 0,7 E-Fahrzeuge je Ladepunkt.
+Wir bezeichnen deshalb jeden Ort mit mindestens 50 Ladepunkten als \emph{Ladehub} und rechnen alle Kennzahlen je
+Ortsbezirk ohne Ladehubs. Nach den beiden Hubs folgen in Wiesbaden Standorte mit höchstens 20 Ladepunkten, die
+Grenze trennt also klar. Wie stark sie das Ergebnis beeinflusst, prüfen wir in Abschnitt~\ref{sec:robust}.
+
+Für die Bewertung bilden wir drei Klassen. Bis zum Richtwert von 10 gilt ein Ortsbezirk als \emph{gut versorgt},
+zwischen 10 und 20 als \emph{angespannt}. Über dem doppelten Richtwert oder ganz ohne Ladepunkt hat er
+\emph{Nachholbedarf}. Die Grenze von 20 ist unsere eigene Festlegung. Wie viele Ladepunkte bis zum Richtwert fehlen,
+rechnen wir ebenfalls ohne Ladehubs. Für die Leistungsvorgabe teilen wir die installierte Nennleistung durch
+$1{,}3\,\text{kW}\cdot\text{BEV} + 0{,}8\,\text{kW}\cdot\text{PHEV}$. Ab 100\,\% ist die Vorgabe erfüllt, unter
+50\,\% sprechen wir von Nachholbedarf.
+
+Zusammenhänge mit Strukturmerkmalen messen wir mit der Rangkorrelation nach Spearman. Bei 26 Ortsbezirken und
+Ausreißern wie Breckenheim mit 69,5 E-Fahrzeugen je Ladepunkt ist sie robuster als die Korrelation nach Pearson.
+
+\subsection{Implementierung}\label{sec:impl}
+Abbildung~\ref{fig:architektur} zeigt den Aufbau. Der Code umfasst rund 2.000 Zeilen Python und ist öffentlich
+verfügbar.\footnote{\url{https://github.com/JonasKimmer/wiesbaden-e-mobilitaet}}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!60, rounded corners=2pt, align=center, font=\footnotesize, minimum height=9mm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}, black!70}, node distance=6mm and 6mm]
+  \node[box] (raw) {Daten des Amts\\\scriptsize CSV, GeoJSON};
+  \node[box, below=4mm of raw] (api) {Open-Data-\\Plattform};
+  \node[box, right=of raw, yshift=-6.5mm, minimum height=20mm] (py) {\texttt{build.py}\\[1pt]\scriptsize laden, bereinigen,\\\scriptsize Kennzahlen,\\\scriptsize Prüfbericht};
+  \node[box, right=of py] (test) {pytest\\\scriptsize 25 Tests};
+  \node[box, right=of test] (db) {PostgreSQL\\\scriptsize 14 Tabellen};
+  \node[box, right=of db] (ss) {Superset 6\\\scriptsize 19 Diagramme\\\scriptsize 9 Tabs};
+  \draw[arr] (raw) -- (py.west |- raw);
+  \draw[arr] (api) -- (py.west |- api);
+  \draw[arr] (py) -- (test);
+  \draw[arr] (test) -- (db);
+  \draw[arr] (db) -- node[above, font=\scriptsize, black!60]{API} (ss);
+  \node[draw=black!30, dashed, rounded corners=3pt, fit=(py)(test)(db)(ss), inner sep=6pt,
+        label={[font=\scriptsize, black!60]below:\texttt{./update.sh} \textendash{} ein Befehl für die jährliche Aktualisierung}] {};
+\end{tikzpicture}
+\caption{Aufbau des Monitorings. Datenbank und Superset laufen in Docker-Containern.}
+\label{fig:architektur}
+\end{figure}
+
+\paragraph{Datenstrecke.}
+Die Datenstrecke besteht aus vier Modulen. \texttt{fetch\_opendata.py} lädt Bevölkerung und Alter über die
+Schnittstelle der Open-Data-Plattform. Es sucht die Datensätze über ihren Titel, etwa \glqq{}Kurzinfo
+Bevölkerungsbestand nach Ortsbezirken in Wiesbaden - Dezember 2025\grqq{}, und setzt dabei das jeweilige Jahr ein. Ein
+neuer Jahrgang wird so ohne Änderung am Code gefunden. \texttt{build.py} bereinigt die Daten, baut die Zeitreihe der
+Ladepunkte aus dem Inbetriebnahmedatum auf und berechnet alle Kennzahlen. \texttt{auswertung.py} rechnet
+Korrelationen, Fortschreibung und Sensitivität und erzeugt die Sätze für das Dashboard. Alle Festlegungen aus
+Abschnitt~\ref{sec:kennzahlen} stehen in \texttt{config.py}, wer eine Definition ändern will, passt nur diese
+Datei an.
+
+\paragraph{Datenmodell.}
+Die Datenstrecke schreibt 14 Tabellen in PostgreSQL mit PostGIS für die Geometrien: sieben mit Grunddaten, zwei
+mit Kennzahlen je Ortsbezirk und Gesamtstadt, vier mit Analysen und eine mit den Texten je Stichtag. Ein Prüfbericht
+listet bei jeder Aktualisierung Auffälligkeiten wie neue Ladehubs oder Rückgänge im Bestand auf.
+
+\paragraph{Tests.}
+Vor dem Laden in die Datenbank laufen 25 Tests mit pytest. Ein Teil prüft die Rechenregeln an kleinen Beispielen, die man von Hand
+nachrechnen kann. Der andere Teil rechnet Ergebnisse unabhängig aus den Rohdaten nach, zum Beispiel die Summen der
+Stadt oder dass jeder Ort mit mindestens 50 Ladepunkten als Ladehub markiert ist. Schlägt ein Test fehl, bricht
+\texttt{update.sh} ab, bevor das Dashboard neue Zahlen zeigt.
+
+\paragraph{Dashboard.}
+Ein Skript legt das Dashboard vollständig über die Programmierschnittstelle von Apache
+Superset\footnote{\url{https://superset.apache.org}} an, statt es in der Oberfläche zusammenzuklicken. Damit lässt
+es sich aus dem Repository reproduzieren. Die 19 Diagramme verteilen sich auf neun Tabs, von denen jeder eine Frage
+beantwortet (Abbildung~\ref{fig:dashboard}). Ein Filter für den Stichtag wirkt auf alle Diagramme. Die erklärenden
+Sätze berechnet die Datenstrecke für jeden Stichtag vorab, Superset setzt sie über Handlebars-Vorlagen ein. Nach
+einem Wechsel des Stichtags oder einer Aktualisierung stimmen sie deshalb weiterhin.
+
+\subsection{Probleme bei der Umsetzung}
+Einige Schritte haben nicht auf Anhieb funktioniert. Die Schnittstelle der Open-Data-Plattform lehnte Anfragen aus
+Python mit HTTP~403 ab, bis wir eine eigene Kennung als User-Agent mitgeschickt haben. Das offizielle Docker-Image von
+Superset~6 bringt keinen Treiber für PostgreSQL mit, wir haben es um ein eigenes Dockerfile ergänzt. Die
+Schnittstelle von Superset erlaubt höchstens 50 Anfragen pro Sekunde, das Setup-Skript drosselt sich daher und
+wiederholt abgelehnte Anfragen. Beim ersten Laden ignorierten die Diagramme den Stichtag-Filter und zeigten Summen
+über alle Stichtage. Jetzt warten sie, bis der Filter gesetzt ist. Für die Handlebars-Vorlagen mussten wir die
+Sicherheitsrichtlinie von Superset lockern. Für einen lokalen Prototyp ist das vertretbar, für einen Betrieb im Amt
+muss es neu bewertet werden.
+
+Zwei Fehler fielen erst beim Schreiben dieses Papers auf. Die erste Version bildete Standorte über die
+Standortbezeichnung. In der Tiefgarage Kurhaus trägt aber jede der 60 Wallboxen einen eigenen Namen, und die Garage
+wurde nicht als Ladehub erkannt. Seit der Korrektur gruppieren wir über Koordinate und Adresse. Die Kennzahl der
+Gesamtstadt ohne Ladehubs stieg dadurch von 14,3 auf 15,4, Nordost wechselte von \emph{gut} zu \emph{angespannt}.
+Außerdem rechnete der Bedarf bis zum Richtwert mit Ladehubs, die Klassen ohne, korrigiert fehlen 496 statt 443
+Ladepunkte. Beide Fehler sichert jetzt ein Test ab. Eine Durchsicht des Codes fand weitere Schwächen, die wir
+behoben haben: Die Tests liefen erst nach dem Laden in die Datenbank, die Gruppe ohne Ortsbezirk zählte beim
+Nachholbedarf mit, und Ladehubs wurden über den heutigen Bestand statt je Stichtag bestimmt.
+
+% ===========================================================================
+\section{Ergebnisse und Evaluation}\label{sec:ergebnisse}
+% ===========================================================================
+\subsection{Entwicklung 2021 bis 2025}
+Ende 2025 waren in Wiesbaden 12.083 E-Fahrzeuge zugelassen, 8,3\,\% des Kfz-Bestands. Ende 2021 waren es 4.721 und
+3,3\,\%. Getragen wird das Wachstum von den BEV, deren Zahl sich von 2.098 auf 7.345 mehr als verdreifacht hat. Die
+PHEV legten von 2.623 auf 4.738 zu. Bei den Neuzulassungen lag der Anteil von BEV und PHEV 2022 bei 32,5\,\%, fiel
+2023 und 2024 auf rund 25\,\% und stieg 2025 auf 36,4\,\%. Den Einbruch 2023 verursachen vor allem die PHEV, deren
+Neuzulassungen von 1.396 auf 676 zurückgingen. Er fällt zeitlich mit dem Ende der staatlichen Förderung für
+Plug-in-Hybride zum Jahreswechsel 2022/23 zusammen. \todo{Quelle zur Förderung ergänzen, z.\,B. Förderrichtlinie
+Umweltbonus des BMWK oder Programmseite des BAFA, mit Abrufdatum.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.42\textwidth]{abbildungen/zeitreihe.pdf}
+\caption{E-Fahrzeuge je öffentlichem Ladepunkt in der Gesamtstadt, mit allen Ladepunkten und ohne Ladehubs.}
+\label{fig:zeit}
+\end{figure}
+
+Die Ladeinfrastruktur wuchs schneller als der Fahrzeugbestand. Die Zahl der Ladepunkte stieg von 189 auf 1.268, die
+installierte Leistung von 5.382 auf 41.257\,kW. Ein großer Teil davon entfällt auf das Parkhaus Elsässer Platz
+(Abbildung~\ref{fig:zeit}). Mit allen Ladepunkten fiel die Kennzahl der Stadt 2024 von 22,5 auf 10,2 und liegt Ende
+2025 bei 9,5, also beim Richtwert. Ohne Ladehubs sank sie von 25,0 Ende 2021 auf 15,4.
+
+\subsection{Räumliche Versorgung}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{abbildungen/dashboard_tab01.png}
+\caption{Tab \glqq{}01 Versorgung\grqq{} des Dashboards, 31.12.2025: Text aus den Daten, Karte der
+Versorgungsklassen und Rangfolge der Ortsbezirke, jeweils ohne Ladehubs.}
+\label{fig:dashboard}
+\end{figure}
+
+Innerhalb der Stadt ist die Versorgung sehr ungleich (Abbildung~\ref{fig:dashboard}). Sechs Ortsbezirke sind gut
+versorgt, darunter Mitte (7,8), Westend/Bleichstraße (7,0) und Medenbach (4,7). Acht sind angespannt, zwölf haben
+Nachholbedarf. Am größten ist er in Breckenheim (69,5), Naurod (43,5) und Rambach (39,0). Bis zum Richtwert fehlen
+in den Ortsbezirken zusammen 496 Ladepunkte.
+
+Über die Zeit hat sich das Bild deutlich verbessert. Ende 2021 hatten noch 21 der 26 Ortsbezirke Nachholbedarf, Ende
+2024 waren es 16 und Ende 2025 noch 12. Heßloch, Auringen und Breckenheim hatten bis Mitte 2025 keinen einzigen
+öffentlichen Ladepunkt.
+
+\subsection{Zusammenhänge mit der Siedlungsstruktur}\label{sec:zus}
+Für die Kür haben wir die Kernkennzahl mit vier Merkmalen der Ortsbezirke verglichen. In Ortsbezirken mit hohem
+Anteil an Ein- und Zweifamilienhäusern kommen mehr E-Fahrzeuge auf einen öffentlichen Ladepunkt (Spearman
+$\rho = 0{,}54$). Ähnlich stark sind die Zusammenhänge mit dem Durchschnittsalter ($\rho = 0{,}55$) und mit der Zahl
+der Kfz je 1.000 Einwohner ($\rho = 0{,}54$). Am stärksten ist der Zusammenhang mit der Einwohnerdichte
+($\rho = -0{,}66$). Dichter besiedelte Ortsbezirke sind also besser versorgt. Die vier Merkmale korrelieren
+untereinander mittel bis stark ($|\rho|$ zwischen 0,44 und 0,71) und beschreiben im Kern denselben Gegensatz
+zwischen Innenstadt und äußeren Ortsbezirken. Eine naheliegende Erklärung ist das private Laden~\cite{hardman2018}.
+Wer im Einfamilienhaus wohnt, lädt meist an der eigenen Wallbox, und der öffentliche Bedarf ist dort kleiner, als
+die Kennzahl nahelegt. Prüfen lässt sich das mit unseren Daten nicht, weil private Ladepunkte fehlen.
+
+\subsection{Ladepunkte oder Ladeleistung}
+Als zusätzliche Kennzahl haben wir die Erfüllung der Leistungsvorgabe berechnet. Für die Gesamtstadt sind es
+309\,\%, ohne Ladehubs 235\,\%. Bis Mitte 2024 lag Wiesbaden noch zwischen 89 und 122\,\%. Den Anstieg tragen die
+Schnelllader, die 17\,\% der Ladepunkte stellen, aber 51\,\% der Leistung.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.44\textwidth]{abbildungen/rangvergleich.pdf}
+\caption{Rangfolge nach E-Fahrzeugen je Ladepunkt (links, oben am besten) und nach Erfüllung der
+Leistungsvorgabe (rechts), ohne Ladehubs, 31.12.2025. Schwarz: Sprung um mindestens acht Ränge.}
+\label{fig:rang}
+\end{figure}
+
+Die beiden Rangfolgen der Ortsbezirke stimmen weitgehend überein ($|\rho| = 0{,}85$), die Klassen dagegen kaum
+(Abbildung~\ref{fig:rang}). Nach dem Richtwert haben 12 Ortsbezirke Nachholbedarf, nach der Leistungsvorgabe zwei,
+Naurod mit 45\,\% und Breckenheim mit 22\,\%. Nordenstadt hat 21,8 E-Fahrzeuge je Ladepunkt, erfüllt die
+Leistungsvorgabe aber zu 484\,\%, Südost kommt auf 21,4 und 145\,\%. Beide haben wenige, dafür leistungsstarke
+Ladepunkte. In Medenbach führen die Schnelllader an der Autobahnraststätte an der A3 zu über 2.000\,\%, obwohl sie
+vor allem Durchreisende versorgen.
+
+Eine einfache Fortschreibung zeigt, wie schnell sich das ändern kann. Wachsen BEV und PHEV weiter wie von 2023 bis
+2025, um 33 und 7\,\% pro Jahr, wären 2030 rund 36.700 E-Fahrzeuge zugelassen. Mit der heutigen Leistung ohne
+Ladehubs würde dann in 21 von 26 Ortsbezirken die Leistungsvorgabe verfehlt, bei halb so schnellem Wachstum in 16.
+Das ist keine Prognose. Die Fortschreibung nimmt für alle Ortsbezirke dasselbe Wachstum an und rechnet ohne neue
+Ladepunkte.
+
+\subsection{Robustheit gegenüber den Definitionen}\label{sec:robust}
+Tabelle~\ref{tab:sens} rechnet die Ergebnisse vom 31.12.2025 mit anderen Festlegungen nach. Die Ladehub-Grenze
+verschiebt die Kennzahl der Gesamtstadt zwischen 14,3 (ab 100 Ladepunkten) und 16,2 (ab 20). Die Zahl der
+Ortsbezirke mit Nachholbedarf und die fünf Schlusslichter bleiben dabei gleich. Stärker wirkt die Frage, ob PHEV
+mitzählen. Ohne sie haben nur noch 4 statt 12 Ortsbezirke Nachholbedarf. Vier der fünf Schlusslichter bleiben aber
+dieselben, darunter Breckenheim und Naurod.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Ergebnisse am 31.12.2025 mit anderen Festlegungen (fett: unsere). LP = Ladepunkte.}
+\label{tab:sens}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+E-Fahrzeug & Ladehub & E-Fz je LP & Nachholbedarf & Leistungsvorgabe & gleiche fünf \\
+           &         & ohne Hubs  & (von 26)      & erfüllt          & Schlusslichter \\
+\midrule
+\textbf{BEV + PHEV} & \textbf{ab 50 LP} & \textbf{15,4} & \textbf{12} & \textbf{309\,\%} & \textbf{5 von 5} \\
+nur BEV    & ab 50 LP  & 9,3  & 4  & 432\,\% & 4 von 5 \\
+BEV + PHEV & ab 100 LP & 14,3 & 12 & 309\,\% & 5 von 5 \\
+BEV + PHEV & ab 20 LP  & 16,2 & 12 & 309\,\% & 5 von 5 \\
+BEV + PHEV & keiner    & 9,5  & 12 & 309\,\% & 5 von 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Bewertung des Artefakts}
+Tabelle~\ref{tab:eval} stellt den Anforderungen Umsetzung und Nachweis gegenüber. Im Rahmen von Venable et al.\
+ist die Bewertung bisher künstlich, also ohne echte Nutzende~\cite{venable2016}.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Bewertung des Artefakts gegenüber den Anforderungen.}
+\label{tab:eval}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Anforderung & Umsetzung & Nachweis \\
+\midrule
+A1 kleinräumig & 26 Ortsbezirke, 9 Stichtage, Karten, Ranglisten, Zeitreihen & Test: Summe der Ortsbezirke ergibt die Gesamtstadt \\
+A2 aktualisierbar & \texttt{update.sh}, Suche der Open Data über den Titel, Definitionen in \texttt{config.py} & vollständiger Lauf ohne Fehler, Texte passen sich ohne Codeänderung an \\
+A3 Strukturdaten & Einwohner, Alter, Wohngebäude, Dichte je Ortsbezirk & Korrelationen in Abschnitt~\ref{sec:zus}, Lücken im Prüfbericht \\
+A4 nachvollziehbar & offene Definitionen, Prüfbericht, Tab zur Robustheit, öffentliches Repository & 25 Tests, davon Gegenproben gegen die Rohdaten \\
+A5 verständlich & ein Tab je Frage, Antwort zuerst, Sätze aus den Daten & offen \todo{Rückmeldungen der Nutzerbefragung} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Gegenüber dem AusbauMONITORING bietet das Monitoring die Auflösung nach Ortsbezirken, die Verbindung mit
+Strukturdaten und offengelegte Definitionen. Dafür fehlen Nutzungsdaten und bundesweite Vergleichbarkeit.
+\todo{Befragung von 3--5 Personen der Zielgruppe: Kernaussagen in 2 Minuten gefunden? Was fehlt?}
+
+% ===========================================================================
+\section{Diskussion und Fazit}\label{sec:diskussion}
+% ===========================================================================
+\paragraph{Grenzen.}
+Private Wallboxen fehlen in den Daten, und die Datenprobleme aus Abschnitt~\ref{sec:daten} bleiben bestehen.
+Die Leistungsvorgabe gilt für Mitgliedstaaten, ihre Anwendung auf
+Ortsbezirke ist unsere eigene Lesart, und die gemeldete Nennleistung wird nicht immer abgerufen. In Ortsbezirken mit
+zwei bis vier Ladepunkten verschiebt schon ein neuer Ladepunkt die Klasse. Alle Korrelationen beruhen auf 26 Werten,
+für das Alter nur auf einem Stichtag. Auf eine andere Stadt übertragen haben wir die Datenstrecke nicht.
+
+\paragraph{Einsatz von KI.}
+Wir haben ein Sprachmodell (Claude, Anthropic) für Code und Text genutzt, im Repository je Bereich gekennzeichnet. \todo{In eigenen Worten: Was habt ihr selbst geprüft,
+verworfen und entschieden, z.\,B. Definitionen, Ladehub-Grenze, die beiden beim Gegenlesen gefundenen Fehler?}
+
+\paragraph{Fazit.}
+Zu FF1: Aus den vorhandenen Daten der Stadt lässt sich ein Monitoring auf Ebene der Ortsbezirke aufbauen, das mit
+einem Befehl aktualisiert wird und seine Zahlen vorher gegen die Rohdaten testet (A1 bis A4). Ob es für das Amt
+verständlich genug ist (A5), muss die Befragung noch zeigen.
+Zu FF2: Wiesbaden erreicht stadtweit rechnerisch den Richtwert, aber nur dank zweier großer Ladehubs. Seit 2021 sank die Zahl der Ortsbezirke mit
+Nachholbedarf von 21 auf 12, die Versorgung bleibt aber ungleich und folgt der Siedlungsstruktur. Wie viele Ortsbezirke unterversorgt sind, hängt stark an der Kennzahl und
+daran, ob Plug-in-Hybride mitzählen. Breckenheim und Naurod liegen bei jeder Variante hinten. Wir empfehlen dem Amt,
+im Bericht beide Kennzahlen gemeinsam auszuweisen, den Ausbau zuerst in diesen beiden Ortsbezirken zu prüfen und für
+die äußeren Ortsbezirke Daten der Netzbetreiber zu privaten Ladepunkten hinzuzuziehen.
+
+\bibliographystyle{plaindin}
+\bibliography{literatur}
+
+\end{document}

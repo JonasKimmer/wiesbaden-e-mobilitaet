@@ -132,8 +132,11 @@ def lade_ladepunkte() -> pd.DataFrame:
     lp["sammelkoordinate"] = lp["sammelkoordinate"].astype(str).str.lower().eq("true")
     lp["parkraum"] = lp["parkraum"].str.strip().str.capitalize()  # "keine"/"Keine Beschränkung"
     lp["standort"] = lp["standortbezeichnung"].fillna(lp["strasse"] + " " + lp["hausnummer"].fillna(""))
-    # Ladepunkte, die am selben Ort stehen, zu einem Standort zusammenfassen
-    standort_lp = lp.groupby(["breitengrad", "laengengrad", "standort"])["ladepunkte"].transform("sum")
+    # Ladepunkte, die am selben Ort stehen, zu einem Standort zusammenfassen. Gruppiert wird über
+    # Koordinate und Adresse, nicht über die Standortbezeichnung: In manchen Garagen trägt jede
+    # Wallbox einen eigenen Namen (z. B. Tiefgarage Kurhaus, "… Wallbox 1" bis "… Wallbox 60").
+    lp["adresse"] = lp["strasse"].fillna("") + " " + lp["hausnummer"].fillna("")
+    standort_lp = lp.groupby(["breitengrad", "laengengrad", "adresse"])["ladepunkte"].transform("sum")
     lp["standort_ladepunkte"] = standort_lp
     lp["ist_ladehub"] = standort_lp >= HUB_MIN_LADEPUNKTE
     lp["schnellladen"] = lp["art_der_ladeeinrichtung"].eq("Schnellladeeinrichtung")
@@ -148,7 +151,7 @@ def lade_ladepunkte() -> pd.DataFrame:
         (lp["ladepunkte"] == lp["ladepunkte_ac"] + lp["ladepunkte_dc"]).all(),
         f"{(lp['ladepunkte'] != lp['ladepunkte_ac'] + lp['ladepunkte_dc']).sum()} Abweichungen",
     )
-    hubs = lp[lp.ist_ladehub].groupby(["standort", "ortsbezirk_name"])["ladepunkte"].sum()
+    hubs = lp[lp.ist_ladehub].groupby(["adresse", "ortsbezirk_name"])["ladepunkte"].sum()
     pruefe(
         f"Ladehubs (≥ {HUB_MIN_LADEPUNKTE} Ladepunkte an einem Standort)",
         False if len(hubs) else True,
@@ -175,14 +178,18 @@ def ladepunkte_zeitreihe(lp: pd.DataFrame, stichtage: list[pd.Timestamp]) -> pd.
     teile = []
     for st in stichtage:
         aktiv = lp[lp["inbetriebnahmedatum"] <= st]
+        # Ladehub je Stichtag: ein Ort zählt erst als Hub, wenn er zu diesem Stichtag >= 50 Ladepunkte hat
+        hub = aktiv.groupby(["breitengrad", "laengengrad", "adresse"])["ladepunkte"].transform("sum") >= HUB_MIN_LADEPUNKTE
         g = aktiv.groupby("ortsbezirk_id").agg(
             ladeeinrichtungen=("ladeeinrichtung_id", "count"),
             ladepunkte=("ladepunkte", "sum"),
             ladepunkte_dc=("ladepunkte_dc", "sum"),
             ladeleistung_kw=("nennleistung_kw", "sum"),
         )
-        g["ladepunkte_ohne_hub"] = aktiv[~aktiv.ist_ladehub].groupby("ortsbezirk_id")["ladepunkte"].sum()
-        g["ladeleistung_kw_ohne_hub"] = aktiv[~aktiv.ist_ladehub].groupby("ortsbezirk_id")["nennleistung_kw"].sum()
+        g["ladepunkte_ohne_hub"] = aktiv[~hub].groupby("ortsbezirk_id")["ladepunkte"].sum()
+        g["ladeleistung_kw_ohne_hub"] = aktiv[~hub].groupby("ortsbezirk_id")["nennleistung_kw"].sum()
+        # Schnellladen einheitlich über die Art der Ladeeinrichtung (für Ladepunkte und Leistung)
+        g["ladepunkte_schnell"] = aktiv[aktiv.schnellladen].groupby("ortsbezirk_id")["ladepunkte"].sum()
         g["ladeleistung_dc_kw"] = aktiv[aktiv.schnellladen].groupby("ortsbezirk_id")["nennleistung_kw"].sum()
         g["datum"] = st
         teile.append(g.reset_index())
@@ -259,7 +266,9 @@ def lade_altersgruppen() -> pd.DataFrame:
 
 
 def lade_wohnungen() -> pd.DataFrame:
-    w = pd.read_csv(RAW_DIR / "wohnungs_gebaeudestruktur_ortsbezirke_2011_bis_2024.csv", sep=";", dtype={"ortsbezirk_id": str})
+    # neueste Lieferung des Amts nehmen (der Dateiname endet auf das letzte Jahr, z. B. _2011_bis_2024.csv)
+    datei = sorted(RAW_DIR.glob("wohnungs_gebaeudestruktur_ortsbezirke_*.csv"))[-1]
+    w = pd.read_csv(datei, sep=";", dtype={"ortsbezirk_id": str})
     w["ortsbezirk_id"] = w["ortsbezirk_id"].str.zfill(2)
     w = w[w["ortsbezirk_id"] != "00"]  # "00" = Gesamtstadt, sonst doppelte Summen
     w = w.rename(columns={"1_2_wohnungen_im_gebaeude": "gebaeude_1_2_whg", "3_plus_wohnungen_im_gebaeude": "gebaeude_3plus_whg"})
@@ -299,16 +308,18 @@ def berechne_kennzahlen(ob, bestand, lp_zeit, bev, alter, wohn) -> pd.DataFrame:
     k["e_fahrzeuge"] = k[[a.lower() for a in E_ANTRIEBE]].sum(axis=1)
 
     k = k.merge(lp_zeit, on=["datum", "ortsbezirk_id"], how="left")
-    for c in ["ladeeinrichtungen", "ladepunkte", "ladepunkte_dc", "ladepunkte_ohne_hub", "ladeleistung_kw",
+    for c in ["ladeeinrichtungen", "ladepunkte", "ladepunkte_dc", "ladepunkte_schnell", "ladepunkte_ohne_hub", "ladeleistung_kw",
               "ladeleistung_kw_ohne_hub", "ladeleistung_dc_kw"]:
         k[c] = k[c].fillna(0)
     k["jahr"] = k["datum"].dt.year
     k["stichtag"] = k["datum"].dt.strftime("%Y-%m-%d")  # Text, für den Dashboard-Filter
     k["jahresende"] = k["datum"].dt.month.eq(12)
 
-    # Strukturdaten: jeweils letzter verfügbarer Stand bis zum Stichtagsjahr
+    # Strukturdaten: jeweils letzter Stand, der zum Stichtag schon vorlag. Für 31.12. ist das der Dezember
+    # desselben Jahres, für 30.06. der Dezember des Vorjahres.
+    k["struktur_jahr"] = k["jahr"] - (~k["jahresende"]).astype(int)
     struktur = []
-    for jahr in sorted(k["jahr"].unique()):
+    for jahr in sorted(k["struktur_jahr"].unique()):
         s = _letzter_stand(bev, jahr, ["einwohner"]).rename(columns={"stand_jahr": "einwohner_stand"})
         s = s.merge(_letzter_stand(alter, jahr, ["durchschnittsalter"]).rename(columns={"stand_jahr": "alter_stand"}), on="ortsbezirk_id", how="outer")
         s = s.merge(
@@ -316,9 +327,9 @@ def berechne_kennzahlen(ob, bestand, lp_zeit, bev, alter, wohn) -> pd.DataFrame:
             on="ortsbezirk_id",
             how="outer",
         )
-        s["jahr"] = jahr
+        s["struktur_jahr"] = jahr
         struktur.append(s)
-    k = k.merge(pd.concat(struktur), on=["jahr", "ortsbezirk_id"], how="left")
+    k = k.merge(pd.concat(struktur), on=["struktur_jahr", "ortsbezirk_id"], how="left")
     k = k.merge(ob[["ortsbezirk_id", "ortsbezirk_name", "flaeche_km2", "polygon_json", "mittelpunkt_lat", "mittelpunkt_lon"]], on="ortsbezirk_id", how="left")
     k["ortsbezirk_name"] = k["ortsbezirk_name"].fillna("Ohne Zuordnung")
     k["ortsbezirk"] = k["ortsbezirk_id"] + " " + k["ortsbezirk_name"]
@@ -334,14 +345,15 @@ def berechne_kennzahlen(ob, bestand, lp_zeit, bev, alter, wohn) -> pd.DataFrame:
     k["bev_anteil_pct"] = (100 * k["bev"] / k["kfz_gesamt"].replace(0, np.nan)).round(2)
     k["e_fz_je_1000_ew"] = (1000 * k["e_fahrzeuge"] / ew).round(1)
     k["kfz_je_1000_ew"] = (1000 * k["kfz_gesamt"] / ew).round(1)
-    k["ladepunkte_je_10000_ew"] = (10000 * k["ladepunkte"] / ew).round(1)
+    k["ladepunkte_je_10000_ew"] = (10000 * k["ladepunkte_ohne_hub"] / ew).round(1)  # ohne Hubs, wie die Kernkennzahl
     k["ladepunkte_je_km2"] = (k["ladepunkte"] / k["flaeche_km2"]).round(2)
     k["einwohner_je_km2"] = (k["einwohner"] / k["flaeche_km2"]).round(0)
     k["anteil_ein_zweifamilienhaus_pct"] = (100 * k["gebaeude_1_2_whg"] / k["wohngebaeude"].replace(0, np.nan)).round(1)
     k["anteil_dc_pct"] = (100 * k["ladepunkte_dc"] / lp_).round(1)
     k["versorgungsklasse"] = k.apply(_versorgungsklasse, axis=1)
     # Für die gestaltete Statusliste im Dashboard (Handlebars kann nicht rechnen):
-    k["status"] = k["versorgungsklasse"].str.extract(r"^\d · (\w+)")[0].str.lower().fillna("keine")
+    # "keine" = keine öffentlichen Ladepunkte; Ortsbezirke ohne E-Fahrzeuge bekommen einen eigenen Status
+    k["status"] = k["versorgungsklasse"].str.extract(r"^\d · (\w+)")[0].str.lower().fillna("ohne_efz")
     maxwert = k[k.ortsbezirk_id != "99"].groupby("datum")["e_fz_je_ladepunkt_ohne_hub"].transform("max")
     k["balken_pct"] = (100 * k["e_fz_je_ladepunkt_ohne_hub"] / maxwert).round(1)
     ohne_lp = k["status"] == "keine"
@@ -361,8 +373,10 @@ def berechne_kennzahlen(ob, bestand, lp_zeit, bev, alter, wohn) -> pd.DataFrame:
                               labels=["nachholbedarf", "angespannt", "gut"]).astype(str).replace("nan", "keine")
     k["afir_balken_pct"] = (100 * k["afir_erfuellung_ohne_hub_pct"].clip(upper=300) / 300).round(1)
     k["afir_text"] = k["afir_erfuellung_ohne_hub_pct"].map(lambda x: "–" if pd.isna(x) else f"{x:.0f} %")
-    # Ladepunkte, die fehlen, um den Richtwert (10 E-Fz je LP) zu erreichen
-    k["ladepunkte_bedarf_richtwert"] = np.maximum(0, np.ceil(k["e_fahrzeuge"] / RICHTWERT_E_FZ_JE_LP) - k["ladepunkte"]).astype(int)
+    # Ladepunkte, die fehlen, um den Richtwert (10 E-Fz je LP) zu erreichen. Wie Klassen und Karte ohne
+    # Ladehubs gerechnet: ein Hub versorgt die ganze Stadt und soll keine Lücke seines Ortsbezirks verdecken.
+    k["ladepunkte_bedarf_richtwert"] = np.maximum(
+        0, np.ceil(k["e_fahrzeuge"] / RICHTWERT_E_FZ_JE_LP) - k["ladepunkte_ohne_hub"]).astype(int)
 
     # Veränderung zum Vorjahresstichtag (gleicher Monat)
     k = k.sort_values(["ortsbezirk_id", "datum"])
@@ -383,13 +397,13 @@ def berechne_gesamtstadt(k: pd.DataFrame) -> pd.DataFrame:
     """Summen der Gesamtstadt je Stichtag inkl. Veränderung zum Vorjahr (für den Kopfbereich)."""
     g = k.groupby(["datum", "stichtag"], as_index=False)[
         ["e_fahrzeuge", "bev", "phev", "ladepunkte", "ladepunkte_ohne_hub", "ladepunkte_dc", "kfz_gesamt",
-         "ladeleistung_kw", "ladeleistung_kw_ohne_hub", "ladeleistung_dc_kw", "afir_soll_kw"]].sum()
+         "ladepunkte_schnell", "ladeleistung_kw", "ladeleistung_kw_ohne_hub", "ladeleistung_dc_kw", "afir_soll_kw"]].sum()
     g["ladeleistung_ac_kw"] = g.ladeleistung_kw - g.ladeleistung_dc_kw
     g["afir_erfuellung_pct"] = (100 * g.ladeleistung_kw / g.afir_soll_kw).round(0)
     g["afir_erfuellung_ohne_hub_pct"] = (100 * g.ladeleistung_kw_ohne_hub / g.afir_soll_kw).round(0)
     g["kw_je_e_fz"] = (g.ladeleistung_kw / g.e_fahrzeuge).round(2)
     g["anteil_dc_leistung_pct"] = (100 * g.ladeleistung_dc_kw / g.ladeleistung_kw).round(0)
-    g["anteil_dc_ladepunkte_pct"] = (100 * g.ladepunkte_dc / g.ladepunkte).round(0)
+    g["anteil_dc_ladepunkte_pct"] = (100 * g.ladepunkte_schnell / g.ladepunkte).round(0)  # gleiche Abgrenzung wie die Leistung
     for c in ["ladeleistung_kw", "afir_soll_kw", "ladeleistung_dc_kw", "ladeleistung_ac_kw", "ladeleistung_kw_ohne_hub"]:
         g[c] = g[c].round(0).astype(int)
     g["e_fz_je_ladepunkt"] = (g.e_fahrzeuge / g.ladepunkte).round(1)
@@ -407,7 +421,7 @@ def berechne_gesamtstadt(k: pd.DataFrame) -> pd.DataFrame:
         g[f"{c}_veraenderung_txt"] = v.map(lambda x: "" if pd.isna(x) else f"{x:+.1f} %".replace(".", ",").replace("-", "−"))
     g["stichtag_text"] = g["datum"].dt.strftime("%d.%m.%Y")
     g["ortsbezirke_nachholbedarf"] = g["stichtag"].map(
-        k[k.status.isin(["nachholbedarf", "keine"])].groupby("stichtag").size()).fillna(0).astype(int)
+        k[(k.ortsbezirk_id != "99") & k.status.isin(["nachholbedarf", "keine"])].groupby("stichtag").size()).fillna(0).astype(int)
     g["ladepunkte_fehlen"] = g["stichtag"].map(
         k[k.ortsbezirk_id != "99"].groupby("stichtag")["ladepunkte_bedarf_richtwert"].sum()).fillna(0).astype(int)
     return g
@@ -472,9 +486,9 @@ def plausibilitaet(bestand: pd.DataFrame, k: pd.DataFrame) -> None:
         f"in Summen enthalten, auf Karten nicht darstellbar (max. {ob99.e_fahrzeuge.max() if len(ob99) else 0} E-Fz)",
     )
     pruefe(
-        "Bevölkerung für alle Jahresstichtage vorhanden",
-        k[k.jahresende & (k.ortsbezirk_id != "99")]["einwohner"].notna().all(),
-        "",
+        "Bevölkerung zu jedem Stichtag aktuell (Dezember des Stichtagsjahrs bzw. Vorjahrs)",
+        (k[k.ortsbezirk_id != "99"]["einwohner_stand"] == k[k.ortsbezirk_id != "99"]["struktur_jahr"]).all(),
+        "fehlender Jahrgang: Titel auf der Open-Data-Plattform prüfen (fetch_opendata.py), sonst wird ein älterer Stand genutzt",
     )
     alter_stand = k["alter_stand"].dropna().unique()
     pruefe(

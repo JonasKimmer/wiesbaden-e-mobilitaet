@@ -146,7 +146,8 @@ def berechne_ausblick(k: pd.DataFrame, g: pd.DataFrame, ziel_jahr: int = AUSBLIC
     Die heutige Ladeleistung (ohne Ladehubs) bleibt unverändert: Die Lücke zeigt, was bis dahin dazukommen muss.
     """
     jahresenden = g[g.datum.dt.month == 12].sort_values("datum")
-    jetzt, vorher = jahresenden.iloc[-1], jahresenden.iloc[-3]
+    # zwei Jahre Abstand, bei kürzerer Reihe das erste verfügbare Jahresende
+    jetzt, vorher = jahresenden.iloc[-1], jahresenden.iloc[max(0, len(jahresenden) - 3)]
     spanne = (jetzt.datum - vorher.datum).days / 365.25
     w_bev = jahreswachstum(vorher.bev, jetzt.bev, spanne)
     w_phev = jahreswachstum(vorher.phev, jetzt.phev, spanne)
@@ -170,13 +171,13 @@ def berechne_ausblick(k: pd.DataFrame, g: pd.DataFrame, ziel_jahr: int = AUSBLIC
     # Kopfwerte der Gesamtstadt (in jeder Zeile, damit die Vorlage sie ohne Rechnen lesen kann)
     soll_trend_stadt = AFIR_KW_JE_BEV * jetzt.bev * (1 + w_bev) ** jahre + AFIR_KW_JE_PHEV * jetzt.phev * (1 + w_phev) ** jahre
     out["basis_text"] = f"{vorher.datum:%m/%Y} bis {jetzt.datum:%m/%Y}"
-    out["wachstum_bev_text"] = f"+{zahl(100 * w_bev)} %"
+    out["wachstum_bev_text"] = f"{'+' if w_bev >= 0 else '−'}{zahl(abs(100 * w_bev))} %"
     out["wachstum_phev_text"] = f"{'+' if w_phev >= 0 else '−'}{zahl(abs(100 * w_phev))} %"
     out["ziel_jahr"] = ziel_jahr
     out["e_fz_trend_stadt"] = zahl(out.e_fz_trend.sum())
     out["e_fz_halb_stadt"] = zahl(out.e_fz_halb.sum())
     out["stadt_soll_trend_text"] = zahl(soll_trend_stadt)
-    out["stadt_ist_text"] = zahl(jetzt.ladeleistung_kw)
+    out["stadt_ist_text"] = zahl(jetzt.ladeleistung_kw_ohne_hub)  # gleiche Basis wie die Lücken: ohne Ladehubs
     out["n_luecke_trend"] = int((out.luecke_kw_trend > 0).sum())
     out["n_luecke_halb"] = int((out.luecke_kw_halb > 0).sum())
     return out.sort_values("luecke_kw_trend", ascending=False).reset_index(drop=True)
@@ -189,6 +190,9 @@ def _kennzahlen_variante(d: pd.DataFrame, alle: pd.DataFrame, lp_aktiv: pd.DataF
                          hub_ab: float) -> dict:
     """Kernergebnisse für eine Definition von E-Fahrzeug und Ladehub (ein Stichtag)."""
     efz = d[e_spalten].sum(axis=1)
+    # Standortgröße zum Stichtag (nicht heutiger Bestand), wie in der Datenstrecke
+    ort_lp = lp_aktiv.groupby(["breitengrad", "laengengrad", "adresse"])["ladepunkte"].transform("sum")
+    lp_aktiv = lp_aktiv.assign(standort_ladepunkte=ort_lp)
     lp_oh = lp_aktiv[lp_aktiv.standort_ladepunkte < hub_ab].groupby("ortsbezirk_id")["ladepunkte"].sum()
     lp_oh = d.ortsbezirk_id.map(lp_oh).fillna(0)
     ratio = efz / lp_oh.replace(0, np.nan)
@@ -292,7 +296,10 @@ def sensitivitaet_lesart(s: pd.DataFrame) -> str:
         teile.append(f"Auch wer nur reine Elektroautos zählt, sieht {n_bev} Ortsbezirke mit Nachholbedarf.")
     teile.append(f"Von den fünf am schlechtesten versorgten bleiben dabei {top_bev} gleich.")
     if (hub.n_nachholbedarf == basis.n_nachholbedarf).all() and (hub.top5_gleich == "5 von 5").all():
-        teile.append("Die Grenze für Ladehubs (20 oder 100 statt 50 Ladepunkte) ändert an der Rangfolge nichts.")
+        werte = sorted(hub.e_fz_je_lp_ohne_hub.tolist() + [basis.e_fz_je_lp_ohne_hub], key=lambda x: float(x.replace(",", ".")))
+        teile.append(f"Die Grenze für Ladehubs (20 oder 100 statt 50 Ladepunkte) verschiebt die Kennzahl der Gesamtstadt "
+                     f"zwischen {werte[0]} und {werte[-1]}. Die Zahl der Ortsbezirke mit Nachholbedarf ({n_basis}) und "
+                     f"die fünf am schlechtesten versorgten bleiben gleich.")
     else:
         teile.append("Die Grenze für Ladehubs verschiebt die Rangfolge, das Ergebnis hängt also an dieser Festlegung.")
     return " ".join(teile)

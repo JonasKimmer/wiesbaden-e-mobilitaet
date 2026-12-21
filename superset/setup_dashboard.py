@@ -15,6 +15,9 @@ import os
 import sys
 import time
 
+import csv
+from pathlib import Path
+
 import requests
 
 URL = os.environ.get("SUPERSET_URL", "http://localhost:8088")
@@ -56,6 +59,31 @@ class Superset:
     def find(self, resource: str, col: str, value) -> list[dict]:
         q = json.dumps({"filters": [{"col": col, "opr": "eq", "value": value}], "page_size": 100})
         return self.call("GET", f"{resource}/", params={"q": q})["result"]
+
+
+PROCESSED = Path(__file__).resolve().parents[1] / "data" / "processed"
+
+
+def _datenstand() -> dict:
+    """Jahreszahlen für Quellenzeilen aus den Daten lesen, damit sie nach einer Aktualisierung stimmen."""
+    def spalte(datei, name):
+        with open(PROCESSED / datei, encoding="utf-8") as f:
+            return [r[name] for r in csv.DictReader(f) if r.get(name)]
+    kfz = spalte("kfz_bestand.csv", "jahr")
+    neu = spalte("kfz_neuzulassungen.csv", "jahr")
+    with open(PROCESSED / "kennzahlen_ortsbezirk.csv", encoding="utf-8") as f:
+        k = list(csv.DictReader(f))
+    letzt = max(r["stichtag"] for r in k)
+    alter = sorted({int(float(r["alter_stand"])) for r in k if r["alter_stand"]})
+    id99 = sum(int(r["e_fahrzeuge"]) for r in k if r["stichtag"] == letzt and r["ortsbezirk_id"] == "99")
+    return {
+        "kfz": f"{min(kfz)}–{max(kfz)}", "neu": f"{min(neu)}–{max(neu)}",
+        "wohnen": max(spalte("wohnungen.csv", "jahr")),
+        "alter": ", ".join(f"12/{a}" for a in alter) or "–", "id99": id99,
+    }
+
+
+STAND = _datenstand()
 
 
 def sql_metric(expr: str, label: str) -> dict:
@@ -228,7 +256,7 @@ HERO_HTML = """{{#each data}}
     </div>
     <div class="claim">
       <h1>E-Fahrzeuge teilen sich in Wiesbaden einen öffentlichen Ladepunkt.</h1>
-      <p>Die EU hat 2014 höchstens zehn empfohlen. Rechnet man den Ladehub im Parkhaus Elsässer Platz heraus, sind es
+      <p>Die EU hat 2014 höchstens zehn empfohlen. Rechnet man große Ladehubs wie das Parkhaus Elsässer Platz heraus, sind es
         <b>{{formatNumber e_fz_je_ladepunkt_ohne_hub "de-DE"}}</b>, und in {{ortsbezirke_nachholbedarf}} der 26 Ortsbezirke
         ist es deutlich enger.</p>
     </div>
@@ -369,10 +397,10 @@ AUSBLICK_HTML = """{{#with data.[0]}}
         <span class="zl">Ortsbezirke bräuchten bis {{ziel_jahr}} mehr öffentliche Ladeleistung, wenn der Trend anhält</span></div>
       <p class="txt">Wächst der E-Bestand weiter wie von {{basis_text}} (BEV {{wachstum_bev_text}}, PHEV {{wachstum_phev_text}} pro Jahr),
         fahren {{ziel_jahr}} rund {{e_fz_trend_stadt}} E-Fahrzeuge durch Wiesbaden. Die AFIR-Vorgabe läge dann bei {{stadt_soll_trend_text}} kW;
-        heute sind {{stadt_ist_text}} kW installiert. Bei halbem Tempo ({{e_fz_halb_stadt}} E-Fahrzeuge) fehlt in {{n_luecke_halb}} Ortsbezirken Leistung.</p>
+        heute sind ohne Ladehubs {{stadt_ist_text}} kW installiert. Bei halbem Tempo ({{e_fz_halb_stadt}} E-Fahrzeuge) fehlt in {{n_luecke_halb}} Ortsbezirken Leistung.</p>
     </div>
     <p class="src">Einfache Fortschreibung, keine Prognose: gleiches Wachstum für alle Ortsbezirke, heutige Ladeleistung ohne Ladehub
-      als Ausgangspunkt, kein Abgang alter Fahrzeuge. Grundlage: Kfz-Bestand 12/2023 und 12/2025, Amt für Statistik und Stadtforschung.</p>
+      als Ausgangspunkt, kein Abgang alter Fahrzeuge. Grundlage: Kfz-Bestand {{basis_text}}, Amt für Statistik und Stadtforschung.</p>
   </div>
 </div>
 {{/with}}
@@ -497,18 +525,18 @@ def chart_defs(ds: dict[str, int]) -> list[dict]:
              "Bis 10 E-Fahrzeuge je Ladepunkt gilt als gut, 10 bis 20 als angespannt, darüber als Nachholbedarf (Richtwert der EU von 2014). "
              "Ortsbezirke ohne öffentlichen Ladepunkt bleiben auf der Karte ungefärbt und stehen in der Liste oben. "
              "Ein Klick auf einen Ortsbezirk filtert die übrigen Diagramme.",
-             "Quelle: Kfz-Bestand und Ladeinfrastruktur, Amt für Statistik und Stadtforschung Wiesbaden · gezählt ohne den Ladehub Parkhaus Elsässer Platz"),
+             "Quelle: Kfz-Bestand und Ladeinfrastruktur, Amt für Statistik und Stadtforschung Wiesbaden · gezählt ohne Ladehubs (Standorte ab 50 Ladepunkten)"),
         kopf("kopf_afir", "02", "Reicht die Ladeleistung?", "afir",
              "Seit April 2024 zählt die EU Leistung statt Ladepunkten: Je zugelassenem Elektroauto müssen 1,3 kW, je Plug-in-Hybrid 0,8 kW "
              "öffentlich installiert sein (AFIR).",
              "Vorgabe: Verordnung (EU) 2023/1804, Art. 3. Sie gilt für Staaten, die Übertragung auf Ortsbezirke ist unsere Lesart · "
              "Leistung = Nennleistung der Ladeeinrichtungen"),
         kopf("kopf_c", "03", "Woran liegt das?", "c", "",
-             "Quellen: Wohngebäude (Stand 2024) und Flächen, Amt für Statistik und Stadtforschung · Einwohner und Durchschnittsalter, "
+             f"Quellen: Wohngebäude (Stand {STAND['wohnen']}) und Flächen, Amt für Statistik und Stadtforschung · Einwohner und Durchschnittsalter, "
              "Open-Data-Plattform Wiesbaden (CC BY 4.0)"),
         kopf("kopf_d", "04", "Wie entwickeln sich Bestand und Ladenetz?", "d", "",
              "Ladepunkte früherer Stichtage aus dem Inbetriebnahmedatum zurückgerechnet: eine Untergrenze, stillgelegte Ladepunkte fehlen · "
-             "Neuzulassungen 2022–2025"),
+             f"Neuzulassungen {STAND['neu']}"),
         dict(key="ausblick", name="Ausblick 2030", ds=ds["ausblick_2030"], viz="handlebars", scope="keiner", params={
             "query_mode": "raw", "row_limit": 100, "adhoc_filters": [],
             "all_columns": ["ortsbezirk_name", "balken_trend_pct", "balken_halb_pct", "luecke_trend_text", "luecke_halb_text",
@@ -535,14 +563,21 @@ def chart_defs(ds: dict[str, int]) -> list[dict]:
             "y_axis_format": ",.0f",
             "annotation_layers": [RICHTWERT_LINIE]}),
         dict(key="ts_bestand", name="E-Fahrzeuge nach Antrieb", ds=K, viz="echarts_timeseries_bar", scope="zeit", params=zeit | {
-            "metrics": ["bev", "phev"], "stack": "Stack", "y_axis_format": ",d", "show_value": False}),
+            # Kategorische x-Achse: ein Balken je Stichtag, beschriftet mit dem Stichtag (sonst setzt Superset 6.1
+            # Monatsmarken wie "03/26" zwischen die Balken)
+            "metrics": ["bev", "phev"], "stack": "Stack", "y_axis_format": ",d", "show_value": False,
+            "x_axis": {"label": "Stichtag", "expressionType": "SQL", "sqlExpression": "to_char(datum, 'YYYY-MM')"},
+            "xAxisForceCategorical": True, "x_axis_sort_asc": True}),
         dict(key="ts_kw", name="Ladeleistung und AFIR-Vorgabe (kW)", ds=K, viz="echarts_timeseries_line", scope="zeit", params=zeit | {
             "metrics": [sql_metric("SUM(ladeleistung_kw)", "installierte Ladeleistung"),
                         sql_metric("SUM(ladeleistung_dc_kw)", "davon Schnellladen (DC)"),
                         sql_metric("SUM(afir_soll_kw)", "AFIR-Vorgabe")],
             "y_axis_format": ",d", "area": False}),
         dict(key="ts_neu", name="E-Anteil an Neuzulassungen", ds=NZ, viz="echarts_timeseries_line", scope="andere", params=zeit | {
-            "metrics": ["e_anteil_neu", "bev_anteil_neu"], "y_axis_format": ".0%"}),
+            # Jahreswerte: Jahreszahl als Kategorie, damit der Wert 2022 nicht bei der Marke "01/23" steht
+            "metrics": ["e_anteil_neu", "bev_anteil_neu"], "y_axis_format": ".0%",
+            "x_axis": {"label": "Jahr", "expressionType": "SQL", "sqlExpression": "to_char(datum, 'YYYY')"},
+            "xAxisForceCategorical": True, "x_axis_sort_asc": True}),
 
         # ---- Ortsbezirke -------------------------------------------------------
         dict(key="map_ratio", name="E-Fahrzeuge je Ladepunkt (ohne Hubs)", ds=K, viz="deck_polygon", scope="stichtag", params={
@@ -596,14 +631,14 @@ def chart_defs(ds: dict[str, int]) -> list[dict]:
             "y": sql_metric("MAX(e_fz_je_ladepunkt_ohne_hub)", "E-Fahrzeuge je Ladepunkt (ohne Hubs)"),
             "size": sql_metric("MAX(e_fahrzeuge)", "E-Fahrzeuge"), "max_bubble_size": "18",
             "x_axis_label": "Anteil Ein-/Zweifamilienhäuser an Wohngebäuden (%)", "y_axis_label": "E-Fahrzeuge je Ladepunkt",
-            "xAxisFormat": ",.0f", "y_axis_format": ",.0f", "color_scheme": SCHEME, "show_legend": False, "opacity": 0.75}),
+            "xAxisFormat": ",.0f", "y_axis_format": ",.0f", "x_axis_title_margin": 30, "y_axis_title_margin": 50, "color_scheme": SCHEME, "show_legend": False, "opacity": 0.75}),
         dict(key="bubble_dichte", name="Einwohnerdichte und Ladepunkte", ds=K, viz="bubble_v2", scope="stichtag", params={
             "entity": "ortsbezirk", "series": "ebene", "adhoc_filters": [OHNE_99], "row_limit": 100,
             "x": sql_metric("MAX(einwohner_je_km2)", "Einwohner je km²"),
             "y": sql_metric("MAX(ladepunkte_je_10000_ew)", "Ladepunkte je 10.000 EW"),
             "size": sql_metric("MAX(einwohner)", "Einwohner"), "max_bubble_size": "18",
-            "x_axis_label": "Einwohner je km² (log)", "y_axis_label": "Ladepunkte je 10.000 Einwohner (log)",
-            "xAxisFormat": ",.0f", "y_axis_format": ",.0f", "logXAxis": True, "logYAxis": True,
+            "x_axis_label": "Einwohner je km² (log)", "y_axis_label": "Ladepunkte je 10.000 EW (log)",
+            "xAxisFormat": ",.0f", "y_axis_format": ",.0f", "x_axis_title_margin": 30, "y_axis_title_margin": 50, "logXAxis": True, "logYAxis": True,
             "color_scheme": SCHEME, "show_legend": False, "opacity": 0.75}),
         dict(key="korr", name="Rangkorrelationen: Strukturmerkmale und Versorgung", ds=ds["korrelationsmatrix"], viz="handlebars",
              scope="keiner", params={
@@ -619,7 +654,7 @@ def chart_defs(ds: dict[str, int]) -> list[dict]:
 # --------------------------------------------------------------------------- #
 MD_METHODIK = """## Methodik und Quellen
 
-**Quellen.** Amt für Statistik und Stadtforschung Wiesbaden: Kfz-Bestand 2021–2025, Neuzulassungen 2022–2025, Ladeinfrastruktur,
+**Quellen.** Amt für Statistik und Stadtforschung Wiesbaden: Kfz-Bestand {kfz}, Neuzulassungen {neu}, Ladeinfrastruktur,
 Wohngebäude, Ortsbezirksgrenzen. Open-Data-Plattform Wiesbaden (CC BY 4.0): Bevölkerung je Ortsbezirk, Durchschnittsalter.
 Kartenhintergrund © OpenStreetMap-Mitwirkende.
 
@@ -629,7 +664,7 @@ AFIR-Vorgabe = 1,3 kW je BEV + 0,8 kW je PHEV öffentlich installierte Nennleist
 
 **Grenzen.** Stillgelegte Ladepunkte fehlen im Datensatz, frühere Stände sind daher Untergrenzen. Leasing- und Mietflotten verzerren
 den Bestand, etwa in Südost (−698 BEV im zweiten Halbjahr 2022). Private Wallboxen sind nicht erfasst. Das Durchschnittsalter liegt nur
-für 12/2025 vor, Wohngebäude bis 2024. Die AFIR-Vorgabe gilt national, je Ortsbezirk ist sie nur ein Vergleichsmaßstab. 14 E-Fahrzeuge haben keinen Ortsbezirk (ID 99).
+für {alter} vor, Wohngebäude bis {wohnen}. Die AFIR-Vorgabe gilt national, je Ortsbezirk ist sie nur ein Vergleichsmaßstab. {id99} E-Fahrzeuge haben keinen Ortsbezirk (ID 99).
 
 **Aktualisierung.** `./update.sh` im Repository. Der Einsatz von KI ist im README gekennzeichnet."""
 
@@ -771,9 +806,12 @@ def main() -> None:
     for d in api.find("dashboard", "slug", DASH_SLUG):
         api.call("DELETE", f"dashboard/{d['id']}")
     defs = chart_defs(ds)
+    eigene = {c["name"] for c in defs}
     for ds_id in ds.values():
         for old in api.find("chart", "datasource_id", ds_id):
-            api.call("DELETE", f"chart/{old['id']}")
+            # nur Diagramme dieses Skripts ersetzen, selbst gebaute Diagramme bleiben erhalten
+            if old.get("slice_name") in eigene:
+                api.call("DELETE", f"chart/{old['id']}")
 
     charts: dict[str, dict] = {}
     for c in defs:
@@ -807,7 +845,7 @@ def main() -> None:
     L.tab("07 Details")
     L.row([ch("tbl_ob", 8, 76), ch("map_lp", 4, 76)])
     L.tab("Methodik")
-    L.row([md(MD_METHODIK, 60)])
+    L.row([md(MD_METHODIK.format(**STAND), 60)])
 
     meta = {"native_filter_configuration": native_filters(ds, charts), "cross_filters_enabled": True,
             "color_scheme": SCHEME, "refresh_frequency": 0, "expanded_slices": {}, "label_colors": LABEL_COLORS,

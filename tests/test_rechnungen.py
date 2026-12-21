@@ -9,10 +9,16 @@ from config import AFIR_KW_JE_BEV, AFIR_KW_JE_PHEV
 
 
 def ladepunkte(*zeilen):
-    """zeilen: (ortsbezirk_id, inbetriebnahme, ladepunkte, kW, ist_hub, schnell)"""
+    """zeilen: (ortsbezirk_id, inbetriebnahme, ladepunkte, kW, am_hub_ort, schnell)
+
+    am_hub_ort=True legt die Einrichtung an einen gemeinsamen Ort (gleiche Koordinate und Adresse).
+    Ob der Ort als Ladehub zählt, entscheidet die Datenstrecke je Stichtag (>= 50 Ladepunkte)."""
     df = pd.DataFrame(zeilen, columns=["ortsbezirk_id", "inbetriebnahmedatum", "ladepunkte", "nennleistung_kw",
-                                       "ist_ladehub", "schnellladen"])
+                                       "am_hub_ort", "schnellladen"])
     df["inbetriebnahmedatum"] = pd.to_datetime(df["inbetriebnahmedatum"])
+    df["breitengrad"] = [50.0 if h else 50.0 + 0.001 * (i + 1) for i, h in enumerate(df["am_hub_ort"])]
+    df["laengengrad"] = 8.2
+    df["adresse"] = ["Hubstraße 1" if h else f"Straße {i}" for i, h in enumerate(df["am_hub_ort"])]
     df["ladeeinrichtung_id"] = range(len(df))
     df["ladepunkte_dc"] = df["ladepunkte"].where(df["schnellladen"], 0)
     return df
@@ -34,6 +40,15 @@ def test_ladehub_wird_bei_ohne_hub_herausgerechnet():
     assert z.ladepunkte == 404
     assert z.ladepunkte_ohne_hub == 4
     assert z.ladeleistung_kw_ohne_hub == 88
+
+
+def test_ladehub_zaehlt_erst_ab_50_ladepunkten_zum_stichtag():
+    # Ein Ort wächst 2023 von 30 auf 60 Ladepunkte: 2022 ist er noch kein Hub, 2023 schon
+    lp = ladepunkte(("05", "2022-01-01", 30, 330, True, False),
+                    ("05", "2023-06-01", 30, 330, True, False))
+    z = ladepunkte_zeitreihe(lp, [pd.Timestamp("2022-12-31"), pd.Timestamp("2023-12-31")]).set_index("datum")
+    assert z.loc["2022-12-31", "ladepunkte_ohne_hub"] == 30
+    assert pd.isna(z.loc["2023-12-31", "ladepunkte_ohne_hub"]) or z.loc["2023-12-31", "ladepunkte_ohne_hub"] == 0
 
 
 @pytest.mark.parametrize("efz, lp_oh, ratio, erwartet", [
