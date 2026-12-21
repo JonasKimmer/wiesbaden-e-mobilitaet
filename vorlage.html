@@ -1,0 +1,87 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiesbaden · E-Mobilität</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#10294a;font:15px Arial,sans-serif}
+header,article,section{background:white;border:1px solid #dfe6ed}main,nav{width:min(1180px,93%);margin:auto}
+nav,.flex,.keys{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:68px;font-weight:bold;font-size:18px}
+.logo{background:#10294a;border-radius:10px;padding:8px 11px;color:#67f0cd;font-size:21px}small{margin-left:auto;background:#fff2d6;color:#805000;font-size:13px;border-radius:20px;padding:7px 12px}
+h1{font-size:clamp(28px,3vw,40px);letter-spacing:-1.6px;margin:0 0 8px}h2{font-size:19px;margin:0 0 7px;letter-spacing:-.4px}p,footer{margin:0;color:#516780;line-height:1.55}
+.flex{justify-content:space-between;margin:32px 0 22px}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #cdd8e1;border-radius:8px;padding:10px;cursor:pointer}select{font-weight:bold}button:hover,button[aria-pressed=true]{background:#10294a;color:white}
+.grid,#cards{display:grid;grid-template-columns:1.08fr 1fr;gap:16px;margin-bottom:16px}#cards{grid-template-columns:1.25fr 1fr 1fr 1fr}
+section,article{border-radius:16px;padding:22px;min-width:0}article:first-child{background:#10294a;color:white}article:first-child b{color:#70edcf}b{display:block;font-size:33px;letter-spacing:-1px;margin:10px 0 6px}article span{font-size:13px;opacity:.8}
+.keys{font-size:13px;gap:10px}.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+svg{display:block;width:100%;margin:auto}#map{height:315px}path{cursor:pointer;stroke:white;stroke-width:1.5;stroke-linejoin:round}path:hover,path:focus,path.on{stroke:#f27d24;stroke-width:3;outline:none}
+text{font:13px Arial;fill:#536883}#hover{font-size:14px;min-height:30px;font-weight:bold}#graph{margin:18px auto 10px}
+#buttons button{padding:7px 11px;font-size:13px;margin:8px 4px 0 0}
+#note{background:#ecf9f6;padding:14px;border-radius:10px;color:#095e56;font-size:14px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:11px;text-align:right;border-bottom:1px solid #e4ecf1;font-size:14px}td:first-child,th:first-child{text-align:left}td button{border:0;padding:0;color:#126186;font-weight:bold;background:none}tr.selected{background:#e2f5f2}footer{padding:24px 0 50px;font-size:13px}a{color:inherit}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#cards{grid-template-columns:1fr 1fr;gap:8px}section,article{padding:15px}article{font-size:14px}b{font-size:27px}nav{font-size:14px;gap:6px}small{font-size:11px}select{max-width:53vw}#map{height:auto}}
+</style>
+<header><nav><span class="logo">ϟ</span> Wiesbaden / E-Mobilität <small>STATUS_HERE</small></nav></header>
+<main><div class="flex"><div><h1>Wie elektrisch ist Wiesbaden unterwegs?</h1><p>Wie entwickelt sich das öffentliche Ladenetz im Vergleich zum E-Pkw-Bestand?</p></div>
+<div class="keys"><select id="district" aria-label="Ortsbezirk"><option value="">Gesamtstadt</option></select><select id="year" aria-label="Jahr"></select></div></div>
+<div id="cards" aria-live="polite"></div>
+<div class="grid"><section><h2>Versorgung in den Ortsbezirken</h2><p>E-Pkw je öffentlichem Ladepunkt · Bezirk anklicken</p>
+<svg id="map" viewBox="0 0 480 340"></svg><div id="hover" aria-live="polite"></div><div class="keys" id="legend"></div></section>
+<section><h2 id="heading"></h2><p>Entwicklung seit 2021</p><div id="buttons"></div><svg id="graph" viewBox="0 0 465 220"></svg><p id="note"></p></section></div>
+<section><h2 id="tableTitle"></h2><p>Sortiert nach E-Pkw je Ladepunkt. Bezirke ohne Ladepunkt stehen oben.</p><div style="overflow:auto"><table><thead><tr><th>Ortsbezirk</th><th>E-Pkw / Punkt</th><th>E-Pkw</th><th>Ladepunkte</th><th>Neue E-Pkw</th><th>Einwohner</th><th>Ø Alter</th><th>Einfamilienhäuser</th></tr></thead><tbody id="list"></tbody></table></div></section>
+<footer>Prototyp · STATUS_HERE · E-Pkw umfasst hier nur batterieelektrische Pkw (BEV). Neuzulassungen ab 2022. Die Quote berücksichtigt weder private Ladeplätze noch Leistung oder Auslastung. Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL), vereinfacht über <a href="https://www.arcgis.com/home/item.html?id=274c25565c1b4b39af89ea345d8e9407">ArcGIS</a>.</footer></main>
+<script>
+const rows=ROWS_HERE,areas=MAP_HERE;
+const $=id=>document.getElementById(id), district=$('district'),year=$('year')
+const years=[...new Set(rows.map(r=>r[1]))].sort()
+years.slice().reverse().forEach(y=>year.add(new Option(y,y)))
+Object.keys(areas).sort((a,b)=>a.localeCompare(b,'de')).forEach(n=>district.add(new Option(n,n)))
+const colors=['#b6ede0','#49c7b2','#108e91','#15597b','#112d51','#f4ac59']
+$('legend').innerHTML=['< 10','10 – < 20','20 – < 30','30 – < 40','≥ 40','Kein Ladepunkt'].map((l,i)=>'<span><i style="background:'+colors[i]+'"></i>'+l+'</span>').join('')
+const fmt=(v,k=0)=>v==null?'–':v.toLocaleString('de-DE',{minimumFractionDigits:k,maximumFractionDigits:k})
+const ratio=r=>r[3]?r[2]/r[3]:null
+const quote=r=>ratio(r)==null?'Kein Ladepunkt':fmt(ratio(r),1)
+function totals(y,n){
+ const a=rows.filter(r=>r[1]==y&&(!n||r[0]==n))
+ const sum=i=>a.some(r=>r[i]==null)?null:a.reduce((s,r)=>s+r[i],0)
+ return [n||'Gesamtstadt',+y,sum(2),sum(3),sum(4)]
+}
+function choose(n){district.value=district.value===n?'':n;render()}
+let mode=0
+const pts=Object.values(areas).flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+const x0=Math.min(...xs),y0=Math.max(...ys),w=(Math.max(...xs)-x0)*.642,h=y0-Math.min(...ys),scale=Math.min(466/w,325/h)
+function render(){
+ const y=+year.value,n=district.value,r=totals(y,n),prev=y>2021?totals(y-1,n):null
+ const delta=i=>prev&&prev[i]!=null?(r[i]>prev[i]?'+':'')+fmt(r[i]-prev[i])+' zum Vorjahr':'Kein Vorjahreswert'
+ $('cards').innerHTML=[['E-Pkw je Ladepunkt',quote(r),r[0]+' · '+y],['E-Pkw im Bestand',fmt(r[2]),delta(2)],['Öffentliche Ladepunkte',fmt(r[3]),delta(3)],['Neue E-Pkw',fmt(r[4]),r[4]==null?'Keine Daten':delta(4)]].map(([l,v,t])=>'<article>'+l+'<b>'+v+'</b><span>'+t+'</span></article>').join('')
+ $('map').replaceChildren()
+ const a=rows.filter(t=>t[1]===y).sort((a,b)=>(ratio(b)??Infinity)-(ratio(a)??Infinity))
+ const label=t=>t[0]+' · '+fmt(t[2])+' E-Pkw · '+fmt(t[3])+' Ladepunkte'
+ $('hover').textContent=label(r)
+ for(const t of a){
+  const k=t[0],q=ratio(t),path=document.createElementNS('http://www.w3.org/2000/svg','path')
+  path.setAttribute('d','M'+areas[k].map(([x,y])=>[(240+((x-x0)*.642-w/2)*scale).toFixed(1),(170+(y0-y-h/2)*scale).toFixed(1)].join(',')).join('L')+'Z')
+  path.setAttribute('fill',colors[q==null?5:Math.min(4,Math.floor(q/10))])
+  path.setAttribute('tabindex','0');path.setAttribute('role','button');path.setAttribute('aria-label',label(t))
+  if(n===k)path.classList.add('on')
+  path.onfocus=path.onmouseenter=()=>$('hover').textContent=label(t)+' · '+quote(t)
+  path.onblur=path.onmouseleave=()=>$('hover').textContent=label(r)
+  path.onclick=()=>choose(k)
+  path.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(k)}}
+  $('map').append(path)
+ }
+ $('heading').textContent=r[0]
+ $('buttons').innerHTML=['E-Pkw je Punkt','E-Pkw','Ladepunkte','Neue E-Pkw'].map((l,i)=>'<button aria-pressed="'+(mode==i)+'" onclick="mode='+i+';render()">'+l+'</button>').join('')
+ const values=years.map(v=>{const t=totals(v,n);return mode?t[mode+1]:ratio(t)})
+ const max=Math.max(1,...values),X=i=>41+i*380/Math.max(1,years.length-1),Y=v=>174-135*v/max
+ let g=[39,84,129,174].map(b=>'<line x1="20" x2="445" y1="'+b+'" y2="'+b+'" stroke="#e1e9ed"/>').join('')
+ values.forEach((v,i)=>{
+ const x=X(i),b=Y(v)
+ if(v!=null&&i&&values[i-1]!=null)g+='<line stroke="#009d8e" stroke-width="3" x1="'+X(i-1)+'" y1="'+Y(values[i-1])+'" x2="'+x+'" y2="'+b+'"/>'
+ g+='<g text-anchor="middle" onclick="year.value='+years[i]+';render()" style="cursor:pointer">'+(v==null?'':'<circle cx="'+x+'" cy="'+b+'" r="'+(years[i]==y?7:5)+'" fill="#087f7a" stroke="white" stroke-width="2"/>')+'<text x="'+x+'" y="'+(b-14)+'">'+fmt(v,mode?0:1)+'</text><text x="'+x+'" y="201" font-weight="'+(years[i]==y?700:400)+'">'+years[i]+'</text></g>'
+ })
+ $('graph').innerHTML=g
+ $('note').textContent=!r[3]?'Hier gibt es im gewählten Jahr keinen öffentlichen Ladepunkt. Die Quote ist nicht definiert.':n?'Zum Vergleich kommen in der Gesamtstadt '+quote(totals(y,''))+' E-Pkw auf einen öffentlichen Ladepunkt.':'In '+a.filter(t=>!t[3]).length+' von 26 Ortsbezirken gibt es keinen öffentlichen Ladepunkt. Eine hohe Quote kann auf größeren Bedarf hinweisen.'
+ $('tableTitle').textContent='Alle 26 Ortsbezirke · '+y
+ $('list').innerHTML=a.map((t,i)=>'<tr class="'+(n===t[0]?'selected':'')+'"><td><button>'+t[0]+'</button></td><td>'+quote(t)+'</td>'+t.slice(2).map((v,j)=>'<td>'+fmt(v,j===4?1:0)+'</td>').join('')+'</tr>').join('')
+ $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{choose(b.textContent);window.scrollTo(0,0)})
+}
+district.onchange=year.onchange=render;render()
+</script></html>
