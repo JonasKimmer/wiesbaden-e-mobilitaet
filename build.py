@@ -55,7 +55,7 @@ if __name__ == "__main__":
         db.execute('CREATE TABLE monitor(bezirk TEXT, jahr INTEGER, bev INTEGER, ladepunkte INTEGER, neue_bev INTEGER, einwohner INTEGER, alter_jahre REAL, efh INTEGER, quote REAL, geo TEXT, PRIMARY KEY(bezirk,jahr))')
         for r in rows:
             ratio = r[2]/r[3] if r[3] else None
-            geo = dict(type="Polygon",coordinates=[areas[r[0]]])
+            geo = dict(type="Feature",properties=dict(bezirk=r[0],quote=ratio),geometry=dict(type="Polygon",coordinates=[areas[r[0]]]))
             db.execute('INSERT INTO monitor VALUES(?,?,?,?,?,?,?,?,?,?)',r+[ratio,json.dumps(geo)])
     template=Path('vorlage.html').read_text()
     Path('index.html').write_text(template.replace('ROWS_HERE',json.dumps(rows)).replace('MAP_HERE',json.dumps(areas)).replace('STATUS_HERE','Simulierte Daten' if sample else 'CSV-Import'))
