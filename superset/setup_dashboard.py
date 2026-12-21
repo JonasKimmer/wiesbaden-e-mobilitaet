@@ -446,7 +446,7 @@ SENS_HTML = """<div class="sec">
 </div>
 <table class="sens">
   <thead><tr><th>Festlegung</th><th>E-Fahrzeug</th><th>Ladehub</th><th class="r">E-Fz je Ladepunkt<br>ohne Hub</th>
-    <th class="r">Ortsbezirke mit<br>Nachholbedarf</th><th class="r">AFIR-<br>Erfüllung</th><th class="r">gleiche<br>Top 5</th></tr></thead>
+    <th class="r">Ortsbezirke mit<br>Nachholbedarf</th><th class="r">AFIR-Erfüllung<br>ohne Hubs</th><th class="r">gleiche<br>Top 5</th></tr></thead>
   <tbody>
 {{#each data}}
     <tr class="base-{{ist_basis}}"><td>{{variante}}</td><td>{{e_fahrzeug}}</td><td>{{ladehub}}</td><td class="r">{{e_fz_je_lp_ohne_hub}}</td>

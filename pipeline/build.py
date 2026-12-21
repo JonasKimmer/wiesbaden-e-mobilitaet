@@ -241,6 +241,9 @@ def lade_durchschnittsalter() -> pd.DataFrame:
                 }
             )
         )
+    if not teile:  # Jahrgang fehlt auf der Plattform: ohne Alter weiterrechnen, der Prüfbericht meldet es
+        return pd.DataFrame({"jahr": pd.Series(dtype=int), "ortsbezirk_id": pd.Series(dtype=str),
+                             "durchschnittsalter": pd.Series(dtype=float)})
     return pd.concat(teile, ignore_index=True)
 
 

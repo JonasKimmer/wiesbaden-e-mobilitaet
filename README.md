@@ -38,7 +38,7 @@ mit Kennzahlen, Zeitreihen und Karten für die Gesamtstadt und die 26 Ortsbezirk
   sind 2030 rund 36.700 E-Fahrzeuge zugelassen. Mit der heutigen Ladeleistung ohne Ladehub bräuchten dann **21 von 26 Ortsbezirken**
   mehr öffentliche Leistung, am meisten Südost (6.858 kW). Bei halbem Tempo sind es 16.
 * **Robustheit:** Zählt man nur reine Elektroautos, haben 4 statt 12 Ortsbezirke Nachholbedarf. Von den fünf am schlechtesten
-  versorgten bleiben dabei vier gleich. Die Grenze für Ladehubs (20, 50 oder 100 Ladepunkte) verschiebt die Kennzahl der Gesamtstadt (14,3 bis 16,2),
+  versorgten bleiben dabei vier gleich. Die Grenze für Ladehubs (20, 50 oder 100 Ladepunkte) verschiebt die Kennzahl der Gesamtstadt (14,3 bis 16,2) und die AFIR-Erfüllung ohne Hubs (231 bis 240 %),
   ändert aber nichts an der Zahl der Ortsbezirke mit Nachholbedarf und an den Schlusslichtern.
 
 ---
@@ -224,6 +224,14 @@ E-Fahrzeuge, Ladepunkte und Ladeleistung der Gesamtstadt für jeden Stichtag, La
 Ortsbezirke gegen die Gesamtstadt, dass nur die 26 Ortsbezirke (ohne ID 99) als Nachholbedarf zählen, dass die Bevölkerung zum
 Stichtag aktuell ist, Ortsbezirke ohne Ladepunkt und die Plausibilität des Ausblicks. Insgesamt 25 Tests. `update.sh` führt sie bei
 jeder Aktualisierung aus, bevor die Datenbank geschrieben wird.
+
+`tests/jahrgangsprobe.py` prüft die jährliche Aktualisierung selbst. Es rechnet in einem temporären Ordner den Stand
+ohne den letzten Jahrgang, spielt ihn dann als neue Lieferung ein und vergleicht alle Ergebnisdateien mit dem Projekt.
+Ergebnis: Stand 2024 plus Lieferung 2025 ergibt ohne Änderung am Code dieselben 14 Dateien.
+
+```bash
+.venv/bin/python tests/jahrgangsprobe.py
+```
 
 ## Grenzen, Annahmen und Probleme
 

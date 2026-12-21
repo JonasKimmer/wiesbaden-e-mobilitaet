@@ -204,7 +204,8 @@ def _kennzahlen_variante(d: pd.DataFrame, alle: pd.DataFrame, lp_aktiv: pd.DataF
         "e_fz_je_lp_stadt": round(efz_stadt / lp_aktiv.ladepunkte.sum(), 1),
         "e_fz_je_lp_ohne_hub_stadt": round(efz_stadt / lp_aktiv[lp_aktiv.standort_ladepunkte < hub_ab].ladepunkte.sum(), 1),
         "n_nachholbedarf": int(schlecht.sum()),
-        "afir_pct_stadt": round(100 * lp_aktiv.nennleistung_kw.sum() / soll),
+        # wie die Kennzahl daneben ohne Ladehubs, damit die Hub-Grenze in beiden Spalten wirkt
+        "afir_pct_stadt": round(100 * lp_aktiv[lp_aktiv.standort_ladepunkte < hub_ab].nennleistung_kw.sum() / soll),
         "top5": set(d.loc[top5, "ortsbezirk_name"]),
     }
 

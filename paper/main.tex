@@ -127,9 +127,9 @@ Bei der Durchsicht fielen fünf Probleme auf, die die Ergebnisse direkt beeinflu
 Inbetriebnahmedatum zurück, sie sind deshalb eine Untergrenze.
 (2)~Auch die Leistung kennen wir nur im heutigen Stand. Ob eine Säule später aufgerüstet wurde, geht aus den Daten
 nicht hervor, die Leistung früherer Jahre ist deshalb eine Näherung.
-(3)~Wenige Standorte bündeln sehr viele Ladepunkte. Das Parkhaus Elsässer Platz hat seit Juli 2024 allein 422 und
-damit ein Drittel aller Ladepunkte der Stadt, 216 seiner Einrichtungen teilen sich eine Sammelkoordinate. Im Februar
-2025 kam die Tiefgarage Kurhaus mit 60 Ladepunkten hinzu.
+(3)~Wenige Standorte bündeln sehr viele Ladepunkte: das Parkhaus Elsässer Platz seit Juli 2024 allein 422, ein
+Drittel aller Ladepunkte der Stadt, und die Tiefgarage Kurhaus seit Februar 2025 weitere 60. 216 Einrichtungen im
+Parkhaus teilen sich eine Sammelkoordinate.
 (4)~Fahrzeuge werden am Sitz des Halters gezählt. Das Amt weist selbst darauf hin, dass Leasing- und Mietflotten den
 Bestand in Wiesbaden verzerren~\cite{challenge6}. Im Ortsbezirk Südost fiel die Zahl der BEV im zweiten Halbjahr 2022
 um 698, was sich kaum anders als durch eine umgemeldete Flotte erklären lässt.
@@ -153,6 +153,9 @@ zwischen 10 und 20 als \emph{angespannt}. Über dem doppelten Richtwert oder gan
 rechnen wir ebenfalls ohne Ladehubs. Für die Leistungsvorgabe teilen wir die installierte Nennleistung durch
 $1{,}3\,\text{kW}\cdot\text{BEV} + 0{,}8\,\text{kW}\cdot\text{PHEV}$. Ab 100\,\% ist die Vorgabe erfüllt, unter
 50\,\% sprechen wir von Nachholbedarf.
+
+Für einen Ausblick schreiben wir den Bestand bis 2030 fort, keine Prognose: BEV und PHEV wachsen mit ihrer Rate der
+letzten zwei Jahre, überall gleich, die Ladeleistung bleibt auf dem heutigen Stand ohne Ladehubs.
 
 Zusammenhänge mit Strukturmerkmalen messen wir mit der Rangkorrelation nach Spearman. Bei 26 Ortsbezirken und
 Ausreißern wie Breckenheim mit 69,5 E-Fahrzeugen je Ladepunkt ist sie robuster als die Korrelation nach Pearson.
@@ -203,7 +206,9 @@ listet bei jeder Aktualisierung Auffälligkeiten wie neue Ladehubs oder Rückgä
 Vor dem Laden in die Datenbank laufen 25 Tests mit pytest. Ein Teil prüft die Rechenregeln an kleinen Beispielen, die man von Hand
 nachrechnen kann. Der andere Teil rechnet Ergebnisse unabhängig aus den Rohdaten nach, zum Beispiel die Summen der
 Stadt oder dass jeder Ort mit mindestens 50 Ladepunkten als Ladehub markiert ist. Schlägt ein Test fehl, bricht
-\texttt{update.sh} ab, bevor das Dashboard neue Zahlen zeigt.
+\texttt{update.sh} ab, bevor das Dashboard neue Zahlen zeigt. Eine Jahrgangsprobe
+(\texttt{tests/jahrgangsprobe.py}) rechnet den Stand bis 2024, spielt 2025 als neue Lieferung ein und vergleicht mit
+dem Projekt: Alle 14 Ergebnisdateien sind gleich, ohne Änderung am Code.
 
 \paragraph{Dashboard.}
 Ein Skript legt das Dashboard vollständig über die Programmierschnittstelle von Apache
@@ -216,21 +221,19 @@ einem Wechsel des Stichtags oder einer Aktualisierung stimmen sie deshalb weiter
 \subsection{Probleme bei der Umsetzung}
 Einige Schritte haben nicht auf Anhieb funktioniert. Die Schnittstelle der Open-Data-Plattform lehnte Anfragen aus
 Python mit HTTP~403 ab, bis wir eine eigene Kennung als User-Agent mitgeschickt haben. Das offizielle Docker-Image von
-Superset~6 bringt keinen Treiber für PostgreSQL mit, wir haben es um ein eigenes Dockerfile ergänzt. Die
-Schnittstelle von Superset erlaubt höchstens 50 Anfragen pro Sekunde, das Setup-Skript drosselt sich daher und
-wiederholt abgelehnte Anfragen. Beim ersten Laden ignorierten die Diagramme den Stichtag-Filter und zeigten Summen
-über alle Stichtage. Jetzt warten sie, bis der Filter gesetzt ist. Für die Handlebars-Vorlagen mussten wir die
+Superset~6 bringt keinen Treiber für PostgreSQL mit, wir haben es um ein eigenes Dockerfile ergänzt. Beim ersten
+Laden ignorierten die Diagramme den Stichtag-Filter und zeigten Summen über alle Stichtage, jetzt warten sie auf ihn. Für die Handlebars-Vorlagen mussten wir die
 Sicherheitsrichtlinie von Superset lockern. Für einen lokalen Prototyp ist das vertretbar, für einen Betrieb im Amt
 muss es neu bewertet werden.
 
-Zwei Fehler fielen erst beim Schreiben dieses Papers auf. Die erste Version bildete Standorte über die
-Standortbezeichnung. In der Tiefgarage Kurhaus trägt aber jede der 60 Wallboxen einen eigenen Namen, und die Garage
-wurde nicht als Ladehub erkannt. Seit der Korrektur gruppieren wir über Koordinate und Adresse. Die Kennzahl der
-Gesamtstadt ohne Ladehubs stieg dadurch von 14,3 auf 15,4, Nordost wechselte von \emph{gut} zu \emph{angespannt}.
-Außerdem rechnete der Bedarf bis zum Richtwert mit Ladehubs, die Klassen ohne, korrigiert fehlen 496 statt 443
-Ladepunkte. Beide Fehler sichert jetzt ein Test ab. Eine Durchsicht des Codes fand weitere Schwächen, die wir
-behoben haben: Die Tests liefen erst nach dem Laden in die Datenbank, die Gruppe ohne Ortsbezirk zählte beim
-Nachholbedarf mit, und Ladehubs wurden über den heutigen Bestand statt je Stichtag bestimmt.
+Weitere Fehler fielen erst beim Schreiben dieses Papers und bei einer Durchsicht des Codes auf. Der folgenreichste:
+Die erste Version bildete Standorte über die Standortbezeichnung, in der Tiefgarage Kurhaus trägt aber jede Wallbox
+einen eigenen Namen. Die Garage wurde so nicht als Ladehub erkannt. Seit wir über Koordinate und Adresse gruppieren,
+liegt die Kennzahl der Gesamtstadt ohne Ladehubs bei 15,4 statt 14,3, und Nordost ist \emph{angespannt} statt
+\emph{gut}. Außerdem rechnete der Bedarf bis zum Richtwert mit Ladehubs (443 statt 496 Ladepunkte), die Tests liefen
+erst nach dem Laden in die Datenbank, die Gruppe ohne Ortsbezirk zählte beim Nachholbedarf mit, und ohne Datei zum
+Durchschnittsalter brach die Datenstrecke ab. Alle Fehler sind behoben und durch Tests oder die Jahrgangsprobe
+abgesichert.
 
 % ===========================================================================
 \section{Ergebnisse und Evaluation}\label{sec:ergebnisse}
@@ -256,22 +259,28 @@ installierte Leistung von 5.382 auf 41.257\,kW. Ein großer Teil davon entfällt
 (Abbildung~\ref{fig:zeit}). Mit allen Ladepunkten fiel die Kennzahl der Stadt 2024 von 22,5 auf 10,2 und liegt Ende
 2025 bei 9,5, also beim Richtwert. Ohne Ladehubs sank sie von 25,0 Ende 2021 auf 15,4.
 
+Schreibt man das Wachstum von 2023 bis 2025 fort (BEV 33\,\%, PHEV 7\,\% pro Jahr), wären 2030 rund 36.700
+E-Fahrzeuge zugelassen. Mit der heutigen Leistung ohne Ladehubs würde dann in 21 von 26 Ortsbezirken die
+Leistungsvorgabe verfehlt, bei halb so schnellem Wachstum in 16.
+
 \subsection{Räumliche Versorgung}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{abbildungen/dashboard_tab01.png}
+\includegraphics[width=0.85\textwidth]{abbildungen/dashboard_tab01.png}
 \caption{Tab \glqq{}01 Versorgung\grqq{} des Dashboards, 31.12.2025: Text aus den Daten, Karte der
 Versorgungsklassen und Rangfolge der Ortsbezirke, jeweils ohne Ladehubs.}
 \label{fig:dashboard}
 \end{figure}
 
 Innerhalb der Stadt ist die Versorgung sehr ungleich (Abbildung~\ref{fig:dashboard}). Sechs Ortsbezirke sind gut
-versorgt, darunter Mitte (7,8), Westend/Bleichstraße (7,0) und Medenbach (4,7). Acht sind angespannt, zwölf haben
+versorgt, darunter Mitte (7,8), Westend/Bleichstraße (7,0) und Medenbach (4,7). Medenbachs Wert stammt aber von der
+Autobahnraststätte, deren Schnelllader vor allem Durchreisende nutzen. Acht sind angespannt, zwölf haben
 Nachholbedarf. Am größten ist er in Breckenheim (69,5), Naurod (43,5) und Rambach (39,0). Bis zum Richtwert fehlen
 in den Ortsbezirken zusammen 496 Ladepunkte.
 
 Über die Zeit hat sich das Bild deutlich verbessert. Ende 2021 hatten noch 21 der 26 Ortsbezirke Nachholbedarf, Ende
-2024 waren es 16 und Ende 2025 noch 12. Heßloch, Auringen und Breckenheim hatten bis Mitte 2025 keinen einzigen
+2024 waren es 16 und Ende 2025 noch 12. Weil stillgelegte Ladepunkte im Verzeichnis fehlen, sind die frühen Jahre
+etwas zu schlecht dargestellt, die Verbesserung ist also eher überschätzt. Heßloch, Auringen und Breckenheim hatten bis Mitte 2025 keinen einzigen
 öffentlichen Ladepunkt.
 
 \subsection{Zusammenhänge mit der Siedlungsstruktur}\label{sec:zus}
@@ -302,18 +311,12 @@ Die beiden Rangfolgen der Ortsbezirke stimmen weitgehend überein ($|\rho| = 0{,
 (Abbildung~\ref{fig:rang}). Nach dem Richtwert haben 12 Ortsbezirke Nachholbedarf, nach der Leistungsvorgabe zwei,
 Naurod mit 45\,\% und Breckenheim mit 22\,\%. Nordenstadt hat 21,8 E-Fahrzeuge je Ladepunkt, erfüllt die
 Leistungsvorgabe aber zu 484\,\%, Südost kommt auf 21,4 und 145\,\%. Beide haben wenige, dafür leistungsstarke
-Ladepunkte. In Medenbach führen die Schnelllader an der Autobahnraststätte an der A3 zu über 2.000\,\%, obwohl sie
-vor allem Durchreisende versorgen.
-
-Eine einfache Fortschreibung zeigt, wie schnell sich das ändern kann. Wachsen BEV und PHEV weiter wie von 2023 bis
-2025, um 33 und 7\,\% pro Jahr, wären 2030 rund 36.700 E-Fahrzeuge zugelassen. Mit der heutigen Leistung ohne
-Ladehubs würde dann in 21 von 26 Ortsbezirken die Leistungsvorgabe verfehlt, bei halb so schnellem Wachstum in 16.
-Das ist keine Prognose. Die Fortschreibung nimmt für alle Ortsbezirke dasselbe Wachstum an und rechnet ohne neue
-Ladepunkte.
+Ladepunkte. Medenbach kommt durch die Raststätte an der A3 sogar auf über 2.000\,\%.
 
 \subsection{Robustheit gegenüber den Definitionen}\label{sec:robust}
 Tabelle~\ref{tab:sens} rechnet die Ergebnisse vom 31.12.2025 mit anderen Festlegungen nach. Die Ladehub-Grenze
-verschiebt die Kennzahl der Gesamtstadt zwischen 14,3 (ab 100 Ladepunkten) und 16,2 (ab 20). Die Zahl der
+verschiebt die Kennzahl der Gesamtstadt zwischen 14,3 (ab 100 Ladepunkten) und 16,2 (ab 20), die Erfüllung der
+Leistungsvorgabe zwischen 231 und 240\,\%. Die Zahl der
 Ortsbezirke mit Nachholbedarf und die fünf Schlusslichter bleiben dabei gleich. Stärker wirkt die Frage, ob PHEV
 mitzählen. Ohne sie haben nur noch 4 statt 12 Ortsbezirke Nachholbedarf. Vier der fünf Schlusslichter bleiben aber
 dieselben, darunter Breckenheim und Naurod.
@@ -325,12 +328,12 @@ dieselben, darunter Breckenheim und Naurod.
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 E-Fahrzeug & Ladehub & E-Fz je LP & Nachholbedarf & Leistungsvorgabe & gleiche fünf \\
-           &         & ohne Hubs  & (von 26)      & erfüllt          & Schlusslichter \\
+           &         & ohne Hubs  & (von 26)      & ohne Hubs        & Schlusslichter \\
 \midrule
-\textbf{BEV + PHEV} & \textbf{ab 50 LP} & \textbf{15,4} & \textbf{12} & \textbf{309\,\%} & \textbf{5 von 5} \\
-nur BEV    & ab 50 LP  & 9,3  & 4  & 432\,\% & 4 von 5 \\
-BEV + PHEV & ab 100 LP & 14,3 & 12 & 309\,\% & 5 von 5 \\
-BEV + PHEV & ab 20 LP  & 16,2 & 12 & 309\,\% & 5 von 5 \\
+\textbf{BEV + PHEV} & \textbf{ab 50 LP} & \textbf{15,4} & \textbf{12} & \textbf{235\,\%} & \textbf{5 von 5} \\
+nur BEV    & ab 50 LP  & 9,3  & 4  & 328\,\% & 4 von 5 \\
+BEV + PHEV & ab 100 LP & 14,3 & 12 & 240\,\% & 5 von 5 \\
+BEV + PHEV & ab 20 LP  & 16,2 & 12 & 231\,\% & 5 von 5 \\
 BEV + PHEV & keiner    & 9,5  & 12 & 309\,\% & 5 von 5 \\
 \bottomrule
 \end{tabular}
@@ -349,7 +352,7 @@ ist die Bewertung bisher künstlich, also ohne echte Nutzende~\cite{venable2016}
 Anforderung & Umsetzung & Nachweis \\
 \midrule
 A1 kleinräumig & 26 Ortsbezirke, 9 Stichtage, Karten, Ranglisten, Zeitreihen & Test: Summe der Ortsbezirke ergibt die Gesamtstadt \\
-A2 aktualisierbar & \texttt{update.sh}, Suche der Open Data über den Titel, Definitionen in \texttt{config.py} & vollständiger Lauf ohne Fehler, Texte passen sich ohne Codeänderung an \\
+A2 aktualisierbar & \texttt{update.sh}, Suche der Open Data über den Titel, Definitionen in \texttt{config.py} & Jahrgangsprobe: Stand 2024 plus Lieferung 2025 ergibt ohne Codeänderung dieselben 14 Ergebnisdateien \\
 A3 Strukturdaten & Einwohner, Alter, Wohngebäude, Dichte je Ortsbezirk & Korrelationen in Abschnitt~\ref{sec:zus}, Lücken im Prüfbericht \\
 A4 nachvollziehbar & offene Definitionen, Prüfbericht, Tab zur Robustheit, öffentliches Repository & 25 Tests, davon Gegenproben gegen die Rohdaten \\
 A5 verständlich & ein Tab je Frage, Antwort zuerst, Sätze aus den Daten & offen \todo{Rückmeldungen der Nutzerbefragung} \\
@@ -365,7 +368,8 @@ Strukturdaten und offengelegte Definitionen. Dafür fehlen Nutzungsdaten und bun
 \section{Diskussion und Fazit}\label{sec:diskussion}
 % ===========================================================================
 \paragraph{Grenzen.}
-Private Wallboxen fehlen in den Daten, und die Datenprobleme aus Abschnitt~\ref{sec:daten} bleiben bestehen.
+Private Wallboxen fehlen in den Daten, und die Datenprobleme aus Abschnitt~\ref{sec:daten} bleiben bestehen. Am
+stärksten betrifft das die Entwicklung seit 2021, deren frühe Stände Untergrenzen sind.
 Die Leistungsvorgabe gilt für Mitgliedstaaten, ihre Anwendung auf
 Ortsbezirke ist unsere eigene Lesart, und die gemeldete Nennleistung wird nicht immer abgerufen. In Ortsbezirken mit
 zwei bis vier Ladepunkten verschiebt schon ein neuer Ladepunkt die Klasse. Alle Korrelationen beruhen auf 26 Werten,
