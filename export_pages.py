@@ -10,7 +10,7 @@ out.mkdir(exist_ok=True)
 (out / ".nojekyll").touch()
 with urlopen("http://127.0.0.1:3000/api", timeout=15) as response:
     source = json.load(response)
-data = {key: source[key] for key in ("rows", "sites")}
+data = {key: source[key] for key in ("rows", "sites", "places")}
 data.update(files=[], link="https://github.com/oussamamab1/Elektromobilit-t-in-Wiesbaden")
 (out / "data.json").write_text(json.dumps(data, ensure_ascii=False))
 html = re.sub(r"<button>CSV-Import</button\s*>", "", Path("index.html").read_text())

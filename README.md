@@ -46,3 +46,13 @@ Der Export enthält öffentliche Standortdaten und Statistiken. Vor Veröffentli
 die Freigabe neuer Daten prüfen. CSV-Import und Superset erfordern Docker.
 Für eine geschützte Cloud-Vorschau kann PORTAL_BIND=0.0.0.0 in .env gesetzt
 werden. Ohne diese Einstellung bleibt das Portal lokal erreichbar.
+
+## Bahnhöfe & Zentren
+
+Das Register gruppiert OSM-Haltepunkte mit zugehörigen Gebäuden und ordnet sie
+über den Haltepunkt bzw. einen Innenpunkt des Zentrums einem Ortsbezirk zu.
+Bei neuen OSM-Daten die Zuordnung in places.py prüfen. Die 200-m-Distanz
+berücksichtigt auch die Gebäudegeometrien und überschreitet Bezirksgrenzen.
+Name und Adresse sind Beschriftungen. Das Deaktivieren entfernt den Standort
+aus dem jeweiligen Ausschlussfilter für alle Jahre. Änderungen liegen in
+localStorage des Browsers. Datenbank, Downloads und Superset bleiben unverändert.

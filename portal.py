@@ -29,11 +29,12 @@ def api():
         def get(sql):
             return [dict(r) for r in con.execute(sql)]
 
-        return jsonify(
-            rows=get("select * from monitor order by jahr,bezirk"),
-            sites=get(
+        from places import places
+        sites = get(
                 "select ortsbezirk_id,start,laengengrad,breitengrad,strasse,hausnummer,betreiber,ladepunkte,ladepunkte_ac,ladepunkte_dc,wohn,bahn,zentrum,buero,markt,parkraum from standorte where sammelkoordinate=0"
-            ),
+        )
+        return jsonify(rows=get("select * from monitor order by jahr,bezirk"),
+            sites=sites, places=places(sites),
             files=[SOURCES[k].name for k in UPLOAD],
             link=os.getenv(
                 "SUPERSET_URL", "http://localhost:8088/superset/dashboard/wiesbaden/"

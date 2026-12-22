@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id),
-  tabs = [...document.querySelectorAll("nav button")];
+  tabs = [...document.querySelectorAll("nav button:not(#manage)")];
 const fmt = (x, k = 0) =>
   x == null || !isFinite(x)
     ? "–"
@@ -116,6 +116,8 @@ function render() {
     map = null;
   }
   tabs.forEach((t, i) => t.classList.toggle("active", i == tab));
+  $("manage").classList.toggle("active", tab===5);
+  if(tab===5)return drawPlaces();
   $("title").textContent = [
     "E-Mobilität in Wiesbaden",
     "Wie viel bleibt in Wohnortnähe?",
@@ -262,7 +264,7 @@ function render() {
       fmt(sum(s, "sammel")) +
       " Punkte mit Sammelkoordinate sind nur im Gesamtbestand enthalten. " +
       (tab
-        ? "Bahnhofsgebäude und Haltepunkte sowie OSM shop=mall einschließlich Medical Center."
+        ? "Aktive Standorte unter „Bahnhöfe & Zentren“ bearbeiten."
         : "Klick auf eine Fläche öffnet den Bezirk.") +
       "</small></section></div>" +
       "<section><h2>Alle Bezirke · " +
@@ -632,6 +634,8 @@ fetch("/api")
     rows = data.rows;
     files = data.files;
     sites = data.sites;
+    initPlaces(data.places);
+    $("manage").onclick=()=>goto(5);
     years = [...new Set(rows.map((r) => r.jahr))].reverse();
     year = years[0];
     names = list(year).map((r) => r.bezirk);

@@ -278,13 +278,14 @@
     @media(max-width:999px){.bars{height:175px}}
     #filters{display:flex;flex-wrap:wrap;gap:6px}
     details{margin-bottom:16px;cursor:pointer}
+    dialog{border:0;border-radius:16px;padding:24px;color:inherit;width:min(460px,92%)}dialog::backdrop{background:#15223c66}dialog label{display:block;margin:16px 0}dialog input:not([type=checkbox]){width:100%;display:block;margin-top:5px}dialog p{margin:24px 0}
   </style>
   <header>
     <nav>
       <span class="logo">W</span><strong>Wiesbaden<small style="display:block">E-Mobilität</small></strong
       ><button>Übersicht</button><button>Wohnortnähe</button
       ><button>Bezirksvergleich</button><button>Zusammenhänge</button
-      ><a id="link" target="_blank" rel="noopener">GitHub</a>
+      ><button id="manage">Bahnhöfe &amp; Zentren</button><a id="link" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
   <main>
@@ -303,5 +304,6 @@
     </footer>
   </main>
   <script src="static/leaflet.js"></script>
+  <script src="static/places.js"></script>
   <script src="static/app.js"></script>
 </html>
