@@ -126,6 +126,8 @@ function render() {
   $("filters").innerHTML =
     (tab < 2 ? select("Bezirk", ["", ...names], area, "area=this.value") : "") +
     (tab < 4 ? select("Jahr", years, year, "year=+this.value") : "");
+  $("scope").textContent = tab < 2 ? area || "Gesamtstadt  /  26 Ortsbezirke" : "";
+  $("filters").insertAdjacentHTML("beforeend", '<button class="print" onclick="window.print()">↓　PDF-Export</button>');
   const out = $("content"),
     all = list(year),
     s = selected(year),
@@ -153,8 +155,8 @@ function render() {
       .map((r) => r[active])
       .filter((n) => n != null)
       .sort((a, b) => a - b);
-    const colors = ["#68cebf", "#428ae2", "#6852bd", "#d36a22"],
-      cuts = [0.25, 0.5, 0.75].map(
+    const colors = ["#008e91", "#285aff", "#7648ed", "#ed731b"],
+      cuts = active === "quote" ? [5,10,20] : [0.25, 0.5, 0.75].map(
         (p) => groups[Math.floor(groups.length * p)],
       );
     const siteList = sites.filter(
@@ -299,12 +301,49 @@ function render() {
           }),
       ) +
       "</section>";
-    map = L.map("map", { preferCanvas: true });
+    if (!tab) {
+      const grid = out.querySelector(".grid");
+      grid.classList.add("overview");
+      grid.querySelector(".keys").insertAdjacentHTML("afterbegin","<h2>Ladeversorgung nach Bezirk</h2>");
+      const side = grid.lastElementChild;
+      const more = document.createElement("details");
+      more.innerHTML = "<summary>Weitere Kennzahlen und Methodik</summary>";
+      more.append(side.querySelector(".note"),side.querySelector("small"));
+      grid.after(more);
+      const series = years.slice().reverse().map(t => {
+        const data = selected(t), cars = sum(data,"bev"), points = sum(data,"ladepunkte");
+        return [t,cars,points,points ? cars/points : null];
+      });
+      const max = Math.max(1,...series.map(v=>v[1]));
+      const ac = sum(s,"ladepunkte_ac"), dc = sum(s,"ladepunkte_dc");
+      const pct = n=>lp ? fmt(100*n/lp,1)+" %" : "–";
+      const charts = document.createElement("div");
+      charts.className="side";
+      charts.innerHTML = `<section><h2>E-Fahrzeuge im Bestand</h2><small>Jeweils zum Jahresende</small>
+        <div class="bars">${series.map(([t,v])=>`<div class="${year==t?"chosen":""}">${fmt(v)}<i style="height:${156*v/max}px"></i>${t}</div>`).join("")}</div></section>
+        <section><h2>Ladepunkte nach Stromart</h2><div class="split">
+        <div class="ring" style="background:${lp?'conic-gradient(#2755ff '+100*ac/lp+'%,#07ba9c 0)':'#eee'}"><div><b>${fmt(lp)}</b>Gesamt</div></div>
+        <div><p><strong style="color:#2755ff">● AC</strong>${fmt(ac)}<br><small>Wechselstrom · ${pct(ac)}</small></p>
+        <p><strong style="color:#008970">● DC</strong>${fmt(dc)}<br><small>Gleichstrom · ${pct(dc)}</small></p></div></div></section>`;
+      side.replaceWith(charts);
+      out.querySelectorAll("article").forEach((el,i)=>{
+        const vals=series.map(v=>v[i+1]);
+        if(vals.includes(null)||vals.length<2)return;
+        const low=Math.min(...vals), range=Math.max(...vals)-low||1;
+        const points=vals.map((v,k)=>100*k/(vals.length-1)+","+(28-24*(v-low)/range)).join(" ");
+        const color=["#2855ff","#00b799","#754dff"][i];
+        el.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 100 32" aria-hidden="true"><polygon points="0,32 ${points} 100,32" fill="${color}" opacity=".1"/><polyline points="${points}" stroke="${color}" fill="none" stroke-width="1.7"/></svg>`);
+      });
+    }
+    map = L.map("map", { preferCanvas: true, zoomControl: false });
+    L.control.zoom({position:"topright"}).addTo(map);
     const localMap = map;
+    const districtLabels = [];
     let fallback = false;
     function offline() {
       if (fallback) return;
       fallback = true;
+      drawNames();
       fetch("/static/roads.json")
         .then((r) => r.json())
         .then((roads) => {
@@ -312,7 +351,7 @@ function render() {
           for (const [key, paths] of Object.entries(roads))
             L.polyline(paths, {
               interactive: false,
-              color: key === "main" ? "#9aa7bc" : "#ffffff",
+              color: key === "main" ? "#aaa" : "#ffffff",
               weight: key === "main" ? 2.4 : 1,
             })
               .addTo(map)
@@ -333,16 +372,32 @@ function render() {
           style: {
             color:
               n == null ? "#8993a1" : colors[cuts.filter((c) => n >= c).length],
-            weight: 2,
-            fillOpacity: area && r.bezirk != area ? 0.06 : 0.32,
+            weight: area === r.bezirk ? 3 : 1.65,
+            fillOpacity: 0,
           },
         }).addTo(map);
+      districtLabels.push([obj.getLayers()[0], r.bezirk]);
       obj
         .bindTooltip(r.bezirk + " · " + fmt(n, 2))
         .on("click", () => openArea(names.indexOf(r.bezirk)));
       if (!area || area == r.bezirk) layer.addLayer(obj);
     }
     map.fitBounds(layer.getBounds(), { padding: [8, 8] });
+    const textLayer = L.layerGroup().addTo(map);
+    function drawNames(){
+      textLayer.clearLayers();
+      if(!fallback)return;
+      const used=[];
+      for(const [polygon,name] of districtLabels){
+        const center=polygon.getCenter();
+        const {x,y}=map.latLngToContainerPoint(center), w=name.length*3.5+5;
+        if(used.some(p=>Math.abs(p.y-y)<15 && Math.abs(p.x-x)<w+p.w))continue;
+        used.push({x,y,w});
+        L.tooltip({permanent:true,direction:"center",className:"district-name",opacity:1})
+          .setLatLng(center).setContent(esc(name)).addTo(textLayer);
+      }
+    }
+    map.on("zoomend",drawNames);
     if (pins || tab) {
       const locations = new Map();
       for (const t of siteList) {
