@@ -14,7 +14,7 @@ data = {key: source[key] for key in ("rows", "sites", "places")}
 data.update(files=[], link="https://github.com/oussamamab1/Elektromobilit-t-in-Wiesbaden")
 (out / "data.json").write_text(json.dumps(data, ensure_ascii=False))
 html = re.sub(r"<button>CSV-Import</button\s*>", "", Path("index.html").read_text())
-(out / "index.html").write_text(html.replace("/static/", "static/").replace(">Superset<", ">GitHub<"))
+(out / "index.html").write_text(html.replace(' data-api="/api"', "").replace("/static/", "static/").replace(">Superset<", ">GitHub<"))
 shutil.copytree("static", out / "static", dirs_exist_ok=True)
 script = out / "static/app.js"
 js = script.read_text().replace('"/api"', '"data.json"').replace('"/static/', '"static/')

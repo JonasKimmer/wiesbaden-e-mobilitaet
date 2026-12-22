@@ -56,3 +56,36 @@ berücksichtigt auch die Gebäudegeometrien und überschreitet Bezirksgrenzen.
 Name und Adresse sind Beschriftungen. Das Deaktivieren entfernt den Standort
 aus dem jeweiligen Ausschlussfilter für alle Jahre. Änderungen liegen in
 localStorage des Browsers. Datenbank, Downloads und Superset bleiben unverändert.
+
+## Dashboard und eigene Auswertungen
+
+Das neue Dashboard nutzt die Layouts, lokalen Schriften und Karten des Klickentwurfs.
+Unter **Eigene Daten → + Neu** eine Zahlenspalte anlegen. Werte direkt eingeben
+oder eine CSV mit Kopfzeile über **CSV laden** zuordnen. Beispiel:
+
+```csv
+Bezirk;Jahr;Ausbauziel
+Mitte;2025;100
+Nordost;2025;140
+```
+
+Die Zielwerte sind fiktiv. Die Zuordnung erfolgt nach Bezirksnummer oder Name
+und Jahr. Jeder Schlüssel darf nur einmal in der Datei vorkommen. Eine leere
+Zelle ersetzt den Wert durch einen fehlenden Wert. Die Formel nutzt die ausgewählte
+Basisspalte links und die eigene Spalte rechts. Division durch null bleibt leer.
+Im Diagrammeditor stehen Rohwerte und berechnete Spalten zur Auswahl. Die
+Aggregation fasst bei der Jahresachse Bezirke und bei der Bezirksachse Jahre
+zusammen. Jahresbestände sollten nicht über mehrere Jahre addiert werden.
+
+Eigene Spalten, gespeicherte Diagramme und Änderungen an Standorten liegen im
+localStorage dieses Browserprofils je Domain. Beim Löschen der Websitedaten gehen
+sie verloren. CSV-Export ist über das Downloadsymbol und im Diagrammeditor möglich.
+Die zentrale Datenbank und Superset bleiben davon getrennt. Weitere Analysen und
+die serverseitigen Funktionen der Docker-Version sind über Daten & Methodik erreichbar.
+Die Detailkarte lädt beim Zoomen graustufig dargestellte OpenStreetMap-Kacheln nach.
+
+Frontend-Test mit Playwright und Chromium unter /usr/bin/chromium:
+`python tests/dashboard_smoke.py http://localhost:3000/`.
+Für docs lokal mit `python -m http.server 3911 --directory docs` starten und
+`python tests/dashboard_smoke.py` ausführen. Die Quelldateien liegen unter
+static/ui, der Export unter docs/static/ui. Lizenzen liegen bei den Assets.

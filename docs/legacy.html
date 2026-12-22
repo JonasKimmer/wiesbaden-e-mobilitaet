@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Wiesbaden · E-Mobilität</title>
+  <link rel="stylesheet" href="static/leaflet.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f7fb;
+      color: #142744;
+      font:
+        16px/1.48 system-ui,
+        sans-serif;
+    }
+    header,
+    article,
+    section {
+      background: white;
+      border: 1px solid #e0e7f2;
+    }
+    main,
+    nav {
+      width: min(1370px, 94%);
+      margin: auto;
+    }
+    nav,
+    .flex,
+    .keys {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 16px 0;
+      font-weight: 700;
+    }
+    nav a {
+      margin-left: auto;
+    }
+    .logo {
+      background: #2755ed;
+      border-radius: 12px;
+      padding: 5px 13px;
+      color: white;
+      font-size: 21px;
+    }
+    strong {
+      margin-right: 20px;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -1px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 9px;
+    }
+    p,
+    footer {
+      margin: 6px 0;
+      color: #52637d;
+    }
+    footer {
+      font-size: 14px;
+      padding: 15px 0 32px;
+    }
+    .flex {
+      justify-content: space-between;
+      margin: 26px 0 20px;
+    }
+    select,
+    button,
+    input,
+    a {
+      font: inherit;
+      color: #2047bd;
+      background: #edf2ff;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    nav button {
+      background: white;
+      color: #43546b;
+    }
+    select,
+    input {
+      background: white;
+      border: 1px solid #d6deed;
+      color: inherit;
+      max-width: 100%;
+    }
+    button:hover,
+    button.active,
+    .cta {
+      background: #2452df;
+      color: white;
+    }
+    input[type="checkbox"] {
+      accent-color: #2256e6;
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+    }
+    .grid,
+    #cards {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    #cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    section,
+    article {
+      border-radius: 18px;
+      padding: 22px;
+      min-width: 0;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px #203b6206;
+    }
+    .grid section,
+    article {
+      margin: 0;
+    }
+    b {
+      display: block;
+      font-size: 32px;
+      letter-spacing: -1px;
+      color: #214bce;
+      margin: 5px 0;
+    }
+    article span,
+    small {
+      font-size: 14px;
+      color: #49627a;
+    }
+    #map {
+      height: 440px;
+      border-radius: 12px;
+      z-index: 0;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      padding: 10px;
+      text-align: right;
+      border-bottom: 1px solid #e7edf6;
+      font-size: 14px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    tr:hover {
+      background: #f2f7ff;
+    }
+    td button {
+      padding: 6px;
+    }
+    .note {
+      background: #e5f7f3;
+      padding: 16px;
+      color: #115e55;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    .bar {
+      height: 12px;
+      border-radius: 8px;
+      background: #dfe9ff;
+      display: block;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: 8px;
+      background: #3264ef;
+    }
+    section > svg {
+      width: 100%;
+    }
+    section > svg text {
+      font: 14px system-ui;
+      fill: #34435e;
+    }
+    pre {
+      overflow: auto;
+    }
+    @media (max-width: 850px) {
+      .grid,
+      #cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      section,
+      article {
+        padding: 15px;
+      }
+      nav {
+        gap: 4px;
+      }
+      nav button {
+        padding: 8px;
+      }
+      #map {
+        height: 350px;
+      }
+      .flex {
+        gap: 8px;
+      }
+      b {
+        font-size: 26px;
+      }
+    }
+  
+    body{font-size:14px;background:#f5f7fb}
+    .leaflet-tile-pane{filter:grayscale(1) contrast(.86) brightness(1.08)}
+    #map{background:#dedede;border-radius:0;height:clamp(360px,50vh,580px)}
+    article b{color:#10213a;font-size:clamp(28px,2.7vw,42px)}
+    article{position:relative;padding:16px 20px}
+    article svg{position:absolute;bottom:15px;right:6%;width:30%;height:34px}
+    article span,small{font-size:12px}
+    section,article{box-shadow:0 5px 12px #203b6209}
+    h1{font-size:clamp(23px,2.1vw,32px)}
+    h2{font-size:17px}
+    .overview{grid-template-columns: minmax(0,1.82fr) minmax(300px,1fr)}
+    .overview>section:first-child{padding:0;overflow:hidden}
+    .overview .keys{padding:10px 16px;font-size:12px}
+    .overview .keys h2{margin:0 auto 0 0}
+    .side{display:grid;grid-template-rows:1.28fr 1fr;gap:16px;min-width:0}
+    .bars{display:flex;height:75%;gap:3%;align-items:end;background:repeating-linear-gradient(#edf1fa 0 1px,transparent 1px 25%);margin-top:24px}
+    .bars div{flex:1;text-align:center;font-size:12px}
+    .bars i{display:block;width:60%;margin:5px auto;background:#b8cbff;border-radius:6px 6px 0 0}
+    .bars .chosen i{background:#2855ff}
+    .chosen{color:#2855ff;font-weight:700}
+    .split{display:flex;align-items:center;justify-content:space-around;gap:12px;height:80%}
+    .ring{width:min(48%,155px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+    .ring div{width:80%;background:white;border-radius:50%;aspect-ratio:1;display:grid;place-content:center;text-align:center}
+    .ring b{font-size:24px;color:#112039}
+    .print{background:#2755ff;color:white;padding:10px 18px;border-radius:10px;margin-left:6px}
+    @media(min-width:1000px){
+      header{position:fixed;inset:0 auto 0 0;width:190px;overflow:auto}
+      nav{display:grid;grid-template-columns:1fr;gap:7px;padding:26px 8px}
+      nav strong{margin:0 0 40px 45px;font-size:17px}
+      .logo{position:absolute;top:30px;padding:4px 9px}
+      nav button,nav a{text-align:left;font-weight:500;margin:0;padding:12px 8px}
+      nav button.active{background:#eaf0ff;color:#2555ff}
+      nav button:before{content:'▦';margin-right:10px}
+      nav button:nth-of-type(2):before{content:'◎'}
+      nav button:nth-of-type(3):before{content:'⇄'}
+      nav button:nth-of-type(4):before{content:'↗'}
+      main{width:auto;margin:0 26px 0 216px}
+    }
+    @media(max-width:999px){.overview{grid-template-columns:1fr}.side{grid-auto-rows:280px;grid-template-rows:280px 225px}article svg{display:none}}
+    @media print{header,.print{display:none}main{margin:0}body{print-color-adjust:exact}}
+  .district-name{border:none;background:none;box-shadow:none;font:bold 10px system-ui;color:#27334a;text-shadow:0 0 3px white,0 0 4px white,0 0 5px white}
+    @media(max-width:999px){.bars{height:175px}}
+    #filters{display:flex;flex-wrap:wrap;gap:6px}
+    details{margin-bottom:16px;cursor:pointer}
+    dialog{border:0;border-radius:16px;padding:24px;color:inherit;width:min(460px,92%)}dialog::backdrop{background:#15223c66}dialog label{display:block;margin:16px 0}dialog input:not([type=checkbox]){width:100%;display:block;margin-top:5px}dialog p{margin:24px 0}
+  </style>
+  <header>
+    <nav>
+      <span class="logo">W</span><strong>Wiesbaden<small style="display:block">E-Mobilität</small></strong
+      ><button>Übersicht</button><button>Wohnortnähe</button
+      ><button>Bezirksvergleich</button><button>Zusammenhänge</button
+      ><button id="manage">Bahnhöfe &amp; Zentren</button><a id="link" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <div class="flex">
+      <div><h1 id="title">Daten werden geladen …</h1><small id="scope"></small></div>
+      <div id="filters"></div>
+    </div>
+    <div id="content"></div>
+    <footer>
+      Stadt Wiesbaden · Challenge 06 · BEV sind rein batterieelektrische
+      Kraftfahrzeuge. Jahresende jeweils am 31.12. Ladepunkte geschätzt nach
+      Inbetriebnahme im vorliegenden Register. Stilllegungen fehlen. 00 und 99
+      sind vom Bezirksvergleich ausgeschlossen. Bevölkerung und Alter aus dem
+      Statistischen Jahrbuch, Kapitel 12, 2024. Gebäude bis 2024. Fehlende Werte
+      erscheinen als „–“. Druck über Strg+P.
+    </footer>
+  </main>
+  <script src="static/leaflet.js"></script>
+  <script src="static/places.js"></script>
+  <script src="static/app.js"></script>
+</html>
