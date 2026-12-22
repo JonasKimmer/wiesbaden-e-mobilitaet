@@ -49,8 +49,7 @@ body {
     sans-serif;
   letter-spacing: -0.24px;
   background: #f4f6fa;
-  width: 1536px;
-  height: 960px;
+  min-height: 100dvh;
   position: relative;
 }
 :root {
@@ -184,7 +183,7 @@ small,
   left: 0;
   top: 0;
   width: 216px;
-  height: 960px;
+  height: 100dvh;
   background: white;
   border-right: 1px solid var(--line);
   padding: 0 15px;
@@ -261,7 +260,7 @@ hr {
   height: 40px;
 }
 main {
-  width: 1256px;
+  width: auto;
   margin-left: 248px;
 }
 .head {
@@ -836,88 +835,6 @@ dialog .row {
 table input {
   width: 125px;
 }
-@media screen and (max-width: 1535px) {
-  body {
-    zoom: calc(100vw / 1536px);
-  }
-}
-@media screen and (max-width: 760px) {
-  body {
-    zoom: 1;
-    width: auto;
-    height: auto;
-  }
-  .side {
-    position: static;
-    width: auto;
-    height: auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .side > * {
-    flex: none;
-  }
-  .side .end {
-    position: static;
-    display: flex;
-  }
-  .item {
-    margin: 0;
-  }
-  .brand {
-    height: 72px;
-  }
-  main {
-    width: auto;
-    margin: 0 12px;
-  }
-  .head,
-  .head .l,
-  .row,
-  .legend {
-    flex-wrap: wrap;
-    height: auto;
-    padding-block: 10px;
-  }
-  .grid,
-  .wide,
-  .stack,
-  .metrics,
-  .kpis,
-  main > div:not(.head) {
-    display: flex !important;
-    flex-direction: column;
-    height: auto !important;
-    gap: 14px;
-  }
-  .card {
-    flex: none !important;
-    max-width: 100%;
-  }
-  .map {
-    height: 370px;
-  }
-  .chart .plot > svg {
-    max-width: 100%;
-    height: auto;
-  }
-  .maphead {
-    height: auto;
-  }
-  .side hr,
-  .eyebrow {
-    display: none;
-  }
-  footer {
-    height: auto;
-    flex-wrap: wrap;
-    padding: 16px 0;
-  }
-  .kpi .spark {
-    width: 28%;
-  }
-}
 @media print {
   dialog,
   .head .btn {
@@ -947,67 +864,417 @@ dialog label {
 .map .controls {
   z-index: 410;
 }
-@media screen and (max-width: 760px) {
-  .side .end {
-    padding-bottom: 0;
+.menu {
+  display: none;
+}
+@media screen {
+  #app {
+    --gap: clamp(14px, 1.3vw, 26px);
+    --pad: clamp(16px, 2.1vw, 48px);
+    display: grid;
+    grid-template-columns: 216px minmax(0, 1fr);
+    align-items: start;
   }
-  .wide > div {
-    display: flex !important;
+  .side {
+    position: sticky;
+    display: flex;
     flex-direction: column;
-    gap: 14px;
+    max-height: 100dvh;
+    overflow: auto;
   }
-  .head .l {
-    gap: 4px;
+  main {
+    margin: 0 var(--pad);
+    min-width: 0;
   }
-  .head .btn {
-    font-size: 12px;
-    padding: 8px;
+  main *,
+  .grid > *,
+  .wide > * {
+    min-width: 0;
   }
-  .kpi .spark {
-    width: 24%;
-  }
-  .grid,
-  .stack {
-    width: 100%;
-  }
-  .maphead {
-    padding: 10px;
-  }
-  .plot {
-    max-width: 100%;
-  }
-  .plot svg {
-    max-width: 100%;
-    height: auto;
-  }
-  .metrics > div {
-    width: 100%;
-  }
-  .maphead h2 {
-    font-size: 16px;
-  }
-  .legend {
-    gap: 8px;
-  }
-  .card.padded {
-    padding: 18px;
-  }
-  .switch {
-    max-width: 100%;
-  }
+  .head,
+  .head > .l,
+  .row,
+  .legend,
+  footer,
+  .keys,
+  .filter,
   .field {
     flex-wrap: wrap;
   }
-  .wide .row {
+  .head {
+    height: auto;
+    min-height: clamp(84px, 7vw, 116px);
+    padding: 18px 0;
+    gap: 14px;
+  }
+  h1 {
+    font-size: clamp(25px, 2.1vw, 38px);
+  }
+  h1,
+  h2,
+  .num,
+  .item,
+  .note,
+  .kpi,
+  .grow {
+    overflow-wrap: anywhere;
+  }
+  .head .btn {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 43px;
+  }
+  .kpis,
+  .metrics,
+  .grid,
+  .stack,
+  .wide,
+  main > div[style*="grid"],
+  main div[style*="grid-template"] {
+    height: auto !important;
+    grid-template-rows: auto !important;
+    gap: var(--gap) !important;
+  }
+  .kpis,
+  .metrics {
+    margin-bottom: var(--gap);
+  }
+  .kpi {
+    min-height: 148px;
+  }
+  .kpi .spark {
+    width: min(32%, 132px);
+  }
+  .grid,
+  main > div[style*="grid"] > div[style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1.35fr) minmax(385px, 1fr) !important;
+  }
+  .grid:not(:has(.map)),
+  main > div[style*="grid"] > div[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .wide {
+    grid-template-columns: minmax(345px, 34%) minmax(0, 1fr);
+  }
+  .wide > div:last-child {
+    align-content: start;
+  }
+  .stack {
+    align-content: stretch;
+  }
+  .card:has(> .map) {
+    display: flex;
+    flex-direction: column;
+  }
+  .maphead,
+  .legend,
+  footer {
+    height: auto;
+    min-height: 58px;
+    padding-block: 12px;
+    gap: 10px;
+  }
+  .maphead {
+    min-height: 74px;
+  }
+  .map:not(:fullscreen) {
+    height: auto;
+    aspect-ratio: 710/484;
+    min-height: 325px;
+    flex: 1 0 auto;
+    width: 100%;
+  }
+  .map .geo {
+    overflow: hidden;
+  }
+  .card.padded,
+  .chart,
+  .plot,
+  .entries,
+  .methodtable {
+    min-width: 0;
     max-width: 100%;
   }
-}
-@media screen and (max-width: 760px) {
-  .wide .switch {
+  .plot svg {
+    display: block;
+  }
+  main > .card.padded {
+    height: auto !important;
+  }
+  main .padded .row,
+  .wide .card > .l,
+  .wide .card > div[style*="display:flex"],
+  .wide .card > div[style*="display: flex"] {
+    flex-wrap: wrap;
+    row-gap: 12px !important;
+  }
+  .switch {
     flex-wrap: wrap;
     height: auto;
-  }
-  .card .row {
     max-width: 100%;
+  }
+  .item {
+    white-space: normal;
+    height: auto;
+    min-height: 44px;
+  }
+  dialog {
+    max-width: calc(100vw - 24px);
+  }
+  dialog .row {
+    gap: 8px;
+  }
+  dialog .btn,
+  .padded .btn {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    min-height: 40px;
+  }
+  footer {
+    padding: 16px 0;
+  }
+  #app[data-page="5"] .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr) !important;
+  }
+  #app[data-page="5"] .map {
+    aspect-ratio: 625/442;
+  }
+  #app[data-page="5"] .grid > .padded {
+    max-height: max(580px, 72dvh);
+  }
+}
+@media screen and (max-width: 1399px) {
+  .chart,
+  .card.padded,
+  .kpi {
+    padding: 17px;
+  }
+  .head .btn {
+    padding-inline: 10px;
+  }
+  .kpi .spark {
+    bottom: 22px;
+    right: 13px;
+    width: 25%;
+  }
+  .maphead,
+  .legend {
+    padding-inline: 15px;
+  }
+  .num {
+    font-size: 35px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(368px, 1fr) !important;
+  }
+}
+@media screen and (max-width: 1180px) {
+  #app {
+    display: block;
+  }
+  .side {
+    height: auto;
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0 var(--pad);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    height: 68px;
+    padding: 0;
+    font-size: 18px;
+  }
+  .menu {
+    display: flex;
+  }
+  .side:not(.open) > :not(.brand, .menu),
+  .side hr,
+  .side .eyebrow {
+    display: none;
+  }
+  .side .end {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 !important;
+    padding: 4px 0;
+  }
+  .side .item {
+    margin: 0;
+    padding: 10px;
+  }
+  .side.open {
+    padding-bottom: 10px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .menu {
+    justify-self: end;
+  }
+}
+@media screen and (max-width: 930px) {
+  #app main .grid,
+  #app[data-page="5"] .grid,
+  .wide,
+  main > div[style*="grid"] > div[style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi .spark {
+    display: none;
+  }
+  .kpi .l {
+    font-size: 14px;
+  }
+  .head > .l {
+    gap: 8px;
+  }
+  .map:not(:fullscreen) {
+    flex: none;
+  }
+}
+@media screen and (max-width: 740px) {
+  #app {
+    --pad: 12px;
+  }
+  .stack,
+  .kpis,
+  .metrics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side.open {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .side > .item {
+    grid-column: 1/-1;
+  }
+  .head > .l {
+    width: 100%;
+  }
+  .head .btn {
+    font-size: 13px;
+    gap: 6px;
+    min-height: 41px;
+  }
+  .kpi {
+    min-height: 0;
+    padding: 14px 18px;
+  }
+  .kpi .spark {
+    display: block;
+    width: 28%;
+  }
+  .num {
+    margin: 2px 0;
+    font-size: 32px;
+  }
+  .map:not(:fullscreen) {
+    min-height: 0;
+    height: clamp(275px, 80vw, 480px);
+  }
+  .maphead h2 {
+    font-size: 17px;
+  }
+  .legend {
+    justify-content: start;
+    gap: 8px 14px;
+    font-size: 12px;
+  }
+  .card.padded,
+  .chart {
+    padding: 16px;
+  }
+  .wide .card > div[style*="display:flex"] {
+    gap: 12px !important;
+  }
+  .wide .card > div[style*="display:flex"] > div {
+    min-width: 0 !important;
+  }
+  .filter {
+    gap: 8px;
+  }
+  .filter > .grow {
+    flex-basis: 50%;
+  }
+  .note {
+    padding: 12px;
+  }
+  dialog {
+    padding: 18px;
+  }
+  dialog div[style*="columns"] {
+    columns: 1 !important;
+  }
+  #app[data-page="5"] main > .card .row > div[style*="width:29"] {
+    width: 100% !important;
+  }
+  #app[data-page="10"] .card > .l {
+    flex-wrap: wrap;
+  }
+  #app[data-page="10"] .card > .l > b:first-child {
+    width: 100% !important;
+  }
+}
+@media screen {
+  .data-table {
+    container-type: inline-size;
+    overflow: auto;
+    max-width: 100%;
+  }
+  @container (max-width:735px) {
+    .data-table th,
+    .data-table td {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding: 10px 6px;
+    }
+  }
+  @container (max-width:530px) {
+    .data-table :is(table, tbody, tr) {
+      display: block;
+    }
+    .data-table tr:has(th) {
+      position: absolute;
+      clip-path: inset(100%);
+      height: 1px;
+      overflow: hidden;
+    }
+    .data-table tr:has(td) {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .data-table td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: right;
+      border: none;
+      padding: 5px 0;
+      gap: 8px;
+    }
+    .data-table td:first-child {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .data-table td:before {
+      content: attr(data-label);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: left;
+      max-width: 50%;
+      font-weight: 500;
+    }
+    .data-table td input.fld {
+      width: 45%;
+      font-size: 16px;
+    }
   }
 }

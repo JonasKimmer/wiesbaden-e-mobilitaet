@@ -181,7 +181,27 @@ document.addEventListener("keydown", (e) => {
   )
     e.target.click();
 });
+// Redraw the axes at their actual container width, including after rotation.
+let plotObserver;
+function fitPlot(el, draw, large = false) {
+  plotObserver?.disconnect();
+  let previous = 0;
+  function resize() {
+    const w = el.clientWidth;
+    if (!w || w === previous) return;
+    previous = w;
+    const h = large
+      ? Math.min(450, Math.max(260, Math.round(w * 0.477)))
+      : Math.min(335, Math.max(190, Math.round(w * 0.448)));
+    el.innerHTML = draw(w, h);
+  }
+  resize();
+  plotObserver = new ResizeObserver(resize);
+  plotObserver.observe(el);
+}
 function render() {
+  plotObserver?.disconnect();
+
   if (map) {
     const old = map;
     map = null;
@@ -204,18 +224,37 @@ function render() {
   });
   end.style.position = "static";
   end.style.marginTop = store.reports.length ? "32px" : "auto";
-  if (innerWidth > 760)
-    Object.assign(q(".side").style, {
-      display: "flex",
-      flexDirection: "column",
-    });
-  q(".side").style.setProperty("flex-shrink", 0);
+  app.dataset.page = page;
+  const side = q(".side");
+  const menu = document.createElement("button");
+  menu.className = "btn menu";
+  menu.setAttribute("aria-expanded", "false");
+  menu.textContent = "☰  Menü";
+  menu.onclick = () => {
+    const open = side.classList.toggle("open");
+    menu.setAttribute("aria-expanded", String(open));
+    menu.textContent = open ? "✕  Schließen" : "☰  Menü";
+  };
+  q(".brand").after(menu);
   if (page === 1 || page === 4) overview();
   if (page === 5) locationsView();
   if (page === 6) comparison();
   if (page === 7) builder();
   if (page === 9) columnsView();
   if (page === 10) goals();
+  // Keep the column meaning visible when a table becomes a list on narrow screens.
+  for (const table of all(".padded table:not(.plot table)")) {
+    const headers = all("th", table).map((th) => th.textContent.trim());
+    if (!headers.length) continue;
+    for (const row of table.rows) {
+      for (const td of row.cells)
+        td.dataset.label = headers[td.cellIndex] || "";
+    }
+    const wrapper = document.createElement("div");
+    wrapper.className = "data-table";
+    table.before(wrapper);
+    wrapper.append(table);
+  }
   if (page === 11) {
     const nav = q("footer");
     nav.insertAdjacentHTML(
@@ -354,13 +393,15 @@ function overview() {
     let stack = q(".stack"),
       chart = q(".chart");
     const vals = h.map((y) => sum(at(y), "bev"));
-    q(".plot").innerHTML = graph(
-      h,
-      [vals],
-      bars ? "bars" : "line",
-      478,
-      214,
-      !area && year === 2025 ? 8000 : 0,
+    fitPlot(q(".plot"), (width, height) =>
+      graph(
+        h,
+        [vals],
+        bars ? "bars" : "line",
+        width,
+        height,
+        !area && year === 2025 ? 8000 : 0,
+      ),
     );
     all(".switch a").forEach((el, i) => {
       el.classList.toggle("chosen", !!i === bars);
@@ -427,7 +468,8 @@ function cityMap() {
   });
   const base = L.imageOverlay("static/ui/" + mode + ".png", bounds).addTo(m);
   m.fitBounds(bounds, { animate: false });
-  let zoom = m.getZoom();
+  let zoom = m.getZoom(),
+    target = null;
   const update = () => {
     if (map !== m) return;
     if (
@@ -478,7 +520,7 @@ function cityMap() {
       });
     }
   if (focus && mode === "gesamt" && !locations)
-    m.fitBounds(deck.getBounds(), { padding: [16, 16] });
+    m.fitBounds((target = deck.getBounds()), { padding: [16, 16] });
   if (!locations) {
     let head = q(".maphead");
     if (!home && !area) {
@@ -581,7 +623,7 @@ function cityMap() {
         .on("click", () => edit(i));
     });
     if (locations && mode !== "hbf" && markers.getLayers().length)
-      m.fitBounds(markers.getBounds(), { padding: [20, 20] });
+      m.fitBounds((target = markers.getBounds()), { padding: [20, 20] });
   }
   host.insertAdjacentHTML(
     "beforeend",
@@ -599,7 +641,14 @@ function cityMap() {
     ),
   );
   const observer = new ResizeObserver(() => {
-    if (m === map) m.invalidateSize();
+    if (m !== map) return;
+    m.invalidateSize({ pan: false });
+    zoom = m.getBoundsZoom(L.latLngBounds(bounds));
+    m.fitBounds(target || bounds, {
+      animate: false,
+      padding: target ? [16, 16] : [0, 0],
+    });
+    update();
   });
   observer.observe(host);
   m.on("unload", () => observer.disconnect());
@@ -1077,8 +1126,8 @@ function pinned(el) {
     '</h2><a class="link">Bearbeiten ↗</a></div><div class="row" style="margin:15px 0"><div>' +
     keys(c) +
     '</div><a class="link">Lösen</a></div><div class="plot">' +
-    display(c, 478, 211) +
     "</div>";
+  fitPlot(q(".plot", el), (w, h) => display(c, w, h));
   const [edit, detach] = all("a", el);
   action(edit, () => loadReport(store.pin));
   action(detach, () => {
@@ -1256,7 +1305,7 @@ function builder() {
     series.flat().length +
     " Werten vorhanden";
   q(".l", chart).innerHTML = keys(c);
-  q(".plot", chart).innerHTML = display(c, 754, 360);
+  fitPlot(q(".plot", chart), (w, h) => display(c, w, h), true);
   all(".switch a:not(.link)", chart).forEach((el, i) => {
     let k = ["line", "bars", "table"][i];
     el.classList.toggle("chosen", k === c.type);
