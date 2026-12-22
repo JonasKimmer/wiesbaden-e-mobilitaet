@@ -36,3 +36,13 @@ data enthält acht CSV-Quellen. build.py lädt sie als Tabellen kfz_bestand, kfz
 ## Betrieb
 
 Diese Konfiguration ist für einen einzelnen Rechner mit einem Importprozess ausgelegt. Docker bindet an Loopback. Für gemeinsames Hosting einen TLS-Reverse-Proxy mit Zugangsschutz für beide Dienste verwenden, SUPERSET_URL in .env setzen, Superset-Berechtigungen einschränken und die Metadaten auf PostgreSQL migrieren. SQLite-Zugriff ist in dieser isolierten Superset-Installation ausdrücklich freigeschaltet. Keine öffentliche Freigabe mit diesen Voreinstellungen. Das Portal schützt Schreibzugriffe mit dem Importpasswort, Lesen ist lokal offen. Vor Updates runtime, .env und das Docker-Volume meta sichern. Passwörter werden bei der Ersteinrichtung erzeugt. Eine spätere Änderung von ADMIN_PASSWORD allein ändert den vorhandenen Admin nicht.
+
+## Hosting
+
+Für die interaktive Leseansicht in GitHub Pages unter Settings → Pages
+„Deploy from a branch“, main und /docs wählen. Nach Datenänderungen mit
+laufendem Portal `python export_pages.py` ausführen und docs erneut committen.
+Der Export enthält öffentliche Standortdaten und Statistiken. Vor Veröffentlichung
+die Freigabe neuer Daten prüfen. CSV-Import und Superset erfordern Docker.
+Für eine geschützte Cloud-Vorschau kann PORTAL_BIND=0.0.0.0 in .env gesetzt
+werden. Ohne diese Einstellung bleibt das Portal lokal erreichbar.

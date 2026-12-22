@@ -1,0 +1,65 @@
+jahr,auswahl,merkmal,kennzahl,n,pearson_r
+2021,alle,klein_pct,lp_wohnungen,26,-0.21272202064789744
+2021,alle,klein_pct,quote,17,0.2734723338360452
+2021,alle,klein_pct,bev_pct,26,-0.08175237577718822
+2021,alle,klein_pct,lp_km2,26,-0.8108167569113102
+2021,ohne Sammelbezirk,klein_pct,lp_wohnungen,26,-0.21272202064789744
+2021,ohne Sammelbezirk,klein_pct,quote,17,0.2734723338360452
+2021,ohne Sammelbezirk,klein_pct,bev_pct,26,-0.08175237577718822
+2021,ohne Sammelbezirk,klein_pct,lp_km2,26,-0.8108167569113102
+2022,alle,klein_pct,lp_wohnungen,26,-0.22123413785433438
+2022,alle,klein_pct,quote,17,0.22404076999132483
+2022,alle,klein_pct,bev_pct,26,0.08582889000363694
+2022,alle,klein_pct,lp_km2,26,-0.8050062325250779
+2022,ohne Sammelbezirk,klein_pct,lp_wohnungen,26,-0.22123413785433438
+2022,ohne Sammelbezirk,klein_pct,quote,17,0.22404076999132483
+2022,ohne Sammelbezirk,klein_pct,bev_pct,26,0.08582889000363694
+2022,ohne Sammelbezirk,klein_pct,lp_km2,26,-0.8050062325250779
+2023,alle,klein_pct,lp_wohnungen,26,-0.23511555157054448
+2023,alle,klein_pct,quote,18,0.39911217484040723
+2023,alle,klein_pct,bev_pct,26,0.07916284937617896
+2023,alle,klein_pct,lp_km2,26,-0.8220967821268899
+2023,ohne Sammelbezirk,klein_pct,lp_wohnungen,26,-0.23511555157054448
+2023,ohne Sammelbezirk,klein_pct,quote,18,0.39911217484040723
+2023,ohne Sammelbezirk,klein_pct,bev_pct,26,0.07916284937617896
+2023,ohne Sammelbezirk,klein_pct,lp_km2,26,-0.8220967821268899
+2024,alle,klein_pct,lp_1000,26,-0.32615253916962195
+2024,alle,klein_pct,lp_wohnungen,26,-0.3085229312444604
+2024,alle,klein_pct,quote,23,0.5267043202934532
+2024,alle,klein_pct,bev_pct,26,0.06300026172619398
+2024,alle,klein_pct,lp_km2,26,-0.4497924328354692
+2024,alle,senioren_pct,lp_1000,26,-0.36080849407380866
+2024,alle,senioren_pct,lp_wohnungen,26,-0.3731535142198242
+2024,alle,senioren_pct,quote,23,0.6780480012858213
+2024,alle,senioren_pct,bev_pct,26,0.299923801283197
+2024,alle,senioren_pct,lp_km2,26,-0.3913636672644971
+2024,alle,alter_jahre,lp_1000,26,-0.3390629469922604
+2024,alle,alter_jahre,lp_wohnungen,26,-0.3551934536818642
+2024,alle,alter_jahre,quote,23,0.7230431942256069
+2024,alle,alter_jahre,bev_pct,26,0.38450379852916267
+2024,alle,alter_jahre,lp_km2,26,-0.36898244332715
+2024,alle,dichte,lp_1000,26,0.22232935798686163
+2024,alle,dichte,lp_wohnungen,26,0.20305086090040514
+2024,alle,dichte,quote,23,-0.3801995633749159
+2024,alle,dichte,bev_pct,26,-0.12705402572489194
+2024,alle,dichte,lp_km2,26,0.4281318001570948
+2024,ohne Sammelbezirk,klein_pct,lp_1000,25,-0.26996595608593443
+2024,ohne Sammelbezirk,klein_pct,lp_wohnungen,25,-0.2153978969099189
+2024,ohne Sammelbezirk,klein_pct,quote,22,0.4934937666562818
+2024,ohne Sammelbezirk,klein_pct,bev_pct,25,0.01830525701035119
+2024,ohne Sammelbezirk,klein_pct,lp_km2,25,-0.845416475977259
+2024,ohne Sammelbezirk,senioren_pct,lp_1000,25,-0.3469893145821509
+2024,ohne Sammelbezirk,senioren_pct,lp_wohnungen,25,-0.3610631130130378
+2024,ohne Sammelbezirk,senioren_pct,quote,22,0.6542639832717984
+2024,ohne Sammelbezirk,senioren_pct,bev_pct,25,0.26617519673926354
+2024,ohne Sammelbezirk,senioren_pct,lp_km2,25,-0.5927147492419251
+2024,ohne Sammelbezirk,alter_jahre,lp_1000,25,-0.30469265316304855
+2024,ohne Sammelbezirk,alter_jahre,lp_wohnungen,25,-0.33078075578847715
+2024,ohne Sammelbezirk,alter_jahre,quote,22,0.7036346562422666
+2024,ohne Sammelbezirk,alter_jahre,bev_pct,25,0.3557654609246587
+2024,ohne Sammelbezirk,alter_jahre,lp_km2,25,-0.5283600959011313
+2024,ohne Sammelbezirk,dichte,lp_1000,25,0.04735999617658147
+2024,ohne Sammelbezirk,dichte,lp_wohnungen,25,0.0038885528779881696
+2024,ohne Sammelbezirk,dichte,quote,22,-0.3406395941980987
+2024,ohne Sammelbezirk,dichte,bev_pct,25,-0.08929029175993548
+2024,ohne Sammelbezirk,dichte,lp_km2,25,0.8375240661768732

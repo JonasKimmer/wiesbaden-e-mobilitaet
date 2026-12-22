@@ -8,7 +8,7 @@ services:
       SUPERSET_URL: ${SUPERSET_URL:-http://localhost:8088/superset/dashboard/wiesbaden/}
     volumes:
       - ./runtime:/store
-    ports: ["127.0.0.1:3000:3000"]
+    ports: ["${PORTAL_BIND:-127.0.0.1}:3000:3000"]
     restart: unless-stopped
   superset:
     image: apache/superset:6.0.0
