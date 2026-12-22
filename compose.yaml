@@ -1,0 +1,40 @@
+services:
+  portal:
+    build: .
+    image: wi-data
+    environment:
+      WI_DIR: /store
+      IMPORT_PASSWORD: ${IMPORT_PASSWORD:?}
+      SUPERSET_URL: ${SUPERSET_URL:-http://localhost:8088/superset/dashboard/wiesbaden/}
+    volumes:
+      - ./runtime:/store
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+  superset:
+    image: apache/superset:6.0.0
+    environment:
+      SUPERSET_CONFIG_PATH: /demo/superset_config.py
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?}
+    volumes:
+      - ./runtime:/db:ro
+      - ./dashboard.py:/demo/dashboard.py:ro
+      - ./superset_config.py:/demo/superset_config.py:ro
+      - meta:/app/superset_home
+    ports: ["127.0.0.1:8088:8088"]
+    restart: unless-stopped
+    command:
+      - /bin/bash
+      - -ec
+      - |
+        superset db upgrade
+        if [ ! -e /app/superset_home/.admin ]; then
+          superset fab create-admin --username admin --firstname Stadt --lastname Wiesbaden --email admin@example.org --password "$$ADMIN_PASSWORD"
+          touch /app/superset_home/.admin
+        fi
+        superset init
+        until test -s /db/monitor.db; do sleep 2; done
+        python /demo/dashboard.py
+        exec gunicorn -b 0.0.0.0:8088 --threads 6 --timeout 120 "superset.app:create_app()"
+volumes:
+  meta:

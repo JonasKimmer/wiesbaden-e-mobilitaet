@@ -1,3 +1,5 @@
 monitor.db
 __pycache__/
 .env
+runtime/
+.env.*
