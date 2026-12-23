@@ -67,6 +67,12 @@ for a in (100, 150, 200, 250, 300):
     q = (z.efz / lp.replace(0, np.nan)).fillna(np.inf)
     wq.append([a, z.efz.sum() / lp.sum(), int((q > 20).sum()), ", ".join(q[(q > 20) & (z.quote_efz_ohne_hub <= 20)].index)])
 out("Quote nach Wohnortfilter, ohne Hubs", pd.DataFrame(wq, columns=["Radius", "Quote", "Nachholbedarf", "neu mit Nachholbedarf"]))
+wq = []
+for a in (100, 150, 200, 250, 300):
+    nur = e[(e.wohn_m <= a) & (e.bahn_m > a) & (e.zentrum_m > a) & ~(e.hub_ab <= jahr)]
+    lp = z.ortsbezirk_id.map(nur.groupby("ortsbezirk_id").ladepunkte.sum()).fillna(0)
+    wq.append([a, z.efz.sum() / lp.sum(), int((z.efz > 20 * lp).sum())])
+out("Quote nach Wohnortfilter, beide Radien gleich, ohne Hubs", pd.DataFrame(wq, columns=["Radius", "Quote", "Nachholbedarf"]))
 out("Bezirke unter der EU-Leistungsvorgabe", f"{(z.afir_ohne_hub_pct < 100).sum()}")
 
 sel = e.wohn & ~e.bahn & ~e.zentrum

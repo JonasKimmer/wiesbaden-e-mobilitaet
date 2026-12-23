@@ -71,6 +71,14 @@ Breckenheim                   139    94         2.0                  2.0        
 3     250  20.22             15                     Medenbach, Amöneburg, Kastel
 4     300  19.28             14                                Medenbach, Kastel
 
+## Quote nach Wohnortfilter, beide Radien gleich, ohne Hubs
+   Radius  Quote  Nachholbedarf
+0     100  22.60             17
+1     150  20.92             16
+2     200  20.42             15
+3     250  22.39             16
+4     300  22.64             16
+
 ## Bezirke unter der EU-Leistungsvorgabe
 11
 

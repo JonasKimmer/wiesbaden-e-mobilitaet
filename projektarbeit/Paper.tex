@@ -54,7 +54,7 @@ Challenge 06 der Landeshauptstadt Wiesbaden
 Wie gut bildet die Zahl öffentlicher Ladepunkte das Angebot im Wohnumfeld ab? Wir verknüpfen Fahrzeugbestände der Stadt
 Wiesbaden mit Daten zur Ladeinfrastruktur, Ortsbezirksgrenzen und Landnutzungsdaten.\\[0.25cm]
 Im Jahr 2025 kommen auf 12.069 E-Fahrzeuge 1.266 öffentliche Ladepunkte. Das entspricht 9,53 Fahrzeugen je Ladepunkt, ohne zwei große Ladehubs 15,39. Im Jahr 2021 waren es 24,94. In zwölf der 26 Ortsbezirke liegt die Quote 2025 über 20.\\[0.25cm]
-Zählt man nur Ladepunkte, die höchstens 200 Meter von Wohngebieten und mehr als 200 Meter von Bahnhöfen und Einkaufszentren entfernt sind, verbleiben 1.073, ohne die Ladehubs 591. Die Quote ohne Ladehubs steigt dadurch auf 20,42, und 15 Bezirke liegen über 20.\\[0.25cm]
+Zählt man nur Ladepunkte, die höchstens 200 Meter von Wohngebieten und mehr als 200 Meter von Bahnhöfen und Einkaufszentren entfernt sind, verbleiben 1.073, ohne die Ladehubs 591. Die Quote ohne Ladehubs steigt dadurch auf 20,42, und 15 Bezirke liegen über 20. Die reine Zahl der Ladepunkte bildet das Angebot im Wohnumfeld also nur begrenzt ab.\\[0.25cm]
 Eine Webseite und ein Dashboard in Apache Superset machen die einzelnen Rechenschritte nachvollziehbar.
 \end{minipage}
 \end{center}
@@ -81,7 +81,7 @@ räumlichen Filter und setzen ihn in einem Dashboard um. Abschließend prüfen w
 Radien und vergleichen Bezirke mit ähnlicher Einwohnerzahl.
 
 Die Untersuchungseinheit ist ein Ortsbezirk in einem Kalenderjahr. Die Verknüpfung über Bezirksnummer und Jahr ergibt 130
-Beobachtungen für die Jahre 2021 bis 2025. In den Daten steht die Kennung 00 für die Gesamtsumme. Beim Addieren würden Bestände doppelt zählen. Die Kennung 99 hat keine zugehörige Bezirksgeometrie. Beide Kennungen bleiben außerhalb der
+Beobachtungen für die Jahre 2021 bis 2025. In den Gebäudedaten steht die Kennung 00 für die Gesamtsumme und würde beim Addieren doppelt zählen. Die Kennung 99 hat keine zugehörige Bezirksgeometrie. Beide Kennungen bleiben außerhalb der
 Analyse. Als Gesamtstadt bezeichnen wir im Folgenden die Summe der 26 räumlich zugeordneten
 Bezirke~\cite{challenge6}.
 
@@ -99,8 +99,7 @@ Wohngebäude & 2011--2024 & Gebäudestruktur im Jahr 2024 \\
 Geodaten & ein Kartenstand & Bezirke und Standortumfeld \\
 \bottomrule
 \end{tabular}
-\caption{Datenquellen und Verwendung im Projekt nach~\cite{challenge6,jahrbuch,opendata,osm}. Für den Strukturvergleich
-ist 2024 das gemeinsame Bezugsjahr.}\label{tab:daten}
+\caption{Datenquellen und Verwendung im Projekt nach~\cite{challenge6,jahrbuch,opendata,osm}. Gebäudedaten liegen nur bis 2024 vor.}\label{tab:daten}
 \end{table}
 
 Als BEV (Battery Electric Vehicles) zählen wir ausschließlich batterieelektrische Kraftfahrzeuge. Plug-in-Hybride (PHEV)
@@ -119,13 +118,9 @@ Die EU nannte 2014 als unverbindlichen Richtwert im Durchschnitt höchstens zehn
 stattdessen eine Mindestvorgabe zur Ladeleistung von 1,3\,kW je BEV und 0,8\,kW je PHEV~\cite[Art.~3]{afir2023}. Beide Werte beziehen
 sich auf ganze Mitgliedstaaten. Für Ortsbezirke nutzen wir sie nur als Vergleichsmaßstab. Öffentliche Ladepunkte decken zudem nur einen Teil des Bedarfs: Nach Hardman et al.\ finden etwa 50 bis 80\,\% der Ladevorgänge zu Hause statt~\cite{hardman2018}.
 
-\subsection{Ladeversorgung und Ladehubs}\label{sec:hubs}
+\subsection{Ladeversorgung und Ladehubs}
 
-Eine Ladeeinrichtung kann mehrere Ladepunkte umfassen. Für jedes Jahr zählen wir die heute im Register aktiven Ladepunkte, die
-bis zum Jahresende in Betrieb gingen. Bereits stillgelegte Anlagen sind in dieser Rückrechnung nicht enthalten.
-
-Zwischen 2021 und 2025 stieg der Bestand von 4.713 auf 12.069 E-Fahrzeuge. Gleichzeitig erhöhte sich die rekonstruierte
-Zahl öffentlicher Ladepunkte von 189 auf 1.266 (Tabelle~\ref{tab:zeit}). Der Vergleich von 2021 und 2025 verdeckt allerdings zwei gegenläufige
+Zwischen 2021 und 2025 stieg der Bestand von 4.713 auf 12.069 E-Fahrzeuge. Gleichzeitig erhöhte sich die Zahl öffentlicher Ladepunkte von 189 auf 1.266 (Tabelle~\ref{tab:zeit}). Wie wir sie für frühere Jahre bestimmen, steht in Abschnitt~\ref{sec:kennzahlen}. Der Vergleich von 2021 und 2025 verdeckt allerdings zwei gegenläufige
 Entwicklungen. 2022 stieg die Zahl der Fahrzeuge je Ladepunkt noch. Erst 2024 sank sie deutlich.
 
 \begin{table}[ht]
@@ -147,7 +142,7 @@ Entwicklungen. 2022 stieg die Zahl der Fahrzeuge je Ladepunkt noch. Erst 2024 sa
 
 Von 2023 auf 2024 kamen rechnerisch 603 Ladepunkte hinzu. Davon entfallen 422 auf eine gemeinsame Standortangabe, das
 Parkhaus Elsässer Platz. Das entspricht rund 70\,\% des Zuwachses. 2025 folgte die Tiefgarage Kurhaus mit 60 Ladepunkten.
-Solche Orte ab 50 Ladepunkten nennen wir \emph{Ladehubs}. Dort können Fahrzeuge aus der ganzen Stadt laden, die Punkte zählen aber nur für einen Bezirk. Ohne Ladehubs sinkt die Quote 2024 von 25,51 auf 18,79, mit ihnen auf 10,26. Die Richtung der
+Diese beiden Standorte bezeichnen wir als \emph{Ladehubs}, die genaue Abgrenzung folgt in Abschnitt~\ref{sec:kennzahlen}. Ohne Ladehubs sinkt die Quote 2024 von 25,51 auf 18,79, mit ihnen auf 10,26. Die Richtung der
 Veränderung bleibt somit erhalten, ihre Größenordnung hängt jedoch stark von der Abgrenzung ab
 (Abbildung~\ref{fig:zeit}).
 
@@ -199,7 +194,12 @@ Für die Quote verwenden wir deshalb den gemeldeten Bestand des jeweiligen Jahre
 \subsection{Anforderungen}
 Aus der Aufgabe~\cite{challenge6} leiten wir fünf Anforderungen ab. Das Dashboard soll Kennzahlen, Zeitreihen und Karten für Stadt und Ortsbezirke zeigen (A1). Neue Jahrgänge sollen sich ohne Änderung am Code einspielen lassen (A2). Bevölkerung, Alter und Wohnbebauung sollen eingebunden (A3), Definitionen und Rechenschritte nachvollziehbar (A4) und das Ergebnis ohne Einarbeitung verständlich sein (A5).
 
-\subsection{Kennzahlen und Einstufung}
+\subsection{Kennzahlen und Einstufung}\label{sec:kennzahlen}
+Eine Ladeeinrichtung kann mehrere Ladepunkte umfassen. Für jedes Jahr zählen wir die heute im Register aktiven Ladepunkte, die
+bis zum Jahresende in Betrieb gingen. Bereits stillgelegte Anlagen sind in dieser Rückrechnung nicht enthalten. Als
+Ladehub gilt ein Ort mit mindestens 50 Ladepunkten. Dort können Fahrzeuge aus der ganzen Stadt laden, die Punkte zählen
+aber nur für einen Bezirk. Vergleiche zwischen Bezirken rechnen wir deshalb ohne Ladehubs.
+
 Seien $B_{it}$ der Bestand an E-Fahrzeugen und $L_{it}$ die öffentlichen Ladepunkte in Bezirk $i$ und Jahr $t$. Die Bezirksquote und die Stadtquote lauten
 \begin{equation}
 q_{it}=\frac{B_{it}}{L_{it}}\quad(L_{it}>0),\qquad Q_t=\frac{\sum_i B_{it}}{\sum_i L_{it}}.
@@ -212,7 +212,7 @@ Die erste Kennzahl vergleicht den lokalen Fahrzeugbestand mit den öffentlichen 
 Vergleich von Bezirken unterschiedlicher Einwohnerzahl. Die dritte zeigt, wie verbreitet die Zulassung von E-Fahrzeugen im
 Verhältnis zur Bevölkerung ist. Auch gewerblich zugelassene Fahrzeuge fließen ein.
 
-Vergleiche zwischen Bezirken rechnen wir ohne die Ladehubs aus Abschnitt~\ref{sec:hubs}. Bis zum früheren EU-Richtwert von 10 gilt ein Bezirk als \emph{gut} versorgt,
+Bis zum früheren EU-Richtwert von 10 gilt ein Bezirk als \emph{gut} versorgt,
 bis 20 als \emph{angespannt}. Darüber oder ohne Ladepunkt besteht \emph{Nachholbedarf}. Die Grenze von 20, das Doppelte des Richtwerts, haben wir selbst gewählt. Wir nutzen den Richtwert weiter, weil die Quote leicht verständlich ist und zeigt, wie viele Fahrzeuge sich rechnerisch einen Ladepunkt teilen. Wie schnell dort geladen werden kann, zeigt erst die Ladeleistung. Deshalb betrachten wir beides. \emph{Fehlende Ladepunkte} sind die Punkte, die ein Bezirk zusätzlich bräuchte, um eine Quote von 10 zu erreichen. Für die Ladeleistung teilen wir die installierte Leistung durch den Bedarf nach der EU-Vorgabe. Diese gilt für Pkw und leichte Nutzfahrzeuge. Unsere Bestandsdaten trennen jedoch nicht nach Fahrzeugklassen.
 
 \subsection{Räumliche Zuordnung der Ladeeinrichtungen}
@@ -243,9 +243,7 @@ jährliche Aktualisierung zeigt ein lokales Portal in Docker eine Importvorschau
 
 Ladehubs erkennt die Datenstrecke an gleicher Koordinate und Adresse. Bei der Suche nach Namen fehlte die Tiefgarage Kurhaus zunächst, weil dort jede Wallbox anders heißt.
 
-Zur Prüfung des Imports dient die Summe der Ladepunkte als Kontrollgröße. Die 1.078 Wechselstrompunkte und 188
-Gleichstrompunkte ergeben zusammen die 1.266 Ladepunkte Ende 2025.  Zwölf automatische Tests prüfen außerdem Summen, Ladehubs und Import. Einer davon spielt einen künstlichen
-Jahrgang 2026 ein.
+Beim Import muss für jede Einrichtung die Summe aus Wechsel- und Gleichstrompunkten der Zahl ihrer Ladepunkte entsprechen.  Zwölf automatische Tests prüfen außerdem Summen, Ladehubs und Import. Einer davon berechnet einen künstlichen Jahrgang 2026.
 Ein separates Prüfskript reproduziert die städtischen Zeitreihen, die Radiusvarianten und die Korrelationswerte.
 
 \subsection{Superset-Dashboard und Webseite}
@@ -294,12 +292,11 @@ und Jahr stellen die Verbindung zu den Bestandsdaten her. Gespeicherte Auswertun
 Standorten verbleiben im Browserprofil. Die Ergebnisse dieser Arbeit beziehen sich auf die unveränderten Projektdateien.
 
 \section{Evaluation}
-\subsection{Versorgung und Ladeleistung der Bezirke}
+\subsection{Versorgung und Ladeleistung der Bezirke}\label{sec:versorgung}
 Im Jahr 2025 liegt die Stadtquote ohne Ladehubs bei 15,39 E-Fahrzeugen je Ladepunkt. In 15 der 26 Ortsbezirke ist die Quote höher. Der Median der Bezirksquoten beträgt 19,03. Der Unterschied lässt sich über die Gewichtung erklären. Der Median
 behandelt die Bezirke als gleichrangige Beobachtungen. Die Stadtquote gewichtet sie dagegen nach ihrem Anteil an allen Ladepunkten.
 
-Sechs Bezirke sind gut versorgt, acht angespannt, zwölf haben Nachholbedarf (Tabelle~\ref{tab:bezirke}). 2021 hatten ihn noch 21. Von den 17 Bezirken, die schon damals Ladepunkte hatten, verbesserten 13 ihre Quote, am stärksten Biebrich von 75,50 auf 10,88. In Westend, Medenbach, Erbenheim und Delkenheim stieg sie. Bis zum Richtwert fehlen
-in allen Bezirken zusammen 496 Ladepunkte.
+Sechs Bezirke sind gut versorgt, acht angespannt, zwölf haben Nachholbedarf (Tabelle~\ref{tab:bezirke}). 2021 hatten ihn noch 21. Von den 17 Bezirken, die schon damals Ladepunkte hatten, verbesserten 13 ihre Quote, am stärksten Biebrich von 75,50 auf 10,88. In Westend, Medenbach, Erbenheim und Delkenheim stieg sie. Bis zum Richtwert fehlen in allen Bezirken zusammen 496 Ladepunkte, die meisten davon in Südost mit 147. In Breckenheim sind es trotz der höchsten Quote von 69,50 nur zwölf.
 
 \begin{table}[!b]
 \centering\footnotesize
@@ -369,7 +366,7 @@ Insgesamt & 1.266 & 100,0\,\% \\
 \caption{Vollständige Zuordnung der Ladepunkte bei 200 Metern Radius. Eigene Berechnung.}\label{tab:gruppen}
 \end{table}
 
-Ohne die Ladehubs bleiben 591 von 784 Ladepunkten übrig, also 75,4\,\%. Daraus ergibt sich die Quote von 20,42. Neu über
+Ohne die Ladehubs bleiben 591 von 784 Ladepunkten übrig, also 75,4\,\%. Neu über
 der Grenze von 20 liegen Medenbach, Kastel und Amöneburg. Am stärksten ändert sich Medenbach: Ohne die Raststätte steigt die
 Quote von 4,67 auf 42,00. In Kostheim bleiben hingegen alle 37 Punkte erhalten. Eine niedrige Quote sagt für sich genommen also wenig über das Laden in Wohnortnähe aus.
 
@@ -393,8 +390,7 @@ den Wohnradius hinzukommen.
 \caption{Ladepunkte nach Wohn- und Ausschlussradius im Jahr 2025. Eigene Berechnung.}\label{tab:radius}
 \end{table}
 
-Das Ergebnis liegt nicht nur am Radius von 200 Metern. Vergrößert man den Wohnradius bei festem Ausschlussradius von 100 auf 300 Meter, sinkt die Quote ohne Ladehubs von 23,99 auf 19,28. Statt 17 haben dann 14 Bezirke Nachholbedarf. Medenbach und Kastel
-kommen bei jedem dieser Radien neu hinzu.
+Das Ergebnis liegt nicht nur am Radius von 200 Metern. Vergrößert man den Wohnradius bei festem Ausschlussradius von 100 auf 300 Meter, sinkt die Quote ohne Ladehubs von 23,99 auf 19,28. Statt 17 haben dann 14 Bezirke Nachholbedarf. Medenbach und Kastel kommen bei jedem dieser Radien neu hinzu. Ändert man beide Radien gemeinsam, liegt die Quote zwischen 20,42 und 22,64.
 
 Wichtig ist auch, welche Art von Ladepunkten der Wohnortfilter ausschließt. Dazu verknüpfen wir
 die Abstandsangaben der Einrichtungen mit der Zahl ihrer Wechselstrompunkte (AC) und Gleichstrompunkte (DC). Als
@@ -423,7 +419,7 @@ Nach beiden Ausschlüssen & 501 & 90 & 591 & 15,2\,\% \\
 Die Wirkung des Filters unterscheidet sich auch zwischen den Bezirken. In Mitte bleiben 2025 nach beiden Ausschlüssen 99 von 105 Punkten, in Südost 63 von 129. Das sind rund 94 beziehungsweise 49\,\%.
 
 \subsection{Bezirksvergleich und Zusammenhänge}\label{sec:struktur}
-Für den Strukturvergleich betrachten wir 2024. Mitte und Nordost unterschieden sich um nur 86 Einwohner. Ihre
+Für den Vergleich von Mitte und Nordost betrachten wir 2024, das letzte Jahr mit Gebäudedaten. Die beiden Bezirke unterschieden sich um nur 86 Einwohner. Ihre
 Fahrzeugbestände und die Zusammensetzung ihrer Wohngebäude wichen hingegen deutlich voneinander
 ab (Tabelle~\ref{tab:mitte})~\cite{jahrbuch,challenge6}.
 
@@ -508,20 +504,18 @@ Wie stark ein Ladehub wirkt, zeigt das Rheingauviertel,
 Hollerborn. Dort stehen 318 E-Fahrzeuge rechnerisch 462 Ladepunkten gegenüber, darunter die 422 Punkte im Parkhaus. Mit
 allen Punkten liegt die Quote bei 0,69. Bezogen auf die 40 übrigen Punkte beträgt sie 7,95.
 
-Auch das Ergebnis des Wohnortfilters hängt von solchen Festlegungen ab. Eine frühere Fassung hatte alle Ladepunkte mit Sammelkoordinate ausgeschlossen, also das Parkhaus Elsässer Platz. So blieben 651 statt 1.073 Ladepunkte übrig.
+Auch das Ergebnis des Wohnortfilters hängt von solchen Festlegungen ab. Schließt man alle Ladepunkte mit Sammelkoordinate aus, also das Parkhaus Elsässer Platz, bleiben 651 statt 1.073 Ladepunkte übrig.
 
 \subsection{Prüfung der Anforderungen}
 Karten, Zeitreihen und Tabellen für alle 26 Bezirke erfüllen A1. Für A2 belegt der Test mit dem künstlichen Jahrgang 2026,
 dass die Berechnung einen weiteren Jahrgang ohne Änderung am Code übernimmt. Darin sind nur die Bestandsdaten fortgeschrieben. Ob die echte Lieferung dasselbe Format hat, zeigt sich erst im nächsten
-Jahr. Für A3 zeigt der Reiter \glqq{}Alle Werte\grqq{} Einwohnerzahl, Durchschnittsalter und, bis 2024, den Anteil kleiner Wohngebäude je Bezirk. Abschnitt~\ref{sec:struktur} wertet sie aus. Zu A4 tragen Prüfskript, dokumentierte Definitionen und
-Tabelle~\ref{tab:def} bei. A5 ist noch offen. \todo{Befragung von 3 bis 5 Personen durchführen und Ergebnis eintragen.}
+Jahr. Für A3 zeigt der Reiter \glqq{}Alle Werte\grqq{} Einwohnerzahl, Durchschnittsalter und, bis 2024, den Anteil kleiner Wohngebäude je Bezirk. Abschnitt~\ref{sec:struktur} wertet sie aus. A4 sehen wir als erfüllt an: Die Definitionen sind dokumentiert, das Prüfskript rechnet die Werte nach, und Tabelle~\ref{tab:def} zeigt den Einfluss der Festlegungen. A5 ist noch offen. \todo{Befragung von 3 bis 5 Personen durchführen und Ergebnis eintragen.}
 
 \section{Diskussion und Fazit}
 \subsection{Einordnung und Grenzen}
-Innerhalb der Stadt unterscheiden sich die Ausgangslagen deutlich. Breckenheim hat mit 69,50 die höchste Quote, bis zum Richtwert fehlen dort aber nur zwölf Ladepunkte. In Südost liegt die Quote bei 21,39, wegen des größeren Bestands fehlen jedoch 147.
+Die Quote und die Zahl der fehlenden Ladepunkte führen zu verschiedenen Rangfolgen (Abschnitt~\ref{sec:versorgung}). In kleinen Bezirken wie Breckenheim würden schon wenige zusätzliche Ladepunkte die Quote stark senken. In Südost ist wegen des großen Bestands ein viel größerer Ausbau nötig, um den Richtwert zu erreichen.
 
-Eine hohe Quote bedeutet nicht automatisch, dass Lademöglichkeiten fehlen. Ein großer Teil der Ladevorgänge findet zu Hause
-statt~\cite{hardman2018}. Private Stellplätze dürfte es dort häufiger geben, wo viele kleine Wohngebäude stehen, und gerade
+Weil viele zu Hause laden~\cite{hardman2018}, bedeutet eine hohe Quote nicht automatisch, dass Lademöglichkeiten fehlen. Private Stellplätze dürfte es dort häufiger geben, wo viele kleine Wohngebäude stehen, und gerade
 in diesen Bezirken ist die Quote tendenziell höher (Abschnitt~\ref{sec:struktur}). Sie kann den Bedarf in Außenbezirken
 deshalb überschätzen.
 
@@ -545,14 +539,13 @@ sind mit welcher KI entstanden? Was habt ihr selbst geprüft, geändert oder ver
 Wie elektrisch ist Wiesbaden unterwegs? 2025 waren 5,05\,\% der zugelassenen Kraftfahrzeuge batterieelektrisch, 2021 waren es
 1,48\,\%. Zusammen mit den Plug-in-Hybriden liegt der Anteil bei 8,31\,\%.
 
-Auf einen öffentlichen Ladepunkt kommen rechnerisch 9,53 E-Fahrzeuge, ohne die beiden Ladehubs 15,39. 2021 waren es 24,94. Die
-Versorgung hat sich also verbessert. Auch die EU-Vorgabe zur Ladeleistung ist auf die Stadt gerechnet selbst ohne Ladehubs mit 235\,\% deutlich erfüllt. Das Angebot ist aber ungleich verteilt: In zwölf der 26 Ortsbezirke liegt die Quote über 20, und elf erreichen die
+Auf einen öffentlichen Ladepunkt kommen rechnerisch 9,53 E-Fahrzeuge, ohne die beiden Ladehubs 15,39. 2021 waren es 24,94. Rechnerisch hat sich die Versorgung also verbessert, auch wenn fehlende stillgelegte Anlagen den Fortschritt überzeichnen können. Auch die EU-Vorgabe zur Ladeleistung ist auf die Stadt gerechnet selbst ohne Ladehubs mit 235\,\% deutlich erfüllt. Das Angebot ist aber ungleich verteilt: In zwölf der 26 Ortsbezirke liegt die Quote über 20, und elf erreichen die
 Leistungsvorgabe nicht.
 
 Wie gut die Versorgung aussieht, hängt stark von der Abgrenzung ab. Die beiden Ladehubs stellen mehr als ein Drittel aller
 Ladepunkte. Zählen nur wohnortnahe Ladepunkte außerhalb der Ladehubs, steigt die Quote von 15,39 auf 20,42, und 15 Bezirke haben
 Nachholbedarf. Hinter einer niedrigen Quote können also sehr unterschiedliche Angebote im Wohnumfeld stehen. Das Dashboard
-macht diese Zählentscheidungen sichtbar. Einen neuen Jahrgang übernimmt es im Test ohne Änderung am Code. Mit einer echten
+macht diese Zählentscheidungen sichtbar. Die Berechnung übernimmt einen künstlichen neuen Jahrgang ohne Änderung am Code. Mit einer echten
 Lieferung ist das noch nicht erprobt.
 
 Dem Amt empfehlen wir, künftig die Quote mit und ohne Ladehubs, die Quote für wohnortnahe Ladepunkte und die Ladeleistung auszuweisen. Gemessen an Quote und
