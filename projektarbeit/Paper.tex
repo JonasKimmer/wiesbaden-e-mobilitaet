@@ -106,7 +106,7 @@ Als BEV (Battery Electric Vehicles) zählen wir ausschließlich batterieelektris
 bilden eine eigene Kategorie. Beide Fahrzeugarten laden an öffentlichen Ladepunkten, deshalb fassen wir sie als \emph{E-Fahrzeuge} zusammen. Mit der Quote meinen wir die E-Fahrzeuge je Ladepunkt. Neuzulassungen beschreiben den Zugang innerhalb eines Jahres. Sie gehen
 nicht zusätzlich in die Bestandszahl ein. In Wiesbaden können außerdem Leasingflotten und Mietfahrzeuge den zugelassenen
 Bestand beeinflussen. Welche Fahrzeuge tatsächlich im Bezirk genutzt werden, zeigen die Daten nicht vollständig.
-\todo{Nutzungsbedingungen des Datenpakets mit dem Amt klären und hier nennen.}
+
 
 Fahrzeuge zählen am Zulassungsort, Ladepunkte am Standort der Anlage. Wer in Nordost wohnt und in Mitte lädt,
 erhöht den Bestand in Nordost, nutzt aber einen Ladepunkt, der für Mitte zählt. Aus den Bestandsdaten lässt sich weder der tatsächliche
@@ -509,7 +509,7 @@ Auch das Ergebnis des Wohnortfilters hängt von solchen Festlegungen ab. Schlie�
 \subsection{Prüfung der Anforderungen}
 Karten, Zeitreihen und Tabellen für alle 26 Bezirke erfüllen A1. Für A2 belegt der Test mit dem künstlichen Jahrgang 2026,
 dass die Berechnung einen weiteren Jahrgang ohne Änderung am Code übernimmt. Darin sind nur die Bestandsdaten fortgeschrieben. Ob die echte Lieferung dasselbe Format hat, zeigt sich erst im nächsten
-Jahr. Für A3 zeigt der Reiter \glqq{}Alle Werte\grqq{} Einwohnerzahl, Durchschnittsalter und, bis 2024, den Anteil kleiner Wohngebäude je Bezirk. Abschnitt~\ref{sec:struktur} wertet sie aus. A4 sehen wir als erfüllt an: Die Definitionen sind dokumentiert, das Prüfskript rechnet die Werte nach, und Tabelle~\ref{tab:def} zeigt den Einfluss der Festlegungen. A5 ist noch offen. \todo{Befragung von 3 bis 5 Personen durchführen und Ergebnis eintragen.}
+Jahr. Für A3 zeigt der Reiter \glqq{}Alle Werte\grqq{} Einwohnerzahl, Durchschnittsalter und, bis 2024, den Anteil kleiner Wohngebäude je Bezirk. Abschnitt~\ref{sec:struktur} wertet sie aus. A4 sehen wir als erfüllt an: Die Definitionen sind dokumentiert, das Prüfskript rechnet die Werte nach, und Tabelle~\ref{tab:def} zeigt den Einfluss der Festlegungen. Für A5 erklärt das Dashboard neben der Karte, wie sie zu lesen ist, und benennt die Einstufung in Worten. Mit Personen außerhalb des Projekts haben wir die Verständlichkeit nicht getestet. Ob A5 erfüllt ist, bleibt deshalb offen.
 
 \section{Diskussion und Fazit}
 \subsection{Einordnung und Grenzen}
@@ -532,8 +532,9 @@ Inbetriebnahme der heute erfassten Einrichtungen und einen gemeinsamen Kartensta
 älteren Ladeeinrichtung verändern. Aus diesem Grund bezieht sich die detaillierte Standortanalyse auf das Berichtsjahr 2025.
 
 \subsection{Einsatz von KI}
-Wir haben das Sprachmodell Claude (Anthropic) für Code und Text eingesetzt. \todo{In eigenen Worten ergänzen: Welche Teile
-sind mit welcher KI entstanden? Was habt ihr selbst geprüft, geändert oder verworfen?}
+Wir haben das Sprachmodell Claude (Anthropic) eingesetzt. Große Teile von Code, Tests, Superset-Dashboard und Folien sowie Entwürfe für diesen Text sind damit entstanden oder überarbeitet worden. Einen ersten Dashboard-Entwurf der KI haben wir wegen seiner Gestaltung verworfen und stattdessen die Webseite aus der ersten Fassung weitergeführt. Auch ein fachlicher Fehler fiel auf: Der Code erkannte die Tiefgarage Kurhaus zunächst nicht als Ladehub. Das Prüfskript rechnet die Werte nach, ist aber ebenfalls mit KI entstanden und ersetzt keine eigene Kontrolle.
+
+Wir versichern, dass wir KI-Tools lediglich als Hilfsmittel verwendet haben und in der vorliegenden Arbeit unser gestalterischer Einfluss überwiegt. Wir verantworten die Übernahme jeglicher von uns verwendeter KI-generierter Inhalte vollumfänglich selbst.
 
 \subsection{Fazit}
 Wie elektrisch ist Wiesbaden unterwegs? 2025 waren 5,05\,\% der zugelassenen Kraftfahrzeuge batterieelektrisch, 2021 waren es

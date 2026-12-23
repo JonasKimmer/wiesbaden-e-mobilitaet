@@ -40,11 +40,10 @@ Die Werte stehen als Konstanten am Anfang von build.py und gelten für Webseite,
 
 ## Einsatz von KI
 
-Claude (Anthropic) hat in dieser Fassung Code, Tests, Superset-Dashboard, Paper, Folien und diese README überarbeitet. Die Texte sind Entwürfe.
+Große Teile von Code, Tests, Superset-Dashboard, Paper, Folien und dieser README sind mit Claude (Anthropic) entstanden oder überarbeitet worden. Ein erster Dashboard-Entwurf der KI wurde wegen seiner Gestaltung verworfen. Das Prüfskript ist ebenfalls mit KI entstanden und ersetzt keine eigene Kontrolle.
 
 - [ ] Ergänzen, welche KI für die erste Fassung genutzt wurde und wofür
 - [ ] Ergänzen, welche Zahlen und Codeteile ihr selbst geprüft habt
-- [ ] Ergänzen, welche Vorschläge ihr geändert oder verworfen habt
 
 ## Lokal starten
 
