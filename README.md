@@ -2,6 +2,10 @@
 
 Anwendung für Challenge 06. Die beiden Oberflächen lesen dieselbe SQLite-Datei. Der Datenstand der Auslieferung umfasst die Jahre 2021 bis 2025.
 
+## Projektarbeit von Oussama Mabchour und Jonas Kimmer
+
+[Paper (PDF, 14 Seiten)](projektarbeit/Paper.pdf) · [Präsentation (PowerPoint, 13 Folien)](projektarbeit/Praesentation.pptx)
+
 ## Lokal starten
 
 Docker mit Compose v2, Bash und OpenSSL installieren. Aus dem entpackten Projektverzeichnis ausführen.
