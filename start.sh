@@ -9,4 +9,4 @@ fi
 mkdir -p runtime
 chmod 755 runtime
 docker compose up -d --build
-echo "Portal http://localhost:3000 | Superset http://localhost:8088/superset/dashboard/wiesbaden/ (admin). Passwörter stehen in .env"
+echo "Portal http://localhost:${PORTAL_PORT:-3000} | Superset http://localhost:${SUPERSET_PORT:-8088}/superset/dashboard/wiesbaden/ (admin). Passwörter stehen in .env"

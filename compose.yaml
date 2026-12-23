@@ -5,10 +5,10 @@ services:
     environment:
       WI_DIR: /store
       IMPORT_PASSWORD: ${IMPORT_PASSWORD:?}
-      SUPERSET_URL: ${SUPERSET_URL:-http://localhost:8088/superset/dashboard/wiesbaden/}
+      SUPERSET_URL: ${SUPERSET_URL:-http://localhost:${SUPERSET_PORT:-8088}/superset/dashboard/wiesbaden/}
     volumes:
       - ./runtime:/store
-    ports: ["${PORTAL_BIND:-127.0.0.1}:3000:3000"]
+    ports: ["${PORTAL_BIND:-127.0.0.1}:${PORTAL_PORT:-3000}:3000"]
     restart: unless-stopped
   superset:
     image: apache/superset:6.0.0
@@ -21,7 +21,7 @@ services:
       - ./dashboard.py:/demo/dashboard.py:ro
       - ./superset_config.py:/demo/superset_config.py:ro
       - meta:/app/superset_home
-    ports: ["127.0.0.1:8088:8088"]
+    ports: ["127.0.0.1:${SUPERSET_PORT:-8088}:8088"]
     restart: unless-stopped
     command:
       - /bin/bash

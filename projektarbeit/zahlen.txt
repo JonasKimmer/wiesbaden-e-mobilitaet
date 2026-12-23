@@ -1,0 +1,148 @@
+## Gesamtstadt (26 Ortsbezirke)
+jahr                       2021       2022       2023       2024       2025
+kfz                   141765.00  141023.00  142504.00  143823.00  145237.00
+bev                     2095.00    2885.00    4167.00    5379.00    7338.00
+phev                    2618.00    3866.00    4148.00    4150.00    4731.00
+efz                     4713.00    6751.00    8315.00    9529.00   12069.00
+neue_bev                   0.00    1118.00    1555.00    1533.00    2274.00
+neue_phev                  0.00    1393.00     675.00     721.00    1263.00
+ladepunkte               189.00     248.00     326.00     929.00    1266.00
+ladepunkte_ohne_hub      189.00     248.00     326.00     507.00     784.00
+leistung_kw             5382.50    6733.50    9612.50   27577.70   41206.70
+leistung_kw_ohne_hub    5382.50    6733.50    9612.50   18293.70   31262.70
+afir_soll_kw            4817.90    6843.30    8735.50   10312.70   13324.20
+einwohner             291645.00  296127.00  298408.00  299932.00  299828.00
+fehlende_lp              314.00     462.00     539.00     493.00     496.00
+gefiltert                138.00     185.00     256.00     802.00    1073.00
+quote                     24.94      27.22      25.51      10.26       9.53
+quote_ohne_hub            24.94      27.22      25.51      18.79      15.39
+bev_quote                 11.08      11.63      12.78       5.79       5.80
+bev_pct                    1.48       2.05       2.92       3.74       5.05
+efz_pct                    3.32       4.79       5.83       6.63       8.31
+afir                     111.72      98.40     110.04     267.41     309.26
+afir_ohne_hub            111.72      98.40     110.04     177.39     234.63
+nachholbedarf             21.00      22.00      21.00      16.00      12.00
+ohne_ladepunkt             9.00       9.00       8.00       3.00        NaN
+efz_ohne_ladepunkt       357.00     542.00     570.00     269.00        NaN
+
+## Ortsbezirke 2025
+                              efz   bev  ladepunkte  ladepunkte_ohne_hub  quote_efz_ohne_hub  afir_ohne_hub_pct  fehlende_lp  gefiltert  gefiltert_ohne_hub         klasse
+bezirk                                                                                                                                                                    
+Medenbach                      84    43        18.0                 18.0                4.67            2058.62          0.0        2.0                 2.0            gut
+Kostheim                      239   150        37.0                 37.0                6.46             320.06          0.0       37.0                37.0            gut
+Westend, Bleichstraße         169    91        24.0                 24.0                7.04             216.38          0.0       24.0                24.0            gut
+Mitte                         814   486       105.0                105.0                7.75             196.94          0.0       99.0                99.0            gut
+Rheingauviertel, Hollerborn   318   198       462.0                 40.0                7.95             555.46          0.0      462.0                40.0            gut
+Klarenthal                    113    65        14.0                 14.0                8.07             250.61          0.0       12.0                12.0            gut
+Biebrich                     1044   604        96.0                 96.0               10.88             700.40          9.0       62.0                62.0     angespannt
+Heßloch                        26    17         2.0                  2.0               13.00             119.45          1.0        2.0                 2.0     angespannt
+Dotzheim                      653   398        47.0                 47.0               13.89             158.30         19.0       39.0                39.0     angespannt
+Kastel                        572   327        38.0                 38.0               15.05             177.27         20.0       18.0                18.0     angespannt
+Bierstadt                     399   245        26.0                 26.0               15.35             117.39         14.0       26.0                26.0     angespannt
+Amöneburg                      62    39         4.0                  4.0               15.50             280.75          3.0        2.0                 2.0     angespannt
+Nordost                      1164   744       124.0                 64.0               18.19              88.09         53.0      122.0                62.0     angespannt
+Auringen                      159   110         8.0                  8.0               19.88             477.50          8.0        8.0                 8.0     angespannt
+Südost                       2759  2000       129.0                129.0               21.39             144.99        147.0       63.0                63.0  Nachholbedarf
+Nordenstadt                  1003   420        46.0                 46.0               21.80             483.60         55.0       21.0                21.0  Nachholbedarf
+Kloppenheim                    89    60         4.0                  4.0               22.25              78.06          5.0        4.0                 4.0  Nachholbedarf
+Igstadt                        92    63         4.0                  4.0               23.00              75.17          6.0        2.0                 2.0  Nachholbedarf
+Schierstein                   559   294        23.0                 23.0               24.30              72.70         33.0       19.0                19.0  Nachholbedarf
+Erbenheim                     518   258        20.0                 20.0               25.90              64.63         32.0       18.0                18.0  Nachholbedarf
+Sonnenberg                    391   239        13.0                 13.0               30.08              61.53         27.0       11.0                11.0  Nachholbedarf
+Frauenstein                   122    81         4.0                  4.0               30.50              57.20          9.0        4.0                 4.0  Nachholbedarf
+Delkenheim                    329   150        10.0                 10.0               32.90              55.88         23.0        8.0                 8.0  Nachholbedarf
+Rambach                        78    49         2.0                  2.0               39.00              50.63          6.0        2.0                 2.0  Nachholbedarf
+Naurod                        174   113         4.0                  4.0               43.50              44.97         14.0        4.0                 4.0  Nachholbedarf
+Breckenheim                   139    94         2.0                  2.0               69.50              22.12         12.0        2.0                 2.0  Nachholbedarf
+
+## Radien
+   Radius  Wohnumfeld  Ausschluss 200  Ausschluss = Radius  Ausschluss 200, ohne Hubs
+0     100        1059             985                 1016                        503
+1     150        1115            1035                 1059                        553
+2     200        1153            1073                 1073                        591
+3     250        1171            1079                 1021                        597
+4     300        1208            1108                 1015                        626
+
+## Quote nach Wohnortfilter, ohne Hubs
+   Radius  Quote  Nachholbedarf                            neu mit Nachholbedarf
+0     100  23.99             17  Nordost, Biebrich, Medenbach, Amöneburg, Kastel
+1     150  21.82             16           Biebrich, Medenbach, Amöneburg, Kastel
+2     200  20.42             15                     Medenbach, Amöneburg, Kastel
+3     250  20.22             15                     Medenbach, Amöneburg, Kastel
+4     300  19.28             14                                Medenbach, Kastel
+
+## Bezirke unter der EU-Leistungsvorgabe
+11
+
+## Stromart
+                   ladepunkte  ladepunkte_ac  ladepunkte_dc  nennleistung_kw  dc_pct
+alle                   1266.0         1078.0          188.0          41206.7   14.85
+ohne Hubs               784.0          596.0          188.0          31262.7   23.98
+Wohnumfeld              671.0          562.0          109.0          20501.7   16.24
+Auswahl ohne Hubs       591.0          501.0           90.0          18158.7   15.23
+
+## Parkhaus Elsässer Platz
+wohn_m         78.42
+bahn_m       1273.25
+zentrum_m    1080.23
+
+## Spearman
+                   quote_efz_ohne_hub  afir_ohne_hub_pct  bev_1000  efz_pct
+klein_pct                        0.54              -0.37      0.50     0.16
+alter_jahre                      0.55              -0.54      0.60     0.26
+dichte                          -0.66               0.59     -0.46    -0.13
+kfz_1000                         0.54              -0.28      0.71     0.42
+afir_ohne_hub_pct               -0.85               1.00     -0.44    -0.38
+
+## Pearson
+             quote_efz_ohne_hub  afir_ohne_hub_pct  bev_1000  efz_pct
+klein_pct                  0.52              -0.05      0.20     0.05
+alter_jahre                0.49              -0.16      0.28     0.14
+dichte                    -0.36               0.01     -0.27    -0.13
+kfz_1000                   0.51               0.01      0.68     0.53
+
+## Definitionen
+    Fahrzeuge      Hub ab  Quote  Nachholbedarf    AFIR  fehlend                                         Schlusslichter
+0  BEV + PHEV          50  15.39             12  234.63      496  Breckenheim, Naurod, Rambach, Delkenheim, Frauenstein
+1  BEV + PHEV         100  14.30             12  239.58      443  Breckenheim, Naurod, Rambach, Delkenheim, Frauenstein
+2  BEV + PHEV          20  16.22             12  230.91      513  Breckenheim, Naurod, Rambach, Delkenheim, Frauenstein
+3  BEV + PHEV  1000000000   9.53             12  309.26      443  Breckenheim, Naurod, Rambach, Delkenheim, Frauenstein
+4     nur BEV          50   9.36              4  327.72      143  Breckenheim, Naurod, Rambach, Frauenstein, Sonnenberg
+
+## Mitte und Nordost
+bezirk                  Mitte             Nordost          
+jahr                     2024      2025      2024      2025
+einwohner            22949.00  22722.00  23035.00  23027.00
+alter_jahre             39.60     39.30     48.40     48.00
+klein_pct                5.35       NaN     48.78       NaN
+bev                    413.00    486.00    591.00    744.00
+phev                   288.00    328.00    384.00    420.00
+efz                    701.00    814.00    975.00   1164.00
+ladepunkte              63.00    105.00     48.00    124.00
+ladepunkte_ohne_hub     63.00    105.00     48.00     64.00
+quote_efz_ohne_hub      11.13      7.75     20.31     18.19
+efz_1000                30.55     35.82     42.33     50.55
+bev_1000                18.00     21.39     25.66     32.31
+
+## Zusatzwerte
+Median 19.03, Bezirke über Stadtquote 15, Überschneidung Bahnhof und Zentrum 34
+
+## BEV in Bezirken ohne Ladepunkt
+jahr
+2021    189
+2022    303
+2023    354
+2024    187
+
+## Pearson 2024
+                    alter_jahre  klein_pct  dichte  quote_efz_ohne_hub  lp_1000
+alter_jahre                1.00       0.70   -0.58                0.66    -0.34
+klein_pct                  0.70       1.00   -0.83                0.55    -0.33
+dichte                    -0.58      -0.83    1.00               -0.39     0.22
+quote_efz_ohne_hub         0.66       0.55   -0.39                1.00    -0.38
+lp_1000                   -0.34      -0.33    0.22               -0.38     1.00
+
+## Pearson 2024 ohne Bezirk 06
+           klein_pct  lp_1000
+klein_pct       1.00    -0.27
+lp_1000        -0.27     1.00

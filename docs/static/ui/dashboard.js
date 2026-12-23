@@ -33,7 +33,9 @@ let views,
   area = "",
   page = 1,
   map,
-  metric = "quote",
+  metric = "quote_ohne_hub",
+  fuel = "efz",
+  hub = false,
   bars = false,
   rail = true,
   mall = true,
@@ -49,6 +51,36 @@ const persist = () =>
   localStorage.setItem("wi.dashboard.1", JSON.stringify(store));
 const at = (y = year, a = area) =>
   rows.filter((r) => r.jahr == y && (!a || r.bezirk === a));
+// Fahrzeugdefinition: "efz" = BEV + PHEV (Standard), "bev" = nur rein elektrisch
+const fzName = () => (fuel === "bev" ? "BEV" : "E-Fahrzeuge");
+const col = (k) =>
+  ({
+    fz: fuel,
+    quote: fuel === "bev" ? "quote" : "quote_efz",
+    quote_ohne_hub: fuel === "bev" ? "quote_ohne_hub" : "quote_efz_ohne_hub",
+  })[k] || k;
+const RICHTWERT = 10,
+  NACHHOL = 20;
+const isHub = (s, y = year) => s.hub_ab && s.hub_ab <= y;
+const selKey = () => filterKey() + (hub ? "_oh" : "");
+function fuelSwitch() {
+  const el = document.createElement("div");
+  el.className = "switch fuel";
+  el.innerHTML = "<a>BEV + PHEV</a><a>nur BEV</a>";
+  el.title =
+    "Plug-in-Hybride (PHEV) laden ebenfalls an öffentlichen Ladepunkten. Hier lassen sie sich ein- und ausblenden.";
+  all("a", el).forEach((a, i) => {
+    const k = ["efz", "bev"][i];
+    a.classList.toggle("chosen", fuel === k);
+    a.setAttribute("role", "button");
+    a.setAttribute("aria-pressed", String(fuel === k));
+    action(a, () => {
+      fuel = k;
+      render();
+    });
+  });
+  q(".head>.l").prepend(el);
+}
 const filterKey = () =>
   rail ? (mall ? "gefiltert" : "ohne_bahn") : mall ? "ohne_zentrum" : "wohnnah";
 function action(el, fn) {
@@ -236,7 +268,9 @@ function render() {
     menu.textContent = open ? "✕  Schließen" : "☰  Menü";
   };
   q(".brand").after(menu);
+  if ([1, 2, 4, 6].includes(page)) fuelSwitch();
   if (page === 1 || page === 4) overview();
+  if (page === 2) demand();
   if (page === 5) locationsView();
   if (page === 6) comparison();
   if (page === 7) builder();
@@ -256,6 +290,26 @@ function render() {
     wrapper.append(table);
   }
   if (page === 11) {
+    const s = at(year, ""),
+      lp = sum(s, "ladepunkte"),
+      oh = sum(s, "ladepunkte_ohne_hub"),
+      fz = sum(s, "efz"),
+      ew = sum(s, "einwohner");
+    [
+      fmt(fz) + " ÷ " + fmt(lp) + " = " + fmt(fz / lp, 2),
+      fmt(fz) + " ÷ " + fmt(oh) + " = " + fmt(fz / oh, 2),
+      fmt(sum(s, "leistung_kw_ohne_hub")) +
+        " kW ÷ " +
+        fmt(sum(s, "afir_soll_kw")) +
+        " kW = " +
+        fmt((sum(s, "leistung_kw_ohne_hub") / sum(s, "afir_soll_kw")) * 100) +
+        " %",
+      fmt(fz) + " ÷ " + fmt(ew) + " × 1.000 = " + fmt((fz / ew) * 1000, 1),
+    ].forEach((t, i) => (all(".big.e")[i].textContent = t));
+    // Bestand und Ladepunkte liegen für jeden importierten Jahrgang vor.
+    all(".methodtable tbody tr")
+      .slice(0, 2)
+      .forEach((tr) => (tr.cells[1].textContent = "2021 – " + Math.max(...years)));
     const nav = q("footer");
     nav.insertAdjacentHTML(
       "beforeend",
@@ -293,8 +347,9 @@ function overview() {
   const rs = at(),
     v = (k) => sum(rs, k),
     lp = v("ladepunkte"),
-    bev = v("bev"),
-    sel = v(filterKey()),
+    bev = v(fuel),
+    oh = v("ladepunkte_ohne_hub"),
+    sel = v(selKey()),
     hood = v("wohnnah"),
     h = years.filter((y) => y <= year);
   if (page === 1)
@@ -302,58 +357,69 @@ function overview() {
       ? "Wiesbaden · Ortsbezirk " + rs[0].ortsbezirk_id
       : "Gesamtstadt · 26 Ortsbezirke";
   q("footer .l").lastChild.textContent =
-    "Ladepunkte nach Inbetriebnahmen geschätzt. " +
-    v("sammel") +
-    " Punkte mit Sammelkoordinate nur im Gesamtbestand.";
+    "Bestand aus Inbetriebnahmen geschätzt, stillgelegte Punkte fehlen. " +
+    fmt(v("ladepunkte_hub")) +
+    " Ladepunkte liegen in Ladehubs ab 50 Punkten.";
   if (page === 4) {
     updateMetrics(
       [fmt(lp), fmt(hood), fmt(sel)],
       [
         "Gesamter Bestand · " +
           fmt(lp ? bev / lp : null, 2) +
-          " BEV je Ladepunkt",
+          " " +
+          fzName() +
+          " je Ladepunkt",
         "Höchstens 200 m vom Wohngebiet entfernt",
-        fmt(sel ? bev / sel : null, 2) + " BEV je verbleibendem Ladepunkt",
+        fmt(sel ? bev / sel : null, 2) +
+          " " +
+          fzName() +
+          " je verbleibendem Ladepunkt",
       ],
     );
     const toggles = all(".toggle");
     toggles.forEach((el, i) => {
-      const on = i ? mall : rail;
+      const on = [rail, mall, hub][i];
       el.style.background = on ? blue : "#b4c0d0";
       el.style.justifyContent = on ? "end" : "start";
       action(el, () => {
-        if (i) mall = !mall;
+        if (i === 2) hub = !hub;
+        else if (i) mall = !mall;
         else rail = !rail;
         render();
       });
     });
     action(q(".stack .link"), () => {
-      rail = mall = false;
+      rail = mall = hub = false;
       render();
     });
     all(".stack .card:last-child .row b").forEach(
       (el, i) =>
         (el.textContent = [
           fmt(lp),
-          "− " + v("sammel"),
-          "− " + (lp - v("sammel") - hood),
-          "− " + (hood - sel),
+          "− " + fmt(lp - hood),
+          "− " + fmt(hood - v(filterKey())),
+          "− " + fmt(v(filterKey()) - sel),
           fmt(sel),
         ][i]),
     );
     all(".filter .txt").forEach(
       (el, i) =>
-        (el.textContent =
-          places.filter(
+        (el.textContent = i === 2
+          ? "Ab 50 Punkten an einer Adresse · " + fmt(v("ladepunkte_hub")) + " Punkte"
+          : places.filter(
             (p) => p.active && p.kind === (i ? "Einkaufszentrum" : "Bahnhof"),
           ).length + " aktive Standorte"),
     );
   } else {
     q("h1").textContent = "E-Mobilität in " + (area || "Wiesbaden");
+    all(".kpi .l")[0].lastChild.textContent =
+      fuel === "bev" ? "E-Fahrzeuge (nur BEV)" : "E-Fahrzeuge (BEV + PHEV)";
+    all(".kpi .l")[2].lastChild.textContent = fzName() + " je Ladepunkt";
+    q(".chart h2").textContent = fzName() + " im Bestand";
     all(".kpi").forEach((el, i) => {
       const values = h.map((y) => {
         const r = at(y),
-          a = sum(r, "bev"),
+          a = sum(r, fuel),
           b = sum(r, "ladepunkte");
         return [a, b, b ? a / b : null][i];
       });
@@ -361,7 +427,14 @@ function overview() {
         prev = values.at(-2);
       q(".num", el).textContent = fmt(x, i === 2 ? 2 : 0);
       if (i === 2) {
-        q("small b", el).textContent = fmt(prev, 2);
+        q(".row", el).innerHTML =
+          "<small>Vorjahr <b>" +
+          fmt(prev, 2) +
+          "</b>　Ohne Ladehubs <b>" +
+          fmt(oh ? bev / oh : null, 2) +
+          "</b>　Richtwert <b>" +
+          RICHTWERT +
+          "</b></small>";
         return;
       }
       let rate = prev ? (x / prev - 1) * 100 : null;
@@ -392,7 +465,7 @@ function overview() {
     });
     let stack = q(".stack"),
       chart = q(".chart");
-    const vals = h.map((y) => sum(at(y), "bev"));
+    const vals = h.map((y) => sum(at(y), fuel));
     fitPlot(q(".plot"), (width, height) =>
       graph(
         h,
@@ -400,10 +473,9 @@ function overview() {
         bars ? "bars" : "line",
         width,
         height,
-        !area && year === 2025 ? 8000 : 0,
       ),
     );
-    all(".switch a").forEach((el, i) => {
+    all(".chart .switch a").forEach((el, i) => {
       el.classList.toggle("chosen", !!i === bars);
       action(el, () => {
         bars = !!i;
@@ -417,15 +489,149 @@ function overview() {
       bar.firstChild.style.width = (lp ? (100 * n) / lp : 0) + "%";
     });
     all(".bar", stack)[2].previousElementSibling.firstChild.textContent =
-      rail && mall
-        ? "Davon ohne Bahnhöfe und Einkaufszentren"
-        : rail
-          ? "Davon ohne Bahnhöfe"
-          : mall
-            ? "Davon ohne Einkaufszentren"
-            : "Nach Auswahl";
+      rail || mall || hub
+        ? "Davon ohne " +
+          [rail && "Bahnhöfe", mall && "Einkaufszentren", hub && "Ladehubs"]
+            .filter(Boolean)
+            .join(", ")
+            .replace(/, ([^,]*)$/, " und $1")
+        : "Nach Auswahl";
   }
   cityMap();
+}
+// Bedarf je Bezirk: Verhältnis ohne Ladehubs, Klasse und Lücke zum Richtwert
+function need(r) {
+  const n = r[fuel],
+    lp = r.ladepunkte_ohne_hub,
+    ratio = lp ? n / lp : null;
+  return {
+    r,
+    ratio,
+    missing: Math.max(0, Math.ceil(n / RICHTWERT - lp)),
+    level: ratio == null || ratio > NACHHOL ? 2 : ratio > RICHTWERT ? 1 : 0,
+  };
+}
+const levels = [
+  ["Gut", "bis 10", teal, "#e2f6f1"],
+  ["Angespannt", "über 10 bis 20", "#8250cc", "#f3ecfc"],
+  ["Nachholbedarf", "über 20", "#b8520d", "#fdeee3"],
+];
+const chip = (i) =>
+  '<span class="chip" style="color:' +
+  levels[i][2] +
+  ";background:" +
+  levels[i][3] +
+  '">' +
+  levels[i][0] +
+  "</span>";
+let sortBy = "ratio";
+function demand() {
+  const yr = q(".head .btn");
+  pick(yr, years, year, (x) => (year = +x));
+  const rs = at(year, ""),
+    list = rs.map(need),
+    lp = sum(rs, "ladepunkte_ohne_hub"),
+    kw = sum(rs, "leistung_kw_ohne_hub"),
+    soll = sum(rs, "afir_soll_kw"),
+    missing = list.reduce((a, x) => a + x.missing, 0);
+  all(".metrics .l")[0].lastChild.textContent = fzName() + " je Ladepunkt";
+  updateMetrics(
+    [fmt(sum(rs, fuel) / lp, 1), fmt((kw / soll) * 100) + " %", fmt(missing)],
+    [
+      "Ohne Ladehubs · Richtwert der EU von 2014: 10",
+      "Vorgabe der EU (AFIR), gerechnet ohne Ladehubs",
+      "Bis zum Richtwert in jedem Ortsbezirk",
+    ],
+  );
+  const order = {
+    ratio: (a, b) => (b.ratio ?? Infinity) - (a.ratio ?? Infinity),
+    missing: (a, b) => b.missing - a.missing,
+    afir: (a, b) => a.r.afir_ohne_hub_pct - b.r.afir_ohne_hub_pct,
+    name: (a, b) => a.r.bezirk.localeCompare(b.r.bezirk, "de"),
+  };
+  const card = q(".demand");
+  pick(
+    q(".btn", card),
+    {
+      ratio: "Nach Verhältnis",
+      missing: "Nach fehlenden Punkten",
+      afir: "Nach Ladeleistung",
+      name: "Alphabetisch",
+    },
+    sortBy,
+    (k) => (sortBy = k),
+  );
+  q(".rank", card).innerHTML =
+    "<table><thead><tr><th>Ortsbezirk</th><th>" +
+    fzName() +
+    "</th><th>Ladepunkte¹</th><th>Je Ladepunkt</th><th>Fehlende Punkte</th><th>Leistung²</th><th>Einstufung</th></tr></thead><tbody>" +
+    list
+      .sort(order[sortBy])
+      .map(
+        ({ r, ratio, missing, level }) =>
+          '<tr><td><a class="link">' +
+          esc(r.bezirk) +
+          "</a></td><td>" +
+          fmt(r[fuel]) +
+          "</td><td>" +
+          fmt(r.ladepunkte_ohne_hub) +
+          "</td><td>" +
+          fmt(ratio, 1) +
+          "</td><td>" +
+          fmt(missing) +
+          "</td><td>" +
+          fmt(r.afir_ohne_hub_pct) +
+          " %</td><td>" +
+          chip(level) +
+          "</td></tr>",
+      )
+      .join("") +
+    "</tbody></table>";
+  all(".rank .link", card).forEach((el, i) =>
+    action(el, () => {
+      area = list[i].r.bezirk;
+      page = 1;
+      render();
+      window.scrollTo(0, 0);
+    }),
+  );
+  q(".classes").innerHTML = levels
+    .map((l, i) => {
+      const n = list.filter((x) => x.level === i).length;
+      return (
+        '<div class="row" style="margin:15px 0 6px;font-size:13.5px"><span>' +
+        l[0] +
+        ' <span class="muted">· ' +
+        l[1] +
+        "</span></span><b>" +
+        n +
+        ' Bezirke</b></div><div class="bar"><div style="width:' +
+        (100 * n) / list.length +
+        "%;background:" +
+        l[2] +
+        '"></div></div>'
+      );
+    })
+    .reverse()
+    .join("");
+  const both = list
+    .filter((x) => x.level === 2 && x.r.afir_ohne_hub_pct < 100)
+    .sort((a, b) => (b.ratio ?? Infinity) - (a.ratio ?? Infinity));
+  q(".first").innerHTML = both.length
+    ? both
+        .slice(0, 5)
+        .map(
+          (x) =>
+            '<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><b>' +
+            esc(x.r.bezirk) +
+            '</b><span class="muted">' +
+            (x.ratio == null ? "kein" : fmt(x.ratio, 1) + " je") +
+            " Ladepunkt · " +
+            fmt(x.r.afir_ohne_hub_pct) +
+            " % Leistung</span></div>",
+        )
+        .join("")
+    : '<p class="txt">In keinem Bezirk fehlen Ladepunkte und Ladeleistung zugleich.</p>';
 }
 function cityMap() {
   const host = q(".map"),
@@ -486,17 +692,19 @@ function cityMap() {
   m.on("moveend", update);
 
   const deck = L.featureGroup().addTo(m),
-    cuts =
-      metric === "quote"
-        ? [5, 10, 20]
-        : metric === "bev"
-          ? [100, 250, 500]
-          : [10, 30, 60];
+    ratioMap = metric.startsWith("quote"),
+    cuts = {
+      fz: [100, 250, 500],
+      ladepunkte: [10, 30, 60],
+      afir_ohne_hub_pct: [50, 100, 200],
+    }[metric] || [5, 10, 20];
   const palette = [teal, "#3461E6", "#8250cc", "#c65b13"];
+  // Bei der Ladeleistung ist ein hoher Wert gut, die Farben laufen umgekehrt.
+  if (metric === "afir_ohne_hub_pct" && !home) palette.reverse();
   if (!locations)
     for (let r of at(year, "")) {
       if (focus && focus !== r.bezirk) continue;
-      let val = r[home ? filterKey() : metric];
+      let val = r[home ? selKey() : col(metric)];
       let layer = L.geoJSON(JSON.parse(r.geo), {
         style: {
           color:
@@ -505,14 +713,17 @@ function cityMap() {
               : focus
                 ? blue
                 : val == null
-                  ? "#9099ad"
-                  : palette[cuts.filter((c) => val >= c).length],
+                  ? ratioMap
+                    ? palette[3]
+                    : "#9099ad"
+                  : palette[cuts.filter((c) => (ratioMap ? val > c : val >= c)).length],
           weight: focus ? 2.4 : home ? 1.05 : 1.8,
           fillOpacity: 0,
         },
       }).addTo(deck);
       layer.bindTooltip(
-        esc(r.bezirk) + " · " + fmt(val, !home && metric === "quote" ? 2 : 0),
+        esc(r.bezirk) + " · " + fmt(val, !home && ratioMap ? 2 : 0) +
+          (!home && metric === "afir_ohne_hub_pct" ? " %" : ""),
       );
       layer.on("click", () => {
         area = focus ? "" : r.bezirk;
@@ -527,8 +738,10 @@ function cityMap() {
       pick(
         q(".btn", head),
         {
-          quote: "BEV je Ladepunkt",
-          bev: "E-Fahrzeuge",
+          quote_ohne_hub: fzName() + " je Ladepunkt, ohne Ladehubs",
+          quote: fzName() + " je Ladepunkt",
+          afir_ohne_hub_pct: "Ladeleistung in % der EU-Vorgabe",
+          fz: fzName(),
           ladepunkte: "Ladepunkte",
         },
         metric,
@@ -541,11 +754,15 @@ function cityMap() {
             '<span class="key"><i style="background:' +
             palette[i] +
             '"></i>' +
-            (i
+            (ratioMap
               ? i === 3
-                ? "ab " + cuts[2]
-                : cuts[i - 1] + " bis unter " + v
-              : "unter " + v) +
+                ? "über " + cuts[2] + " oder kein Ladepunkt"
+                : (i ? "über " + cuts[i - 1] + " " : "") + "bis " + v
+              : i
+                ? i === 3
+                  ? "ab " + cuts[2]
+                  : cuts[i - 1] + " bis unter " + v
+                : "unter " + v) +
             "</span>",
         )
         .join("");
@@ -571,7 +788,11 @@ function cityMap() {
       if (
         s.start <= year &&
         ids.includes(s.ortsbezirk_id) &&
-        (!home || (s.wohn && (!rail || !s.bahn) && (!mall || !s.zentrum)))
+        (!home ||
+          (s.wohn &&
+            (!rail || !s.bahn) &&
+            (!mall || !s.zentrum) &&
+            (!hub || !isHub(s))))
       ) {
         const id = s.breitengrad + "," + s.laengengrad;
         groups[id] ??= { s, n: 0 };
@@ -583,11 +804,11 @@ function cityMap() {
         weight: 1.6,
         fillColor: blue,
         fillOpacity: 1,
-        radius: home ? 4 : n > 5 ? 9 : 6,
+        radius: isHub(s) ? 13 : home ? 4 : n > 5 ? 9 : 6,
       })
         .addTo(m)
         .bindPopup(
-          esc(s.strasse + " " + s.hausnummer) + " · " + n + " Ladepunkte",
+          esc(s.strasse + " " + s.hausnummer) + " · " + n + " Ladepunkte" + (isHub(s) ? " (Ladehub)" : ""),
         );
   }
   if (home || locations) {
@@ -724,7 +945,7 @@ function locationsView() {
   }
   old.forEach((el) => el.remove());
   let s = at(year, placeArea),
-    vs = ["ladepunkte", "wohnnah", filterKey()].map((k) => sum(s, k));
+    vs = ["ladepunkte", "wohnnah", selKey()].map((k) => sum(s, k));
   q("main>.padded h2").textContent = "Versorgung · " + loc;
   all(".bar").forEach((el, i) => {
     el.previousElementSibling.textContent = vs[i];
@@ -746,15 +967,23 @@ function comparison() {
   const ratio = (r, k) =>
     sum(r, "einwohner") ? (sum(r, k) * 1000) / sum(r, "einwohner") : null;
   updateMetrics(
-    subsets.map((s) => fmt(ratio(s, "bev"), 1)),
+    subsets.map((s) => fmt(ratio(s, fuel), 1)),
     subsets.map(
       (s) =>
-        fmt(sum(s, "bev")) +
-        " BEV bei " +
+        fmt(sum(s, fuel)) +
+        " " +
+        fzName() +
+        " bei " +
         fmt(sum(s, "einwohner")) +
         " Einwohnern",
     ),
   );
+  all(".metrics .l")[0].lastChild.textContent =
+    fzName() + " je 1.000 Einwohner";
+  all("tbody tr").forEach((tr, i) => {
+    if (i === 4) tr.cells[0].textContent = fzName();
+    if (i === 6) tr.cells[0].textContent = fzName() + " je Ladepunkt, ohne Ladehubs";
+  });
   all(".metrics .l")
     .slice(1)
     .forEach((el, i) => (el.lastChild.textContent = compare[i]));
@@ -764,9 +993,9 @@ function comparison() {
     "alter_jahre",
     "senioren_pct",
     "klein_pct",
-    "bev",
+    fuel,
     "ladepunkte",
-    "quote",
+    col("quote_ohne_hub"),
     "lp_1000",
   ];
   all("tbody tr").forEach((el, i) =>
@@ -782,21 +1011,21 @@ function comparison() {
   const c = q(".grid>.card:last-child");
   pick(
     q(".btn", c),
-    { cars: "BEV", lp: "Ladepunkte", q: "BEV je Punkt" },
+    { cars: fzName(), lp: "Ladepunkte", q: fzName() + " je Punkt" },
     cmp,
     (x) => (cmp = x),
   );
   q("h2", c).textContent =
     cmp === "q"
-      ? "BEV je Ladepunkt"
-      : (cmp === "cars" ? "BEV" : "Ladepunkte") + " je 1.000 Einwohner";
+      ? fzName() + " je Ladepunkt, ohne Ladehubs"
+      : (cmp === "cars" ? fzName() : "Ladepunkte") + " je 1.000 Einwohner";
   q(".txt", c).textContent = "Stand 31.12." + cy;
   let vs = subsets.map((s) =>
       cmp === "q"
-        ? sum(s, "ladepunkte")
-          ? sum(s, "bev") / sum(s, "ladepunkte")
+        ? sum(s, "ladepunkte_ohne_hub")
+          ? sum(s, fuel) / sum(s, "ladepunkte_ohne_hub")
           : null
-        : ratio(s, cmp === "cars" ? "bev" : "ladepunkte"),
+        : ratio(s, cmp === "cars" ? fuel : "ladepunkte"),
     ),
     cap = Math.max(3, Math.ceil(Math.max(...vs) / 3) * 3);
   all(".bar", c).forEach((bar, i) => {
@@ -817,8 +1046,10 @@ function comparison() {
       (x, j) =>
         x +
         " hat " +
-        subsets[j + 1][0].bev +
-        " BEV und " +
+        fmt(subsets[j + 1][0][fuel]) +
+        " " +
+        fzName() +
+        " und " +
         subsets[j + 1][0].ladepunkte +
         " öffentliche Ladepunkte.",
     )
@@ -984,10 +1215,24 @@ const defaults = () => ({
 let cfg,
   reportIndex = -1,
   editing = 0;
+const RATIOS = [
+  "quote", "quote_ohne_hub", "quote_efz", "quote_efz_ohne_hub", "cars", "efz_1000",
+  "lp_1000", "bev_pct", "efz_pct", "afir_ohne_hub_pct", "dc_pct", "klein_pct",
+  "senioren_pct", "dichte", "alter_jahre",
+];
 const fields = () => ({
   bev: "E-Fahrzeuge (BEV)",
+  phev: "Plug-in-Hybride (PHEV)",
+  efz: "E-Fahrzeuge (BEV + PHEV)",
+  quote_efz: "E-Fahrzeuge je Ladepunkt",
+  quote_efz_ohne_hub: "E-Fahrzeuge je Ladepunkt, ohne Ladehubs",
+  efz_1000: "E-Fahrzeuge je 1.000 Einwohner",
+  afir_ohne_hub_pct: "Ladeleistung in % der EU-Vorgabe",
+  fehlende_lp: "Fehlende Ladepunkte bis zum Richtwert",
+  ladepunkte_ohne_hub: "Ladepunkte ohne Ladehubs",
   ladepunkte: "Öffentliche Ladepunkte",
   quote: "BEV je Ladepunkt",
+  quote_ohne_hub: "BEV je Ladepunkt, ohne Ladehubs",
   cars: "BEV je 1.000 Einwohner",
   einwohner: "Einwohner",
   wohnnah: "Ladepunkte im Wohnumfeld",
@@ -1045,17 +1290,7 @@ function calculate(c) {
       if (
         c.group &&
         c.op === "sum" &&
-        [
-          "quote",
-          "cars",
-          "lp_1000",
-          "bev_pct",
-          "dc_pct",
-          "klein_pct",
-          "senioren_pct",
-          "dichte",
-          "alter_jahre",
-        ].includes(c.k)
+        RATIOS.includes(c.k)
       )
         return null;
       if (!v.length) return null;
@@ -1222,17 +1457,7 @@ function builder() {
     max: "Maximum der Auswahl",
   };
   if (
-    [
-      "quote",
-      "cars",
-      "lp_1000",
-      "bev_pct",
-      "dc_pct",
-      "klein_pct",
-      "senioren_pct",
-      "dichte",
-      "alter_jahre",
-    ].includes(c.k) ||
+    RATIOS.includes(c.k) ||
     /^f/.test(c.k)
   ) {
     delete modes.sum;

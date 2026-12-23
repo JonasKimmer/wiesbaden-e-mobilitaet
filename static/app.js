@@ -261,8 +261,8 @@ function render() {
             : "–") +
           ".") +
       "</div><small>" +
-      fmt(sum(s, "sammel")) +
-      " Punkte mit Sammelkoordinate sind nur im Gesamtbestand enthalten. " +
+      fmt(sum(s, "ladepunkte_hub")) +
+      " Punkte liegen in Ladehubs ab 50 Punkten. " +
       (tab
         ? "Aktive Standorte unter „Bahnhöfe & Zentren“ bearbeiten."
         : "Klick auf eine Fläche öffnet den Bezirk.") +
@@ -509,7 +509,7 @@ function render() {
   }
   if (tab === 3) {
     const data = all.filter(
-      (r) => r[x] != null && r[y] != null && (!exclude || !r.sammel),
+      (r) => r[x] != null && r[y] != null && (!exclude || !r.ladepunkte_hub),
     );
     const mean = (k) => sum(data, k) / data.length;
     const cross = (i, j) =>
@@ -560,7 +560,7 @@ function render() {
         y,
         "y=this.value",
       ) +
-      check(exclude, "Bezirke mit Sammelkoordinate ausschließen", "exclude") +
+      check(exclude, "Bezirke mit Ladehub ausschließen", "exclude") +
       '</section><div class="grid"><section>' +
       (data.length
         ? plot +

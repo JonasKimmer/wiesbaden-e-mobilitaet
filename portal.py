@@ -8,8 +8,24 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 lock = threading.Lock()
 db = ROOT / "monitor.db"
-if not db.exists():
-    build(dest=ROOT)
+
+
+def veraltet():
+    """Fehlt die Datenbank oder stammt sie aus einer Fassung ohne Ladehubs und PHEV?"""
+    if not db.exists():
+        return True
+    with closing(sqlite3.connect(db)) as con:
+        spalten = {
+            z[1]
+            for t in ("monitor", "standorte")
+            for z in con.execute(f"pragma table_info({t})")
+        }
+    return not {"hub_ab", "phev", "klasse", "fehlende_lp"} <= spalten
+
+
+if veraltet():
+    # Freigegebene Importe liegen in current und bleiben dabei erhalten.
+    build(ROOT / "current" if (ROOT / "current").exists() else BASE, ROOT)
 
 
 def connect():
@@ -31,7 +47,7 @@ def api():
 
         from places import places
         sites = get(
-                "select ortsbezirk_id,start,laengengrad,breitengrad,strasse,hausnummer,betreiber,ladepunkte,ladepunkte_ac,ladepunkte_dc,wohn,bahn,zentrum,buero,markt,parkraum from standorte where sammelkoordinate=0"
+                "select ortsbezirk_id,start,laengengrad,breitengrad,strasse,hausnummer,betreiber,ladepunkte,ladepunkte_ac,ladepunkte_dc,wohn,bahn,zentrum,buero,markt,parkraum,hub_ab,nennleistung_kw from standorte"
         )
         return jsonify(rows=get("select * from monitor order by jahr,bezirk"),
             sites=sites, places=places(sites),
@@ -137,7 +153,7 @@ def upload():
 
             def summary(t):
                 return (
-                    t.groupby("jahr")[["bev", "ladepunkte", "wohnnah", "gefiltert"]]
+                    t.groupby("jahr")[["bev", "phev", "ladepunkte", "wohnnah", "gefiltert"]]
                     .sum()
                     .astype(int)
                     .to_string()

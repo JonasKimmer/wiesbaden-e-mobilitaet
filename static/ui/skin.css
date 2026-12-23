@@ -1278,3 +1278,54 @@ dialog label {
     }
   }
 }
+
+.chip {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.switch.fuel a {
+  cursor: pointer;
+}
+@media screen {
+  #app[data-page="2"] main .grid {
+    grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr) !important;
+  }
+  #app[data-page="2"] .stack {
+    align-content: start;
+  }
+  .rank {
+    position: relative;
+    overflow: hidden;
+  }
+  .rank td {
+    padding: 9px 7px;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .rank th {
+    padding: 10px 7px;
+    white-space: normal;
+    overflow-wrap: normal !important;
+    hyphens: none;
+    font-size: 12.5px;
+    vertical-align: bottom;
+  }
+}
+@media screen and (max-width: 930px) {
+  #app[data-page="2"] main .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media screen {
+  .maphead .btn {
+    max-width: 100%;
+    height: auto;
+    min-height: 36px;
+    white-space: normal;
+  }
+}

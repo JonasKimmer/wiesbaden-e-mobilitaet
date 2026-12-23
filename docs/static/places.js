@@ -15,6 +15,12 @@ function applyPlaces(){
     r.ohne_bahn=sum(relevant.filter(t=>!t.bahn),"ladepunkte");
     r.ohne_zentrum=sum(relevant.filter(t=>!t.zentrum),"ladepunkte");
     r.gefiltert=sum(relevant.filter(t=>!t.bahn&&!t.zentrum),"ladepunkte");
+    // Dieselben Auswahlen noch einmal ohne Ladehubs (ab 50 Punkte an einer Adresse)
+    const small=relevant.filter(t=>!(t.hub_ab && t.hub_ab<=r.jahr));
+    r.wohnnah_oh=sum(small,"ladepunkte");
+    r.ohne_bahn_oh=sum(small.filter(t=>!t.bahn),"ladepunkte");
+    r.ohne_zentrum_oh=sum(small.filter(t=>!t.zentrum),"ladepunkte");
+    r.gefiltert_oh=sum(small.filter(t=>!t.bahn&&!t.zentrum),"ladepunkte");
   }
 }
 function editPlace(i){

@@ -1,15 +1,25 @@
 from playwright.sync_api import sync_playwright
+import os
 import sys
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=pw.chromium.launch(executable_path=os.getenv('CHROME', '/usr/bin/chromium'),args=['--no-sandbox'])
  p=b.new_page(viewport={'width':1536,'height':960})
  p.set_default_timeout(3000)
  errors=[]
  p.on('pageerror',lambda e: errors.append(e))
  p.on('console',lambda m: print(m.text[:90]) if m.type=='error' else None)
- p.goto(sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3911/',wait_until='domcontentloaded')
+ p.goto(sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3000/',wait_until='domcontentloaded')
 
  p.wait_for_selector('.kpi')
+ # Beide Fahrzeugdefinitionen und die neue Seite „Bedarf“
+ assert '12.069' in p.inner_text('.kpis')
+ p.get_by_text('nur BEV',exact=True).click()
+ assert '7.338' in p.inner_text('.kpis') and '5,80' in p.inner_text('.kpis')
+ p.locator('.side').get_by_text('Bedarf',exact=True).click()
+ p.get_by_text('BEV + PHEV',exact=True).click()
+ assert '496' in p.inner_text('.metrics') and p.locator('.rank tbody tr').count()==26
+ p.locator('.side').get_by_text('Übersicht',exact=True).click()
+ p.get_by_text('nur BEV',exact=True).click()
  p.locator('.head select').first.select_option('Mitte')
  assert '486' in p.inner_text('.kpis')
  p.click('.head .main')
